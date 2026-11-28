@@ -268,6 +268,52 @@ GTM_NS = '''<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQH8Z378" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 '''
+
+# ---- icon system: coloured tile + simple line glyph (original artwork) ----
+COL = {'Optimise': '#2fb872', 'Edit': '#8b5cf6', 'Convert': '#f59e0b', 'PDF': '#ef5b3c', 'Create': '#3b82f6', 'Privacy': '#0ea5b7', 'Design': '#ec4899'}
+G = {
+ 'compress': '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+ 'convert': '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+ 'resize': '<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>',
+ 'rotate': '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+ 'crop': '<path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/>',
+ 'filters': '<path d="M4 6h8M17 6h3M4 12h3M12 12h8M4 18h10M19 18h1"/><circle cx="14.5" cy="6" r="2"/><circle cx="9.5" cy="12" r="2"/><circle cx="16.5" cy="18" r="2"/>',
+ 'watermark': '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ 'shield': '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 5-5"/>',
+ 'hide': '<path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6a14 14 0 0 1-3 3.6M6.5 7.6C4.6 9 3.3 10.8 2.5 12c1 2 4.5 6 9.5 6 1.4 0 2.7-.3 3.8-.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+ 'grid': '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+ 'smile': '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/>',
+ 'dropper': '<path d="M15 4l5 5-3 3-5-5zM12 7l-8 8v5h5l8-8"/>',
+ 'file': '<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 13h6M10 17h6"/>',
+ 'layers': '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+ 'scissors': '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/>',
+ 'trash': '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+ 'hash': '<path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>',
+ 'image': '<path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15" cy="9" r="1"/>',
+ 'star': '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ 'code': '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+ 'qr': '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2M14 18h2v2h4v-4"/>',
+ 'window': '<path d="M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01"/>',
+ 'id': '<path d="M3 6h18v12H3z"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.5-1.5 1.7-2 2.5-2s2 .5 2.5 2M13 10h5M13 14h4"/>',
+ 'circle': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
+ 'frame': '<path d="M3 3h18v18H3zM7 7h10v10H7z"/>',
+ 'pixel': '<path d="M4 4h5v5H4zM15 4h5v5h-5zM9.5 9.5h5v5h-5zM4 15h5v5H4zM15 15h5v5h-5z"/>',
+ 'split': '<path d="M3 3h18v18H3zM12 3v18M3 12h18"/>',
+ 'film': '<path d="M3 5h18v14H3zM7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+ 'palette': '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-6-4-11-8-11z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>',
+ 'placeholder': '<path d="M3 5h18v14H3zM3 5l18 14M21 5L3 19"/>',
+}
+SLUG_GLYPH = {'compress': 'compress', 'resize': 'resize', 'rotate': 'rotate', 'crop-image': 'crop', 'photo-filters': 'filters', 'watermark': 'watermark',
+  'remove-exif': 'shield', 'blur-image': 'hide', 'collage': 'grid', 'meme': 'smile', 'color-picker': 'dropper', 'image-to-pdf': 'file', 'merge-pdf': 'layers',
+  'split-pdf': 'scissors', 'rotate-pdf': 'rotate', 'delete-pdf-pages': 'trash', 'pdf-page-numbers': 'hash', 'pdf-to-jpg': 'image', 'favicon': 'star',
+  'image-to-base64': 'code', 'qr-code': 'qr', 'screenshot-frame': 'window', 'id-photo': 'id', 'circle-crop': 'circle', 'add-border': 'frame', 'pixel-art': 'pixel',
+  'split-image': 'split', 'gif-maker': 'film', 'gradient-generator': 'palette', 'placeholder-image': 'placeholder'}
+def icon(t, size=44):
+    g = G[SLUG_GLYPH.get(t['slug'], 'convert')]
+    return (f'<span class="ti" style="--c:{COL[t["cat"]]};--s:{size}px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round">{g}</svg></span>')
+CHEV = '<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap">'
 
 def jl(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>'
@@ -298,11 +344,26 @@ def head(title, desc, path, ld=(), robots=None):
 <body>
 {GTM_NS}'''
 
-HEADER = '''<header class="site"><div class="wrap">
+def mega(cats, cls=''):
+    cols = ''
+    for c in cats:
+        items = ''.join(f'<a href="/tools/{t["slug"]}">{icon(t, 28)}<span>{E(t["name"])}</span></a>' for t in TOOLS if t['cat'] == c)
+        big = ' wide' if sum(1 for t in TOOLS if t['cat'] == c) > 10 and len(cats) > 1 else ''
+        cols += f'<div class="mcol{big}"><h4>{c}</h4><div class="mitems">{items}</div></div>'
+    return f'<div class="mega {cls}" hidden>{cols}</div>'
+
+def build_header():
+    return f'''<header class="site"><div class="wrap">
 <a class="logo" href="/">Grain<span>room</span></a>
-<nav class="main"><a href="/tools">Tools</a><a class="hide-sm" href="/about">About</a><a class="hide-sm" href="/fr">FR</a><a class="btn sm" href="/editor">Open Editor →</a></nav>
+<nav class="main" aria-label="Main">
+<a class="hide-md" href="/tools/merge-pdf">Merge PDF</a><a class="hide-md" href="/tools/split-pdf">Split PDF</a><a class="hide-md" href="/tools/compress">Compress</a>
+<div class="dd"><button type="button" class="ddb" aria-expanded="false">Convert {CHEV}</button>{mega(['Convert'], 'mega-sm')}</div>
+<div class="dd"><button type="button" class="ddb" aria-expanded="false">All tools {CHEV}</button>{mega(CATS)}</div>
+<a class="hide-sm" href="/editor">Editor</a><a class="btn sm" href="/editor">Open Editor →</a>
+</nav>
 </div></header>
 '''
+HEADER = build_header()
 
 def footer():
     cols = ''
@@ -317,6 +378,7 @@ def footer():
 </div></footer>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/assets/fx.js"></script>
+<script defer src="/assets/nav.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{{}}))</script>
 </body></html>
 '''
@@ -341,11 +403,11 @@ def tool_page(t):
         crumb_ld(cr)]
     steps = ''.join(f'<li>{E(s)}</li>' for s in t['steps'])
     faqs = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in t['faqs'])
-    rel = ''.join(f'<a class="card" href="/tools/{r}"><div class="ic">{BY[r]["icon"]}</div><h3>{E(BY[r]["name"])}</h3><p>{E(BY[r]["lead"][:90].rsplit(" ", 1)[0])}…</p></a>' for r in t['related'])
+    rel = ''.join(f'<a class="card" href="/tools/{r}">{icon(BY[r], 44)}<h3>{E(BY[r]["name"])}</h3><p>{E(BY[r]["lead"][:90].rsplit(" ", 1)[0])}…</p></a>' for r in t['related'])
     badges = ''.join(f'<span class="badge"><b>✓</b> {E(b)}</span>' for b in t['badges'])
     return (head(t['title'], t['desc'], path, ld) + HEADER + f'''<main class="wrap">
 {crumbs(cr)}
-<div class="hero"><h1>{E(t['h1'])}</h1><p class="lead">{E(t['lead'])}</p><div class="badges">{badges}</div></div>
+<div class="hero herorow">{icon(t, 68)}<div><h1>{E(t['h1'])}</h1><p class="lead">{E(t['lead'])}</p><div class="badges">{badges}</div></div></div>
 <div class="toolbox" id="tool" data-tool="{t['slug']}"><noscript><p>This tool needs JavaScript. Nothing is uploaded: it all runs in your browser.</p></noscript></div>
 <section class="block prose"><h2>How to use it</h2><ol class="steps">{steps}</ol></section>
 <section class="block"><h2>Frequently asked questions</h2>{faqs}</section>
@@ -357,23 +419,21 @@ def tool_page(t):
 
 def hub():
     cr = [('Home', '/'), ('Tools', None)]
-    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free online image tools", "url": SITE + '/tools',
-           "description": "Free image tools that run in your browser: compress, convert, resize, watermark, remove EXIF, collage, meme, colour picker and image to PDF.",
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free online image and PDF tools", "url": SITE + '/tools',
+           "description": "Free image and PDF tools that run in your browser: compress, convert, resize, merge, split, watermark, remove EXIF, collage, meme, QR code and more.",
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + '/tools/' + t['slug'], "name": t['name']} for i, t in enumerate(TOOLS)]}},
           crumb_ld(cr)]
-    body = ''
-    for c in CATS:
-        cards = ''.join(f'<a class="card" href="/tools/{t["slug"]}"><div class="ic">{t["icon"]}</div><h3>{E(t["name"])}</h3><p>{E(t["lead"].split(". ")[0].rstrip("."))}.</p></a>' for t in TOOLS if t['cat'] == c)
-        body += f'<div class="cat">{c} · {CAT_DESC[c]}</div><div class="grid">{cards}</div>'
-    return (head('Free Online Image Tools — Compress, Convert, Resize | Grainroom', 'Free image tools that run in your browser: compress, convert PNG/JPG/WebP, resize, watermark, remove EXIF, collage, meme maker, colour picker and image to PDF. No upload.', '/tools', ld) + HEADER + f'''<main class="wrap">
-{crumbs(cr)}
-<div class="hero"><h1>Free online image tools</h1><p class="lead">Quick tools for everyday image jobs. Web app, in the browser, no download, no signup. Your files never leave your device.</p>
-<div class="badges"><span class="badge"><b>✓</b> En ligne</span><span class="badge"><b>✓</b> Dans le navigateur</span><span class="badge"><b>✓</b> Sans téléchargement</span><span class="badge"><b>✓</b> 100% private</span></div></div>
-<a class="card" href="/editor" style="margin:10px 0 0;border-color:var(--accent)"><div class="ic">🖼️</div><h3>Grainroom Photo Editor</h3><p>The full editor: layers, masks, selections, retouching, film looks and more. Free in your browser.</p></a>
-<input id="q" type="search" placeholder="Search tools (e.g. compress, pdf, png)…" aria-label="Search tools" style="width:100%;margin:18px 0 0;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--fg);font:inherit">
-<div id="all">{body}</div><p id="none" class="stat" style="display:none;color:var(--muted);margin-top:20px">No tool matches your search.</p>
+    chips = '<button type="button" class="chip on" data-f="all">All</button>' + ''.join(f'<button type="button" class="chip" data-f="{c}">{c}</button>' for c in CATS)
+    cards = ''.join(f'<a class="tcard" href="/tools/{t["slug"]}" data-cat="{t["cat"]}">{icon(t, 56)}<h3>{E(t["name"])}</h3><p>{E(t["lead"].split(". ")[0].rstrip("."))}.</p></a>' for t in TOOLS)
+    return (head('Free Online Image & PDF Tools — Compress, Convert, Merge | Grainroom', 'Every tool to work with images and PDFs, free and in your browser: compress, convert, resize, merge, split, watermark, remove EXIF, collage, QR code and more. No upload, no signup.', '/tools', ld) + HEADER + f'''<main class="wrap">
+<div class="hero" style="text-align:center;padding-top:34px"><h1>Every tool to work with images and PDFs</h1><p class="lead" style="margin:0 auto">Free, fast and private. Everything runs in your browser: no upload, no signup, no limits. <span lang="fr">En ligne, dans le navigateur, sans téléchargement.</span></p></div>
+<div class="searchrow"><input id="q" type="search" placeholder="Search {len(TOOLS)} tools (compress, pdf, gif, qr…)" aria-label="Search tools"></div>
+<div class="chips" role="tablist" aria-label="Categories">{chips}</div>
+<div class="tgrid2" id="all">{cards}</div>
+<p id="none" class="stat" style="display:none;color:var(--muted);margin-top:24px;text-align:center">No tool matches your search.</p>
+<a class="tcard wide" href="/editor">{'<span class="ti" style="--c:#ff6b3d;--s:56px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15" cy="9" r="1"/></svg></span>'}<div><h3>Grainroom Photo Editor</h3><p>Need more than a quick fix? Layers, masks, selections, retouching and film looks, free in your browser.</p></div></a>
 </main>
-<script>(function(){{var q=document.getElementById('q'),n=document.getElementById('none');q.addEventListener('input',function(){{var v=q.value.trim().toLowerCase(),shown=0;document.querySelectorAll('#all .card').forEach(function(c){{var m=!v||c.textContent.toLowerCase().indexOf(v)>-1||(c.getAttribute('href')||'').indexOf(v)>-1;c.style.display=m?'':'none';if(m)shown++}});document.querySelectorAll('#all .cat').forEach(function(h){{var g=h.nextElementSibling,any=Array.prototype.some.call(g.children,function(c){{return c.style.display!=='none'}});h.style.display=g.style.display=any?'':'none'}});n.style.display=shown?'none':''}})}})();</script>
+<script>(function(){{var q=document.getElementById('q'),n=document.getElementById('none'),cur='all';function run(){{var v=q.value.trim().toLowerCase(),shown=0;document.querySelectorAll('#all .tcard').forEach(function(c){{var m=(cur==='all'||c.dataset.cat===cur)&&(!v||c.textContent.toLowerCase().indexOf(v)>-1||(c.getAttribute('href')||'').indexOf(v)>-1);c.style.display=m?'':'none';if(m)shown++}});n.style.display=shown?'none':''}}q.addEventListener('input',run);document.querySelectorAll('.chip').forEach(function(b){{b.addEventListener('click',function(){{cur=b.dataset.f;document.querySelectorAll('.chip').forEach(function(x){{x.classList.toggle('on',x===b)}});run()}})}})}})();</script>
 ''' + footer())
 
 def about():

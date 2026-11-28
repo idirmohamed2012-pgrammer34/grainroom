@@ -70,3 +70,41 @@ footer.site .cols{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-bet
 footer.site a{color:var(--muted)}footer.site a:hover{color:var(--fg)}
 footer.site ul{list-style:none}footer.site li{margin:3px 0}footer.site h4{color:var(--fg);margin-bottom:6px;font-size:.9rem}
 @media(max-width:600px){nav.main a.hide-sm{display:none}.row{grid-template-columns:48px 1fr}.row .acts{grid-column:1/-1}}
+
+/* ---- icon tiles ---- */
+.ti{display:inline-grid;place-items:center;flex:none;width:var(--s,44px);height:var(--s,44px);border-radius:calc(var(--s,44px)*.28);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c));box-shadow:0 6px 16px color-mix(in srgb,var(--c) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+.ti svg{width:56%;height:56%}
+.herorow{display:flex;gap:18px;align-items:flex-start}.herorow .ti{margin-top:6px}
+@media(max-width:600px){.herorow .ti{--s:52px!important}}
+.card .ti{margin-bottom:8px}
+/* ---- hub (all tools) ---- */
+.searchrow{max-width:560px;margin:6px auto 0}
+.searchrow input{width:100%;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:99px;color:var(--fg);font:inherit;font-size:1rem}
+.searchrow input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 22px}
+.chip{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:9px 18px;font:500 .95rem 'DM Sans',sans-serif;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--accent)}.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
+.tcard{display:block;position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px 24px;color:var(--fg);transition:transform .18s,border-color .18s,box-shadow .18s}
+.tcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.35);text-decoration:none}
+.tcard h3{font-size:1.15rem;margin:14px 0 6px;letter-spacing:-.01em}
+.tcard p{font-size:.9rem;color:var(--muted);line-height:1.5}
+.tcard.wide{display:flex;gap:18px;align-items:center;margin-top:22px;border-color:var(--accent);background:linear-gradient(120deg,var(--accent-soft),var(--panel))}.tcard.wide h3{margin:0 0 4px}
+/* ---- mega menu ---- */
+header.site{overflow:visible}
+nav.main{position:static}
+.dd{position:static}
+.ddb{background:none;border:0;color:var(--muted);font:inherit;font-size:.95rem;cursor:pointer;display:inline-flex;gap:5px;align-items:center;padding:6px 2px}
+.ddb:hover,.ddb[aria-expanded=true]{color:var(--fg)}.ddb[aria-expanded=true]{color:var(--accent)}
+.ddb .chev{transition:transform .2s}.ddb[aria-expanded=true] .chev{transform:rotate(180deg)}
+header.site .mega{position:absolute;left:50%;top:100%;transform:translateX(-50%);width:min(1120px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;margin-top:6px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.6);padding:22px 24px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 22px;z-index:50}
+.mcol.wide{grid-column:span 2}.mcol.wide .mitems{column-count:2;column-gap:14px}.mcol.wide .mitems a{break-inside:avoid}
+header.site .mega[hidden]{display:none}
+header.site .mega.mega-sm{width:min(380px,calc(100vw - 24px))}
+.mcol h4{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:2px 0 8px}
+.mcol a{display:flex;gap:10px;align-items:center;padding:6px 8px;margin:0 -8px;border-radius:10px;color:var(--fg);font-size:.92rem}
+.mcol a:hover{background:var(--panel2);text-decoration:none}
+@media(max-width:900px){nav.main a.hide-md{display:none}}
+@media(max-width:900px){header.site .mega{grid-template-columns:repeat(2,minmax(0,1fr))}.mcol.wide{grid-column:span 2}}
+@media(max-width:600px){header.site .mega{grid-template-columns:repeat(2,1fr)}.mcol.wide .mitems{column-count:1}header.site .mega.mega-sm{grid-template-columns:1fr}nav.main{gap:12px}}
+@media(max-width:600px){header.site .wrap{gap:10px}.logo{font-size:1.15rem}nav.main{gap:10px;justify-content:flex-end}nav.main .btn.sm{padding:6px 10px;font-size:.8rem}.ddb{font-size:.9rem}nav.main a.hide-sm{display:none}}
