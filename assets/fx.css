@@ -1,0 +1,41 @@
+/* Grainroom visual effects & decor. Purely decorative; disabled for reduced-motion users. */
+body{position:relative;isolation:isolate}
+/* ambient colour glow behind the page */
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;
+ background:radial-gradient(40vmax 40vmax at 15% 10%,rgba(255,107,61,.16),transparent 60%),radial-gradient(45vmax 45vmax at 90% 30%,rgba(127,90,240,.12),transparent 60%),radial-gradient(40vmax 40vmax at 40% 100%,rgba(255,184,77,.08),transparent 60%);
+ animation:fx-drift 28s ease-in-out infinite alternate}
+@keyframes fx-drift{to{transform:translate3d(3vmax,-2vmax,0) scale(1.06)}}
+/* film grain overlay (the namesake) */
+body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+ animation:fx-grain 1.2s steps(6) infinite}
+@keyframes fx-grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+/* headline shimmer */
+.hero h1 em,.hero h1.fx-title{background:linear-gradient(100deg,var(--accent) 0%,#ffb84d 40%,#ff6b3d 60%,#c084fc 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:fx-shine 8s ease-in-out infinite alternate}
+@keyframes fx-shine{to{background-position:100% 0}}
+/* cards: cursor spotlight + lift */
+.card,.tgrid a,.features .card,details{position:relative;overflow:hidden}
+.card::before,.tgrid a::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+ background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,107,61,.18),transparent 65%)}
+.card:hover::before,.tgrid a:hover::before{opacity:1}
+.card .ic{display:inline-block;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.card:hover .ic{transform:translateY(-3px) rotate(-6deg) scale(1.12)}
+/* scroll reveal (only when JS added .fx) */
+.fx .fx-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.fx .fx-reveal.in{opacity:1;transform:none}
+/* animated drop zone */
+.drop{position:relative}
+.drop:hover,.drop.over{box-shadow:0 0 0 4px rgba(255,107,61,.12),0 10px 40px rgba(255,107,61,.15)}
+.drop.over{animation:fx-pulse 1s ease-in-out infinite}
+@keyframes fx-pulse{50%{box-shadow:0 0 0 10px rgba(255,107,61,.08),0 10px 50px rgba(255,107,61,.25)}}
+/* button shine */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::after{left:130%}
+/* film-strip divider above the footer */
+footer,footer.site{position:relative}
+footer::before,footer.site::before{content:"";position:absolute;left:0;right:0;top:-1px;height:6px;border-radius:2px;opacity:.35;pointer-events:none;
+ background:repeating-linear-gradient(90deg,var(--accent) 0 10px,transparent 10px 28px)}
+/* section label accent */
+.cat{position:relative;padding-left:14px}.cat::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:3px;border-radius:2px;background:var(--accent)}
+@media(prefers-reduced-motion:reduce){body::before,body::after,.hero h1 em,.hero h1.fx-title,.drop.over{animation:none!important}.fx .fx-reveal{opacity:1;transform:none;transition:none}.btn::after{display:none}}
+@media(max-width:600px){body::after{opacity:.05}}

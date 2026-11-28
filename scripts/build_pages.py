@@ -239,6 +239,7 @@ def head(title, desc, path, ld=(), robots=None):
 <meta name="twitter:card" content="summary_large_image">
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/fx.css">
 {''.join(jl(x) for x in ld)}
 </head>
 <body>
@@ -262,6 +263,7 @@ def footer():
 <p style="margin-top:22px">Grainroom App is a web app that runs in your browser. It is separate from the Grainroom Photo Studio mobile app. © {datetime.date.today().year} Grainroom.</p>
 </div></footer>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/assets/fx.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{{}}))</script>
 </body></html>
 '''
