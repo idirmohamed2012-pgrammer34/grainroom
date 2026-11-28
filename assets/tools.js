@@ -757,6 +757,170 @@ TOOLS['rotate-pdf'] = root => fileTool(root, {
   }
 });
 
+
+/* ---------- ID photo (passport / CNI / visa) ---------- */
+TOOLS['id-photo'] = root => {
+  let im = null;
+  const SIZES = [['35x45', '35 × 45 mm (passport / ID, common in EU, Morocco)'], ['51x51', '51 × 51 mm (2 × 2 in, US)'], ['40x50', '40 × 50 mm'], ['30x40', '30 × 40 mm'], ['25x35', '25 × 35 mm (small ID)'], ['custom', 'Custom size (mm)']];
+  const ui = optionsUI([
+    { id: 'size', label: 'Photo size', type: 'select', value: '35x45', choices: SIZES },
+    { id: 'mw', label: 'Width (mm)', type: 'number', min: 10, max: 120, value: 35, when: o => o.size === 'custom' },
+    { id: 'mh', label: 'Height (mm)', type: 'number', min: 10, max: 160, value: 45, when: o => o.size === 'custom' },
+    { id: 'zoom', label: 'Zoom', type: 'range', min: 100, max: 300, value: 100, suffix: '%' },
+    { id: 'fx', label: 'Move left / right', type: 'range', min: 0, max: 100, value: 50, suffix: '%' },
+    { id: 'fy', label: 'Move up / down', type: 'range', min: 0, max: 100, value: 40, suffix: '%' },
+    { id: 'bg', label: 'Background colour', type: 'color', value: '#ffffff' }
+  ], () => draw());
+  const cv = makeCanvas(10, 10), wrap = el('div', { class: 'canvas-wrap', style: 'display:none' }, cv), stat = el('span', { class: 'stat' });
+  const b1 = el('button', { class: 'btn', type: 'button', disabled: '' }, '⬇ Single photo');
+  const b2 = el('button', { class: 'btn outline', type: 'button', disabled: '' }, '⬇ Print sheet 10×15 cm');
+  const b3 = el('button', { class: 'btn outline', type: 'button', disabled: '' }, '⬇ Print sheet A4');
+  dropzone(root, { multiple: false, label: 'Drop a portrait photo here or click to choose', onFiles: async fs => { try { im = await loadImage(fs[0]); draw(); } catch (e) { stat.textContent = '⚠ ' + e.message; } } });
+  root.append(ui.box, el('div', { class: 'bar' }, b1, b2, b3, el('span', { class: 'grow' }), stat), wrap,
+    el('p', { class: 'info' }, 'Tip: face the camera, even light, neutral expression. Requirements differ by country and document, so always check the rules of the office that issues yours.')); privacyNote(root);
+  const mm = o => o.size === 'custom' ? [o.mw, o.mh] : o.size.split('x').map(Number);
+  const px = v => Math.round(v / 25.4 * 300);
+  function photoCanvas(o) {
+    const [w, h] = mm(o).map(px), c = makeCanvas(w, h), x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+    x.fillStyle = o.bg; x.fillRect(0, 0, w, h);
+    const s = Math.max(w / im.w, h / im.h) * o.zoom / 100, dw = im.w * s, dh = im.h * s;
+    x.drawImage(im.src, -(dw - w) * o.fx / 100, -(dh - h) * o.fy / 100, dw, dh); return c;
+  }
+  function draw() {
+    if (!im) return; const o = ui.get(); const c = photoCanvas(o);
+    cv.width = c.width; cv.height = c.height; cv.getContext('2d').drawImage(c, 0, 0); cv.style.maxHeight = '420px'; cv.style.width = 'auto';
+    wrap.style.display = ''; b1.disabled = b2.disabled = b3.disabled = false;
+    const [mw, mh] = mm(o); stat.textContent = mw + '×' + mh + ' mm · ' + c.width + '×' + c.height + ' px @300 dpi';
+  }
+  function sheet(Wmm, Hmm) {
+    const o = ui.get(), ph = photoCanvas(o), W = px(Wmm), H = px(Hmm), gap = px(2), margin = px(5);
+    const c = makeCanvas(W, H), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+    const cols = Math.max(1, Math.floor((W - 2 * margin + gap) / (ph.width + gap))), rows = Math.max(1, Math.floor((H - 2 * margin + gap) / (ph.height + gap)));
+    const gw = cols * ph.width + (cols - 1) * gap, gh = rows * ph.height + (rows - 1) * gap, ox = (W - gw) / 2, oy = (H - gh) / 2;
+    x.strokeStyle = '#bbb'; x.lineWidth = 1;
+    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { const X = ox + k * (ph.width + gap), Y = oy + r * (ph.height + gap); x.drawImage(ph, X, Y); x.strokeRect(X + .5, Y + .5, ph.width - 1, ph.height - 1); }
+    return { c, n: cols * rows };
+  }
+  b1.onclick = async () => download(await toBlob(photoCanvas(ui.get()), 'image/jpeg', .95), 'grainroom-id-photo.jpg');
+  b2.onclick = async () => { const { c, n } = sheet(100, 150); stat.textContent = n + ' photos on the sheet'; download(await toBlob(c, 'image/jpeg', .95), 'grainroom-id-sheet-10x15.jpg'); };
+  b3.onclick = async () => { const { c, n } = sheet(210, 297); stat.textContent = n + ' photos on the sheet'; download(await toBlob(c, 'image/jpeg', .95), 'grainroom-id-sheet-A4.jpg'); };
+};
+
+/* ---------- Blur / pixelate / hide areas ---------- */
+TOOLS['blur-image'] = root => {
+  let im = null, base = null; const rects = [];
+  const ui = optionsUI([
+    { id: 'mode', label: 'Effect', type: 'select', value: 'pixel', choices: [['pixel', 'Pixelate'], ['blur', 'Blur'], ['black', 'Black box']] },
+    { id: 'str', label: 'Strength', type: 'range', min: 1, max: 100, value: 40, when: o => o.mode !== 'black' }
+  ], () => draw());
+  const cv = makeCanvas(10, 10), wrap = el('div', { class: 'canvas-wrap', style: 'display:none;cursor:crosshair' }, cv), stat = el('span', { class: 'stat' });
+  const undo = el('button', { class: 'btn outline', type: 'button', disabled: '' }, '↶ Undo'), dl = el('button', { class: 'btn', type: 'button', disabled: '' }, '⬇ Download');
+  dropzone(root, { multiple: false, label: 'Drop an image here or click to choose', onFiles: async fs => { try { im = await loadImage(fs[0]); const sc = Math.min(1, 1800 / Math.max(im.w, im.h)); base = makeCanvas(im.w * sc, im.h * sc); base.getContext('2d').drawImage(im.src, 0, 0, base.width, base.height); rects.length = 0; cv.width = base.width; cv.height = base.height; wrap.style.display = ''; draw(); } catch (e) { stat.textContent = '⚠ ' + e.message; } } });
+  root.append(ui.box, el('div', { class: 'bar' }, undo, dl, el('span', { class: 'grow' }), stat), el('p', { class: 'info' }, 'Click and drag on the image to cover faces, plates, text or other private details. Each box uses the effect selected when you draw it.'), wrap); privacyNote(root);
+  function effect(x, r) {
+    const { x: rx, y: ry, w, h, mode, str } = r; if (w < 2 || h < 2) return;
+    x.save(); x.beginPath(); x.rect(rx, ry, w, h); x.clip();
+    if (mode === 'black') { x.fillStyle = '#000'; x.fillRect(rx, ry, w, h); }
+    else if (mode === 'blur' && 'filter' in x) { x.filter = 'blur(' + Math.max(2, str / 3 * (cv.width / 1000 + .5)) + 'px)'; x.drawImage(base, 0, 0); x.filter = 'none'; }
+    else { const bs = Math.max(4, Math.round(str / 4 * (cv.width / 1000 + .5))), t = makeCanvas(Math.ceil(w / bs), Math.ceil(h / bs)), tx = t.getContext('2d'); tx.imageSmoothingEnabled = true; tx.drawImage(base, rx, ry, w, h, 0, 0, t.width, t.height); x.imageSmoothingEnabled = false; x.drawImage(t, 0, 0, t.width, t.height, rx, ry, t.width * bs, t.height * bs); }
+    x.restore();
+  }
+  let cur = null;
+  function draw() {
+    if (!base) return; const x = cv.getContext('2d'); x.drawImage(base, 0, 0);
+    rects.concat(cur ? [cur] : []).forEach(r => effect(x, r));
+    if (cur) { x.strokeStyle = '#ff6b3d'; x.lineWidth = Math.max(1, cv.width / 600); x.setLineDash([6, 4]); x.strokeRect(cur.x, cur.y, cur.w, cur.h); x.setLineDash([]); }
+    undo.disabled = !rects.length; dl.disabled = false; stat.textContent = rects.length + ' area' + (rects.length === 1 ? '' : 's');
+  }
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  let start = null;
+  cv.addEventListener('pointerdown', e => { if (!base) return; start = pt(e); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!start) return; const [x, y] = pt(e), o = ui.get(); cur = { x: Math.min(start[0], x), y: Math.min(start[1], y), w: Math.abs(x - start[0]), h: Math.abs(y - start[1]), mode: o.mode, str: o.str }; draw(); });
+  const end = () => { if (!start) return; start = null; if (cur && cur.w > 4 && cur.h > 4) rects.push(cur); cur = null; draw(); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  undo.onclick = () => { rects.pop(); draw(); };
+  dl.onclick = async () => { cur = null; draw(); download(await toBlob(cv, 'image/png'), 'grainroom-blurred.png'); };
+};
+
+/* ---------- QR code ---------- */
+function loadQr() {
+  if (window.qrcode) return Promise.resolve(window.qrcode);
+  return new Promise((res, rej) => { const s = el('script', { src: '/assets/vendor/qrcode.js' }); s.onload = () => { window.qrcode.stringToBytes = t => Array.from(new TextEncoder().encode(t)); res(window.qrcode); }; s.onerror = () => rej(new Error('Could not load the QR engine')); document.head.append(s); });
+}
+TOOLS['qr-code'] = root => {
+  const ta = el('textarea', { rows: '3', placeholder: 'https://example.com or any text, Wi-Fi, phone number…', style: 'width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;margin-bottom:6px' });
+  ta.value = 'https://grainroomapp.vercel.app/';
+  const ui = optionsUI([
+    { id: 'ec', label: 'Error correction', type: 'select', value: 'M', choices: [['L', 'Low (smallest)'], ['M', 'Medium'], ['Q', 'Quartile'], ['H', 'High (best if printed or damaged)']] },
+    { id: 'size', label: 'Size (px)', type: 'select', value: '1024', choices: [['512', '512'], ['1024', '1024'], ['2048', '2048']] },
+    { id: 'margin', label: 'Quiet margin (modules)', type: 'range', min: 0, max: 8, value: 4 },
+    { id: 'fg', label: 'Foreground', type: 'color', value: '#000000' },
+    { id: 'bg', label: 'Background', type: 'color', value: '#ffffff' }
+  ], () => draw());
+  const cv = makeCanvas(256, 256), wrap = el('div', { class: 'canvas-wrap' }, cv), stat = el('span', { class: 'stat' });
+  const png = el('button', { class: 'btn', type: 'button' }, '⬇ PNG'), svg = el('button', { class: 'btn outline', type: 'button' }, '⬇ SVG');
+  root.append(ta, ui.box, el('div', { class: 'bar' }, png, svg, el('span', { class: 'grow' }), stat), wrap, el('p', { class: 'info' }, 'Keep good contrast (dark on light) so phones can scan it. Test the code with your phone before printing.')); privacyNote(root);
+  let model = null, mods = 0;
+  async function build() {
+    const o = ui.get(), q = (await loadQr())(0, o.ec); q.addData(ta.value || ' ', 'Byte'); q.make(); model = q; mods = q.getModuleCount(); return o;
+  }
+  async function draw() {
+    try {
+      const o = await build(), size = +o.size, m = o.margin, total = mods + 2 * m, cell = size / total;
+      cv.width = cv.height = size; cv.style.width = 'min(100%,360px)'; cv.style.height = 'auto';
+      const x = cv.getContext('2d'); x.fillStyle = o.bg; x.fillRect(0, 0, size, size); x.fillStyle = o.fg;
+      for (let r = 0; r < mods; r++) for (let c = 0; c < mods; c++) if (model.isDark(r, c)) x.fillRect(Math.floor((c + m) * cell), Math.floor((r + m) * cell), Math.ceil(cell), Math.ceil(cell));
+      stat.textContent = mods + '×' + mods + ' modules'; png.disabled = svg.disabled = false;
+    } catch (e) { const msg = String((e && e.message) || e); stat.textContent = '⚠ ' + (/overflow/i.test(msg) ? 'Text is too long for a QR code' : msg); png.disabled = svg.disabled = true; }
+  }
+  ta.addEventListener('input', debounce(draw, 150));
+  png.onclick = async () => download(await toBlob(cv, 'image/png'), 'grainroom-qr.png');
+  svg.onclick = () => {
+    const o = ui.get(), m = o.margin, t = mods + 2 * m; let d = '';
+    for (let r = 0; r < mods; r++) for (let c = 0; c < mods; c++) if (model.isDark(r, c)) d += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
+    download(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + t + ' ' + t + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="' + o.bg + '"/><path d="' + d + '" fill="' + o.fg + '"/></svg>'], { type: 'image/svg+xml' }), 'grainroom-qr.svg');
+  };
+  draw();
+};
+
+/* ---------- Screenshot frame / mockup ---------- */
+const GRADS = { sunset: ['#ff9966', '#ff5e62'], ocean: ['#2193b0', '#6dd5ed'], grape: ['#7f5af0', '#c084fc'], forest: ['#134e5e', '#71b280'], night: ['#0f2027', '#2c5364'], peach: ['#ffecd2', '#fcb69f'], white: ['#ffffff', '#ffffff'], dark: ['#16130f', '#16130f'] };
+TOOLS['screenshot-frame'] = root => {
+  let im = null;
+  const ui = optionsUI([
+    { id: 'frame', label: 'Frame', type: 'select', value: 'browser', choices: [['browser', 'Browser window'], ['browserdark', 'Browser window (dark)'], ['plain', 'Rounded card only']] },
+    { id: 'bgk', label: 'Background', type: 'select', value: 'sunset', choices: [['sunset', 'Sunset'], ['ocean', 'Ocean'], ['grape', 'Grape'], ['forest', 'Forest'], ['night', 'Night'], ['peach', 'Peach'], ['white', 'White'], ['dark', 'Dark'], ['none', 'Transparent']] },
+    { id: 'pad', label: 'Padding', type: 'range', min: 0, max: 20, value: 8, suffix: '%' },
+    { id: 'rad', label: 'Corner radius', type: 'range', min: 0, max: 40, value: 14, suffix: 'px' },
+    { id: 'shadow', label: 'Shadow', type: 'checkbox', value: true },
+    { id: 'url', label: 'Address bar text', type: 'text', value: 'grainroomapp.vercel.app', when: o => o.frame !== 'plain' }
+  ], () => draw());
+  const cv = makeCanvas(10, 10), wrap = el('div', { class: 'canvas-wrap', style: 'display:none' }, cv), stat = el('span', { class: 'stat' }), dl = el('button', { class: 'btn', type: 'button', disabled: '' }, '⬇ Download PNG');
+  dropzone(root, { multiple: false, label: 'Drop a screenshot here or click to choose', onFiles: async fs => { try { im = await loadImage(fs[0]); draw(); } catch (e) { stat.textContent = '⚠ ' + e.message; } } });
+  root.append(ui.box, el('div', { class: 'bar' }, dl, el('span', { class: 'grow' }), stat), wrap); privacyNote(root);
+  function draw() {
+    if (!im) return; const o = ui.get(), sc = Math.min(1, 2000 / im.w), iw = Math.round(im.w * sc), ih = Math.round(im.h * sc), u = Math.max(1, iw / 900);
+    const bar = o.frame === 'plain' ? 0 : Math.round(40 * u), pad = Math.round(Math.max(iw, ih) * o.pad / 100), r = o.rad * u;
+    const W = iw + 2 * pad, H = ih + bar + 2 * pad; cv.width = W; cv.height = H; cv.style.width = 'auto'; cv.style.maxWidth = '100%';
+    const x = cv.getContext('2d'); x.clearRect(0, 0, W, H);
+    if (o.bgk !== 'none') { const g = GRADS[o.bgk], gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, g[0]); gr.addColorStop(1, g[1]); x.fillStyle = gr; x.fillRect(0, 0, W, H); }
+    const cx = pad, cy = pad, cw = iw, ch = ih + bar, rr = (a, b, c2, d, rad) => { x.beginPath(); if (x.roundRect) x.roundRect(a, b, c2, d, rad); else x.rect(a, b, c2, d); };
+    if (o.shadow) { x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 40 * u; x.shadowOffsetY = 18 * u; x.fillStyle = '#000'; rr(cx, cy, cw, ch, r); x.fill(); x.restore(); }
+    x.save(); rr(cx, cy, cw, ch, r); x.clip();
+    const dark = o.frame === 'browserdark';
+    if (bar) {
+      x.fillStyle = dark ? '#2b2b2f' : '#ececec'; x.fillRect(cx, cy, cw, bar);
+      ['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(cx + 22 * u + i * 20 * u, cy + bar / 2, 6 * u, 0, 7); x.fill(); });
+      const pw = Math.min(cw * .55, 520 * u), ph = 24 * u, px = cx + (cw - pw) / 2, py = cy + (bar - ph) / 2;
+      x.fillStyle = dark ? '#1c1c1f' : '#fff'; rr(px, py, pw, ph, ph / 2); x.fill();
+      x.fillStyle = dark ? '#b5b5bb' : '#6b6b6b'; x.font = '500 ' + 13 * u + 'px "DM Sans", system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(o.url || '', px + pw / 2, py + ph / 2 + 1);
+    }
+    x.drawImage(im.src, cx, cy + bar, iw, ih); x.restore();
+    wrap.style.display = ''; dl.disabled = false; stat.textContent = W + '×' + H + ' px';
+  }
+  dl.onclick = async () => download(await toBlob(cv, 'image/png'), 'grainroom-screenshot.png');
+};
+
 window.GrainroomTools = { crc32, makeZip, buildPdf, readExif, stripJpegMeta, parseRanges, icoFrom, TOOLS };
 function boot() { const r = $('#tool'); if (!r) return; const f = TOOLS[r.dataset.tool]; if (f) f(r); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

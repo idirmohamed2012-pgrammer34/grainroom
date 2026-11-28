@@ -172,6 +172,37 @@ TOOLS += [
            [PRIV, ('Can I rotate only some pages?', 'Yes, enter ranges like 2-4, 7. Leave blank for all pages.'), ('Is quality kept?', 'Yes. The rotation is stored in the PDF and nothing is recompressed.')],
            ['merge-pdf', 'split-pdf', 'image-to-pdf', 'rotate'], ('Free', 'No upload', 'No watermark')),
 ]
+
+TOOLS += [
+    simple('id-photo', '🪪', 'Create', 'ID Photo Maker', 'Make passport, ID card and visa photos at the right size and print them on a 10×15 cm or A4 sheet.', 'ID photo maker: passport, ID card and visa photos',
+           'Crop a portrait to a standard ID size, set the background colour and get a ready-to-print sheet with as many copies as fit. Sizes are at 300 dpi.',
+           ['Add a portrait photo taken facing the camera.', 'Pick the size (for example 35 × 45 mm) and use zoom and the move sliders to centre the face.', 'Download the single photo, or a print sheet for 10×15 cm photo paper or A4.'],
+           [PRIV, ('Which size do I need?', 'It depends on the country and document. 35 × 45 mm is common for passports and ID cards in Europe and many other countries, and 51 × 51 mm (2 × 2 in) for the US. Always check the requirements of the office that issues your document.'),
+            ('Will it be accepted officially?', 'This tool crops and lays out the photo. It does not check official rules such as head size, expression or background, so compare your result with the official guidelines.'),
+            ('How do I print it?', 'Download the 10×15 cm sheet and print it at a photo shop or at home at 100% scale, with no “fit to page”. The thin grey lines show where to cut.'),
+            ('Can I change the background?', 'Yes, choose any colour. Photos with a plain light background work best.')],
+           ['crop-image', 'resize', 'photo-filters', 'image-to-pdf'], ('Free', 'No upload', '300 dpi')),
+    simple('blur-image', '🙈', 'Privacy', 'Blur & Redact Image', 'Blur, pixelate or black out faces, number plates, names and other private details in an image.', 'Blur or hide parts of an image',
+           'Cover private details before you share a screenshot or photo. Drag boxes over faces, plates, addresses or text and choose pixelate, blur or a solid black box.',
+           ['Add an image.', 'Choose pixelate, blur or black box, then click and drag over the area to hide.', 'Undo any box if needed, then download the PNG.'],
+           [PRIV, ('Which effect is the safest?', 'A solid black box hides information completely. Light blur or pixelation can sometimes be partly reversed on small text, so use the black box or strong settings for sensitive data such as numbers and addresses.'),
+            ('Is the hidden part really removed?', 'Yes. The downloaded PNG is a new flat image, and the original pixels under the effect are not stored in it.'),
+            ('Can I undo a box?', 'Yes, use Undo to remove the last box.')],
+           ['remove-exif', 'watermark', 'screenshot-frame', 'crop-image'], ('Free', 'No upload', 'Flat PNG')),
+    simple('qr-code', '▦', 'Create', 'QR Code Generator', 'Create a QR code for a link or text, with custom colours and size, as PNG or SVG.', 'Free QR code generator',
+           'Turn a link, text or contact detail into a QR code. Download it as a sharp PNG or as an SVG that scales to any print size.',
+           ['Type or paste your link or text.', 'Choose size, error correction and colours.', 'Download as PNG or SVG.'],
+           [PRIV, ('Does the QR code expire?', 'No. The data is stored inside the code itself, not on a server, so it works forever and has no scan limit.'),
+            ('Which error correction should I use?', 'Medium is fine for screens. Use High if the code will be printed on rough surfaces or you add a logo on top.'),
+            ('Why is my code hard to scan?', 'Keep strong contrast (dark on light) and a clear margin around it. Very long text makes dense codes, so use a short link when you can.'),
+            ('PNG or SVG?', 'PNG for screens and documents. SVG for printing at any size without blur.')],
+           ['image-to-base64', 'favicon', 'collage', 'screenshot-frame'], ('Free', 'No tracking', 'PNG & SVG')),
+    simple('screenshot-frame', '🖥️', 'Design', 'Screenshot Mockup', 'Put a screenshot in a browser window frame with a gradient background, shadow and rounded corners.', 'Make screenshots look good',
+           'Wrap a plain screenshot in a clean browser window on a colourful background. Ideal for blog posts, product pages and social media.',
+           ['Add a screenshot.', 'Pick the frame style, background, padding and corner radius, and type the address bar text.', 'Download the PNG.'],
+           [PRIV, ('Is the background transparent?', 'Choose “Transparent” to keep the area around the window transparent in the PNG.'), ('What resolution is the result?', 'Large screenshots are kept up to 2000 px wide, so the result stays sharp.')],
+           ['blur-image', 'crop-image', 'compress', 'collage'], ('Free', 'No upload', 'No watermark')),
+]
 BY = {t['slug']: t for t in TOOLS}
 CATS = ['Optimise', 'Edit', 'Convert', 'PDF', 'Create', 'Privacy', 'Design']
 CAT_DESC = {'Edit': 'Rotate, crop and filter photos', 'PDF': 'Merge, split and rotate PDF files', 'Optimise': 'Make images lighter and the right size', 'Convert': 'Switch between image formats and PDF', 'Create': 'Make collages, memes and watermarks', 'Privacy': 'Protect what you share', 'Design': 'Colour tools'}
