@@ -921,6 +921,204 @@ TOOLS['screenshot-frame'] = root => {
   dl.onclick = async () => download(await toBlob(cv, 'image/png'), 'grainroom-screenshot.png');
 };
 
+
+/* ---------- batch 3: simple everyday tools ---------- */
+TOOLS['circle-crop'] = root => batchTool(root, {
+  zipName: 'cropped',
+  options: [
+    { id: 'shape', label: 'Shape', type: 'select', value: 'circle', choices: [['circle', 'Circle'], ['rounded', 'Rounded square'], ['square', 'Square']] },
+    { id: 'size', label: 'Size (px)', type: 'select', value: '512', choices: [['256', '256'], ['512', '512'], ['1024', '1024']] },
+    { id: 'rad', label: 'Corner radius', type: 'range', min: 5, max: 45, value: 22, suffix: '%', when: o => o.shape === 'rounded' },
+    { id: 'fx', label: 'Move left / right', type: 'range', min: 0, max: 100, value: 50, suffix: '%' },
+    { id: 'fy', label: 'Move up / down', type: 'range', min: 0, max: 100, value: 50, suffix: '%' },
+    { id: 'bw', label: 'Border (px)', type: 'range', min: 0, max: 40, value: 0 },
+    { id: 'bc', label: 'Border colour', type: 'color', value: '#ffffff', when: o => o.bw > 0 }
+  ],
+  async process(file, o) {
+    const im = await loadImage(file), S = +o.size, c = makeCanvas(S, S), x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+    const path = (inset) => { x.beginPath(); const r = o.shape === 'circle' ? (S / 2 - inset) : o.shape === 'rounded' ? (S * o.rad / 100) : 0; if (o.shape === 'circle') x.arc(S / 2, S / 2, S / 2 - inset, 0, Math.PI * 2); else if (x.roundRect) x.roundRect(inset, inset, S - 2 * inset, S - 2 * inset, Math.max(0, r - inset)); else x.rect(inset, inset, S - 2 * inset, S - 2 * inset); };
+    const bw = o.bw; path(0); x.clip();
+    const s = Math.max(S / im.w, S / im.h), dw = im.w * s, dh = im.h * s; x.drawImage(im.src, -(dw - S) * o.fx / 100, -(dh - S) * o.fy / 100, dw, dh);
+    if (bw > 0) { x.lineWidth = bw * 2; x.strokeStyle = o.bc; path(0); x.stroke(); }
+    return { blob: await toBlob(c, 'image/png'), name: baseName(file.name) + '-' + o.shape + '.png', note: S + '×' + S + ' · transparent' };
+  }
+});
+
+TOOLS['add-border'] = root => batchTool(root, {
+  zipName: 'bordered',
+  options: [
+    { id: 'w', label: 'Border width', type: 'range', min: 1, max: 20, value: 5, suffix: '%' },
+    { id: 'col', label: 'Colour', type: 'color', value: '#ffffff' },
+    { id: 'inner', label: 'Inner line', type: 'checkbox', value: false },
+    FMTOPT, { ...QOPT, value: 92, when: o => o.fmt !== 'image/png' }
+  ],
+  async process(file, o) {
+    const im = await loadImage(file), type = outType(file, o), b = Math.round(Math.max(im.w, im.h) * o.w / 100);
+    const c = makeCanvas(im.w + 2 * b, im.h + 2 * b), x = c.getContext('2d'); x.fillStyle = o.col; x.fillRect(0, 0, c.width, c.height); x.drawImage(im.src, b, b);
+    if (o.inner) { x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = Math.max(1, b / 25); x.strokeRect(b / 2, b / 2, c.width - b, c.height - b); }
+    return { blob: await toBlob(c, type, o.q / 100), name: baseName(file.name) + '-border.' + EXT[type], note: c.width + '×' + c.height + ' px' };
+  }
+});
+
+TOOLS['pixel-art'] = root => batchTool(root, {
+  zipName: 'pixel-art',
+  options: [
+    { id: 'block', label: 'Pixel size', type: 'range', min: 2, max: 64, value: 12 },
+    { id: 'lv', label: 'Colours per channel (32 = off)', type: 'range', min: 2, max: 32, value: 6 }
+  ],
+  async process(file, o) {
+    const im = await loadImage(file), bs = o.block, w = Math.max(1, Math.round(im.w / bs)), h = Math.max(1, Math.round(im.h / bs));
+    const t = makeCanvas(w, h), x = t.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im.src, 0, 0, w, h);
+    if (o.lv < 32) { const d = x.getImageData(0, 0, w, h), st = 255 / (o.lv - 1); for (let i = 0; i < d.data.length; i += 4) for (let k = 0; k < 3; k++) d.data[i + k] = Math.round(Math.round(d.data[i + k] / st) * st); x.putImageData(d, 0, 0); }
+    const c = makeCanvas(w * bs, h * bs), cx = c.getContext('2d'); cx.imageSmoothingEnabled = false; cx.drawImage(t, 0, 0, c.width, c.height);
+    return { blob: await toBlob(c, 'image/png'), name: baseName(file.name) + '-pixel.png', note: w + '×' + h + ' blocks' };
+  }
+});
+
+TOOLS['split-image'] = root => fileTool(root, {
+  multiple: false, dropLabel: 'Drop an image to split into a grid', button: '⬇ Split into tiles (ZIP)', zipName: 'tiles',
+  options: [
+    { id: 'preset', label: 'Preset', type: 'select', value: '3x3', choices: [['3x3', 'Instagram grid 3 × 3'], ['3x1', 'Carousel 3 × 1'], ['2x1', 'Carousel 2 × 1'], ['2x2', '2 × 2'], ['custom', 'Custom']] },
+    { id: 'cols', label: 'Columns', type: 'number', min: 1, max: 20, value: 3, when: o => o.preset === 'custom' },
+    { id: 'rows', label: 'Rows', type: 'number', min: 1, max: 20, value: 3, when: o => o.preset === 'custom' },
+    { id: 'fmt', label: 'Format', type: 'select', value: 'image/jpeg', choices: [['image/jpeg', 'JPG'], ['image/png', 'PNG']] }
+  ],
+  async run(files, o) {
+    const im = await loadImage(files[0]); const [cols, rows] = o.preset === 'custom' ? [o.cols, o.rows] : o.preset.split('x').map(Number);
+    const tw = Math.floor(im.w / cols), th = Math.floor(im.h / rows), outs = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const cv = makeCanvas(tw, th); cv.getContext('2d').drawImage(im.src, c * tw, r * th, tw, th, 0, 0, tw, th);
+      outs.push({ name: baseName(files[0].name) + '-' + (r * cols + c + 1) + '.' + EXT[o.fmt], blob: await toBlob(cv, o.fmt, .95) });
+    }
+    return outs;
+  }
+});
+
+function loadScript(src, test) { if (test()) return Promise.resolve(); return new Promise((res, rej) => { const s = el('script', { src }); s.onload = () => res(); s.onerror = () => rej(new Error('Could not load a required component. Check your connection and retry.')); document.head.append(s); }); }
+
+TOOLS['gif-maker'] = root => fileTool(root, {
+  accept: 'image/*', reorder: true, dropLabel: 'Drop 2 or more images (each one becomes a frame)', button: '⬇ Create GIF',
+  options: [
+    { id: 'delay', label: 'Time per frame', type: 'range', min: 50, max: 2000, step: 50, value: 500, suffix: ' ms' },
+    { id: 'w', label: 'Width (px)', type: 'select', value: '480', choices: [['320', '320'], ['480', '480'], ['640', '640'], ['800', '800']] },
+    { id: 'fit', label: 'Fit', type: 'select', value: 'contain', choices: [['contain', 'Whole image (with bars)'], ['cover', 'Fill frame (crop)']] },
+    { id: 'bg', label: 'Bar colour', type: 'color', value: '#000000', when: o => o.fit === 'contain' },
+    { id: 'loop', label: 'Loop forever', type: 'checkbox', value: true }
+  ],
+  async run(files, o, say) {
+    if (files.length < 2) throw new Error('Add at least two images');
+    await loadScript('/assets/vendor/gifenc.js', () => window.gifenc); const { GIFEncoder, quantize, applyPalette } = window.gifenc;
+    const first = await loadImage(files[0]), W = +o.w, H = Math.max(2, Math.round(W * first.h / first.w)), gif = GIFEncoder();
+    for (let i = 0; i < files.length; i++) {
+      say('Frame ' + (i + 1) + '/' + files.length + '…');
+      const im = i ? await loadImage(files[i]) : first, c = makeCanvas(W, H), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
+      x.fillStyle = o.bg; x.fillRect(0, 0, W, H);
+      const s = (o.fit === 'cover' ? Math.max : Math.min)(W / im.w, H / im.h), dw = im.w * s, dh = im.h * s; x.drawImage(im.src, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      const d = x.getImageData(0, 0, W, H).data, pal = quantize(d, 256);
+      gif.writeFrame(applyPalette(d, pal), W, H, { palette: pal, delay: o.delay, repeat: o.loop ? 0 : -1 });
+      await new Promise(r => setTimeout(r, 0));
+    }
+    gif.finish(); return [{ name: 'grainroom-animation.gif', blob: new Blob([gif.bytes()], { type: 'image/gif' }) }];
+  }
+});
+
+TOOLS['gradient-generator'] = root => {
+  const ui = optionsUI([
+    { id: 'type', label: 'Type', type: 'select', value: 'linear', choices: [['linear', 'Linear'], ['radial', 'Radial'], ['conic', 'Conic']] },
+    { id: 'ang', label: 'Angle', type: 'range', min: 0, max: 360, value: 135, suffix: '°', when: o => o.type !== 'radial' },
+    { id: 'c1', label: 'Colour 1', type: 'color', value: '#ff6b3d' }, { id: 'c2', label: 'Colour 2', type: 'color', value: '#7f5af0' },
+    { id: 'three', label: 'Add a third colour', type: 'checkbox', value: false }, { id: 'c3', label: 'Colour 3', type: 'color', value: '#ffb84d', when: o => o.three },
+    { id: 'w', label: 'PNG width', type: 'number', min: 16, max: 8000, value: 1920 }, { id: 'h', label: 'PNG height', type: 'number', min: 16, max: 8000, value: 1080 }
+  ], () => draw());
+  const prev = el('div', { style: 'height:220px;border-radius:12px;border:1px solid var(--line);margin-top:8px' });
+  const css = el('textarea', { readonly: '', rows: '3', style: 'width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px monospace;margin-top:10px' });
+  const copy = el('button', { class: 'btn', type: 'button' }, 'Copy CSS'), png = el('button', { class: 'btn outline', type: 'button' }, '⬇ PNG');
+  root.append(ui.box, prev, css, el('div', { class: 'bar' }, copy, png)); privacyNote(root);
+  const stops = o => o.three ? [o.c1, o.c2, o.c3] : [o.c1, o.c2];
+  const cssText = o => { const st = stops(o).join(', '); return 'background: ' + (o.type === 'linear' ? 'linear-gradient(' + o.ang + 'deg, ' + st + ')' : o.type === 'radial' ? 'radial-gradient(circle, ' + st + ')' : 'conic-gradient(from ' + o.ang + 'deg, ' + st + ')') + ';'; };
+  function draw() { const o = ui.get(), t = cssText(o); prev.style.cssText += ';' + t; prev.style.background = t.replace('background: ', '').replace(/;$/, ''); css.value = t; }
+  copy.onclick = () => { css.select(); (navigator.clipboard ? navigator.clipboard.writeText(css.value) : Promise.reject()).then(() => { copy.textContent = 'Copied!'; setTimeout(() => copy.textContent = 'Copy CSS', 1000); }, () => document.execCommand('copy')); };
+  png.onclick = async () => {
+    const o = ui.get(), W = o.w, H = o.h, c = makeCanvas(W, H), x = c.getContext('2d'), st = stops(o); let g;
+    if (o.type === 'linear') { const a = (o.ang - 90) * Math.PI / 180, L = Math.abs(W * Math.cos(a)) + Math.abs(H * Math.sin(a)), dx = Math.cos(a) * L / 2, dy = Math.sin(a) * L / 2; g = x.createLinearGradient(W / 2 - dx, H / 2 - dy, W / 2 + dx, H / 2 + dy); }
+    else if (o.type === 'radial') g = x.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.hypot(W, H) / 2);
+    else if (x.createConicGradient) g = x.createConicGradient((o.ang - 90) * Math.PI / 180, W / 2, H / 2); else g = x.createLinearGradient(0, 0, W, H);
+    st.forEach((col, i) => g.addColorStop(i / (st.length - 1), col)); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    download(await toBlob(c, 'image/png'), 'grainroom-gradient.png');
+  };
+  draw();
+};
+
+TOOLS['placeholder-image'] = root => {
+  const ui = optionsUI([
+    { id: 'w', label: 'Width (px)', type: 'number', min: 16, max: 6000, value: 800 }, { id: 'h', label: 'Height (px)', type: 'number', min: 16, max: 6000, value: 600 },
+    { id: 'bg', label: 'Background', type: 'color', value: '#2e2b26' }, { id: 'fg', label: 'Text colour', type: 'color', value: '#f2efe8' },
+    { id: 'txt', label: 'Text (blank = size)', type: 'text', value: '', placeholder: '800 × 600' },
+    { id: 'fmt', label: 'Format', type: 'select', value: 'image/png', choices: [['image/png', 'PNG'], ['image/jpeg', 'JPG'], ['image/webp', 'WebP']] }
+  ], () => draw());
+  const cv = makeCanvas(10, 10), wrap = el('div', { class: 'canvas-wrap' }, cv), dl = el('button', { class: 'btn', type: 'button' }, '⬇ Download');
+  root.append(ui.box, el('div', { class: 'bar' }, dl), wrap); privacyNote(root);
+  function draw() {
+    const o = ui.get(), W = Math.max(16, o.w || 16), H = Math.max(16, o.h || 16); cv.width = W; cv.height = H; cv.style.width = 'auto'; cv.style.maxWidth = '100%'; cv.style.maxHeight = '360px';
+    const x = cv.getContext('2d'); x.fillStyle = o.bg; x.fillRect(0, 0, W, H); x.strokeStyle = o.fg; x.globalAlpha = .25; x.lineWidth = Math.max(1, W / 400); x.beginPath(); x.moveTo(0, 0); x.lineTo(W, H); x.moveTo(W, 0); x.lineTo(0, H); x.stroke(); x.globalAlpha = 1;
+    const t = o.txt || (W + ' × ' + H), fs = Math.max(10, Math.min(H / 4, W / (t.length * .62 + 1))); x.fillStyle = o.fg; x.font = '700 ' + fs + 'px "DM Sans", system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, W / 2, H / 2);
+  }
+  dl.onclick = async () => { const o = ui.get(); download(await toBlob(cv, o.fmt, .92), 'placeholder-' + cv.width + 'x' + cv.height + '.' + EXT[o.fmt]); };
+  draw();
+};
+
+/* ---------- more PDF tools ---------- */
+TOOLS['pdf-to-jpg'] = root => fileTool(root, {
+  accept: 'application/pdf', multiple: false, dropLabel: 'Drop a PDF here or click to choose', button: '⬇ Convert pages to images', zipName: 'pdf-pages',
+  options: [
+    { id: 'scale', label: 'Quality', type: 'select', value: '2', choices: [['1', 'Screen (72 dpi)'], ['1.5', 'Good (108 dpi)'], ['2', 'High (144 dpi)'], ['3', 'Print (216 dpi)']] },
+    { id: 'fmt', label: 'Format', type: 'select', value: 'image/jpeg', choices: [['image/jpeg', 'JPG'], ['image/png', 'PNG']] },
+    { id: 'pages', label: 'Pages (blank = all)', type: 'text', value: '', placeholder: 'e.g. 1-3, 5' }
+  ],
+  onOptions: (o, files, info) => pdfInfo(files, info),
+  async run(files, o, say) {
+    await loadScript('/assets/vendor/pdf.min.js', () => window.pdfjsLib); const lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdf.worker.min.js';
+    const doc = await lib.getDocument({ data: new Uint8Array(await files[0].arrayBuffer()) }).promise, n = doc.numPages;
+    const idx = o.pages.trim() ? parseRanges(o.pages, n).flat() : Array.from({ length: n }, (_, i) => i), outs = [];
+    for (const i of idx) {
+      say('Page ' + (i + 1) + '/' + n + '…'); const pg = await doc.getPage(i + 1), vp = pg.getViewport({ scale: +o.scale }), c = makeCanvas(vp.width, vp.height), x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); await pg.render({ canvasContext: x, viewport: vp }).promise;
+      outs.push({ name: pdfName(files[0]) + '-page-' + (i + 1) + '.' + EXT[o.fmt], blob: await toBlob(c, o.fmt, .92) });
+    }
+    return outs;
+  }
+});
+TOOLS['delete-pdf-pages'] = root => fileTool(root, {
+  accept: 'application/pdf', multiple: false, dropLabel: 'Drop a PDF here or click to choose', button: '⬇ Delete pages',
+  options: [{ id: 'pages', label: 'Pages to delete (e.g. 2, 4-6)', type: 'text', value: '' }],
+  onOptions: (o, files, info) => pdfInfo(files, info),
+  async run(files, o) {
+    const { PDFDocument } = await loadPdfLib(), d = await PDFDocument.load(await files[0].arrayBuffer(), { ignoreEncryption: true }), n = d.getPageCount();
+    const del = [...new Set(parseRanges(o.pages, n).flat())].sort((a, b) => b - a);
+    if (del.length >= n) throw new Error('You cannot delete every page');
+    del.forEach(i => d.removePage(i)); return [{ name: pdfName(files[0]) + '-edited.pdf', blob: new Blob([await d.save()], { type: 'application/pdf' }) }];
+  }
+});
+TOOLS['pdf-page-numbers'] = root => fileTool(root, {
+  accept: 'application/pdf', multiple: false, dropLabel: 'Drop a PDF here or click to choose', button: '⬇ Add page numbers',
+  options: [
+    { id: 'pos', label: 'Position', type: 'select', value: 'bc', choices: [['bc', 'Bottom centre'], ['br', 'Bottom right'], ['bl', 'Bottom left'], ['tc', 'Top centre'], ['tr', 'Top right'], ['tl', 'Top left']] },
+    { id: 'fmt', label: 'Format', type: 'select', value: 'n', choices: [['n', '1, 2, 3'], ['p', 'Page 1'], ['of', '1 / 10']] },
+    { id: 'size', label: 'Font size', type: 'range', min: 8, max: 28, value: 11, suffix: ' pt' },
+    { id: 'start', label: 'Start at', type: 'number', min: 0, max: 9999, value: 1 }
+  ],
+  onOptions: (o, files, info) => pdfInfo(files, info),
+  async run(files, o) {
+    const { PDFDocument, StandardFonts, rgb } = await loadPdfLib(), d = await PDFDocument.load(await files[0].arrayBuffer(), { ignoreEncryption: true }), f = await d.embedFont(StandardFonts.Helvetica), n = d.getPageCount();
+    d.getPages().forEach((p, i) => {
+      const num = o.start + i, t = o.fmt === 'p' ? 'Page ' + num : o.fmt === 'of' ? num + ' / ' + (o.start + n - 1) : String(num), { width, height } = p.getSize(), tw = f.widthOfTextAtSize(t, o.size), m = 28;
+      const x = o.pos.endsWith('c') ? (width - tw) / 2 : o.pos.endsWith('l') ? m : width - m - tw, y = o.pos.startsWith('b') ? m - 6 : height - m - o.size + 6;
+      p.drawText(t, { x, y, size: o.size, font: f, color: rgb(.2, .2, .2) });
+    });
+    return [{ name: pdfName(files[0]) + '-numbered.pdf', blob: new Blob([await d.save()], { type: 'application/pdf' }) }];
+  }
+});
+
 window.GrainroomTools = { crc32, makeZip, buildPdf, readExif, stripJpegMeta, parseRanges, icoFrom, TOOLS };
 function boot() { const r = $('#tool'); if (!r) return; const f = TOOLS[r.dataset.tool]; if (f) f(r); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
