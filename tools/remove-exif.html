@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/fx.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EXIF Remover — Grainroom", "url": "https://grainroomapp.vercel.app/tools/remove-exif", "applicationCategory": "MultimediaApplication", "operatingSystem": "All", "browserRequirements": "Requires HTML5 support", "description": "Remove GPS location, camera model and other hidden metadata from photos before you share them. Lossless for JPG, private and free, in your browser.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is EXIF data?", "acceptedAnswer": {"@type": "Answer", "text": "EXIF is metadata stored inside a photo: camera make and model, date and time, exposure settings and often the GPS coordinates where it was taken."}}, {"@type": "Question", "name": "Is JPG quality affected?", "acceptedAnswer": {"@type": "Answer", "text": "No. For JPG the metadata blocks are cut out without re-encoding, so pixels are untouched. Colour profiles are kept so colours stay correct."}}, {"@type": "Question", "name": "What about the rotation of my photo?", "acceptedAnswer": {"@type": "Answer", "text": "If a photo relies on an EXIF orientation flag, it is rotated into the correct position and re-saved at high quality so it stays upright after cleaning."}}, {"@type": "Question", "name": "Does it work for PNG and WebP?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They are re-encoded, which drops embedded metadata."}}, {"@type": "Question", "name": "Does it upload my photos?", "acceptedAnswer": {"@type": "Answer", "text": "Never. This matters most for a privacy tool: all processing happens on your device."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://grainroomapp.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://grainroomapp.vercel.app/tools"}, {"@type": "ListItem", "position": 3, "name": "EXIF Remover"}]}</script>
 </head>
 <body>
@@ -46,5 +47,6 @@
 <p style="margin-top:22px">Grainroom App is a web app that runs in your browser. It is separate from the Grainroom Photo Studio mobile app. © 2026 Grainroom.</p>
 </div></footer>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/assets/fx.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 </body></html>
