@@ -181,7 +181,7 @@ TOOLS += [
             ('Will it be accepted officially?', 'This tool crops and lays out the photo. It does not check official rules such as head size, expression or background, so compare your result with the official guidelines.'),
             ('How do I print it?', 'Download the 10×15 cm sheet and print it at a photo shop or at home at 100% scale, with no “fit to page”. The thin grey lines show where to cut.'),
             ('Can I change the background?', 'Yes, choose any colour. Photos with a plain light background work best.')],
-           ['crop-image', 'resize', 'photo-filters', 'image-to-pdf'], ('Free', 'No upload', '300 dpi')),
+           ['passport-photo-morocco', 'passport-photo-france', 'us-passport-photo-maker', 'crop-image'], ('Free', 'No upload', '300 dpi')),
     simple('blur-image', '🙈', 'Privacy', 'Blur & Redact Image', 'Blur, pixelate or black out faces, number plates, names and other private details in an image.', 'Blur or hide parts of an image',
            'Cover private details before you share a screenshot or photo. Drag boxes over faces, plates, addresses or text and choose pixelate, blur or a solid black box.',
            ['Add an image.', 'Choose pixelate, blur or black box, then click and drag over the area to hide.', 'Undo any box if needed, then download the PNG.'],
@@ -256,6 +256,45 @@ TOOLS += [
            [PRIV, ('Can I start at a different number?', 'Yes. Set “Start at” to any number, for example 0 to skip a cover page.'), ('What formats are available?', '1, 2, 3 or Page 1 or 1 / 10.')],
            ['delete-pdf-pages', 'merge-pdf', 'split-pdf', 'rotate-pdf'], ('Free', 'No upload', 'No watermark')),
 ]
+
+def idv(slug, name, title, desc, h1, lead, preset, faq_extra, steps_extra):
+    t = T(slug, '🪪', 'Create', name, title, desc, h1, lead,
+          ['Add a portrait photo: face the camera, even light, neutral expression, plain background.', steps_extra,
+           'Turn on the face guide, centre the head with zoom and the move sliders, then download the single photo or a print sheet.'],
+          [PRIV] + faq_extra + [
+           ('Will it be accepted officially?', 'This tool crops and lays out the photo. It does not check official rules such as head size, expression, background or recent-photo requirements, so always compare your result with the guidelines of the office that issues your document.'),
+           ('How do I print several photos?', 'Download a print sheet (10×15 cm, 4×6 in or A4) and print it at 100% scale with no “fit to page”. The thin grey lines show where to cut. Photo shops can print the sheet too.')],
+          ['id-photo', 'crop-image', 'photo-filters', 'image-to-pdf'], ['Free', 'No upload', '300 dpi'])
+    t['tool'] = 'id-photo'; t['preset'] = preset; t['variant'] = True
+    return t
+
+TOOLS += [
+    idv('passport-photo-morocco', 'Moroccan ID & Passport Photo Maker',
+        'Moroccan ID & Passport Photo Maker (35×45 mm) — Free Online | Grainroom',
+        'Make a 35 × 45 mm photo for a Moroccan ID card (CNIE), passport or visa and print several copies on one sheet. Free, private, runs in your browser.',
+        'Moroccan ID card & passport photo maker',
+        'Prepare a 35 × 45 mm portrait for the CNIE, a passport or a visa application at home, then print a sheet of copies on 10×15 cm photo paper or A4. Nothing is uploaded.',
+        '35x45',
+        [('Which size should I use for the Moroccan CNIE or passport?', '35 × 45 mm is the standard international passport-photo size and the default here. Requirements can differ by document and can change, so confirm the current rules with the office or website that handles your request before you print.'),
+         ('Photo ID in Arabic or French?', 'The tool works the same in any language. Only the photo itself matters: use a recent portrait with a plain light background.')],
+        'Keep the size on 35 × 45 mm, or choose another size if your office asks for it.'),
+    idv('passport-photo-france', 'French ID & Passport Photo Maker (35×45)',
+        'French ID & Passport Photo Maker (35×45 mm) — Free Online | Grainroom',
+        'Create a 35 × 45 mm photo for a French passport, ID card or visa and print copies on one sheet. Free, private, no upload.',
+        'French ID card & passport photo maker (35×45 mm)',
+        'Crop your portrait to 35 × 45 mm, the size used for French identity documents, and print a sheet of copies on 10×15 cm photo paper or A4.',
+        '35x45',
+        [('What size is a French passport or ID photo?', '35 × 45 mm. In France the photo must meet official criteria, such as head position and a plain light background, so check the current rules on the official service-public site before you submit it.')],
+        'Keep the size on 35 × 45 mm.'),
+    idv('us-passport-photo-maker', 'US Passport & Visa Photo Maker (2×2 in)',
+        'US Passport & Visa Photo Maker (2×2 in, 51×51 mm) — Free | Grainroom',
+        'Make a 2 × 2 inch (51 × 51 mm) photo for a US passport or visa and print copies on a 4×6 in sheet. Free and private, runs in your browser.',
+        'US passport & visa photo maker (2×2 inch)',
+        'Create a square 2 × 2 inch (51 × 51 mm) portrait and print several copies on one 4 × 6 inch photo sheet.',
+        '51x51',
+        [('What size is a US passport photo?', '2 × 2 inches (51 × 51 mm). The head must fit inside a specific height range and the background must be plain, so check the US State Department photo requirements before printing.')],
+        'Keep the size on 51 × 51 mm (2 × 2 in) and use the 4×6 in print sheet.'),
+]
 BY = {t['slug']: t for t in TOOLS}
 CATS = ['Optimise', 'Edit', 'Convert', 'PDF', 'Create', 'Privacy', 'Design']
 CAT_DESC = {'Edit': 'Rotate, crop and filter photos', 'PDF': 'Merge, split and rotate PDF files', 'Optimise': 'Make images lighter and the right size', 'Convert': 'Switch between image formats and PDF', 'Create': 'Make collages, memes and watermarks', 'Privacy': 'Protect what you share', 'Design': 'Colour tools'}
@@ -306,7 +345,7 @@ G = {
 SLUG_GLYPH = {'compress': 'compress', 'resize': 'resize', 'rotate': 'rotate', 'crop-image': 'crop', 'photo-filters': 'filters', 'watermark': 'watermark',
   'remove-exif': 'shield', 'blur-image': 'hide', 'collage': 'grid', 'meme': 'smile', 'color-picker': 'dropper', 'image-to-pdf': 'file', 'merge-pdf': 'layers',
   'split-pdf': 'scissors', 'rotate-pdf': 'rotate', 'delete-pdf-pages': 'trash', 'pdf-page-numbers': 'hash', 'pdf-to-jpg': 'image', 'favicon': 'star',
-  'image-to-base64': 'code', 'qr-code': 'qr', 'screenshot-frame': 'window', 'id-photo': 'id', 'circle-crop': 'circle', 'add-border': 'frame', 'pixel-art': 'pixel',
+  'image-to-base64': 'code', 'qr-code': 'qr', 'screenshot-frame': 'window', 'id-photo': 'id', 'passport-photo-morocco': 'id', 'passport-photo-france': 'id', 'us-passport-photo-maker': 'id', 'circle-crop': 'circle', 'add-border': 'frame', 'pixel-art': 'pixel',
   'split-image': 'split', 'gif-maker': 'film', 'gradient-generator': 'palette', 'placeholder-image': 'placeholder'}
 def icon(t, size=44):
     g = G[SLUG_GLYPH.get(t['slug'], 'convert')]
@@ -347,8 +386,8 @@ def head(title, desc, path, ld=(), robots=None):
 def mega(cats, cls=''):
     cols = ''
     for c in cats:
-        items = ''.join(f'<a href="/tools/{t["slug"]}">{icon(t, 28)}<span>{E(t["name"])}</span></a>' for t in TOOLS if t['cat'] == c)
-        big = ' wide' if sum(1 for t in TOOLS if t['cat'] == c) > 10 and len(cats) > 1 else ''
+        items = ''.join(f'<a href="/tools/{t["slug"]}">{icon(t, 28)}<span>{E(t["name"])}</span></a>' for t in TOOLS if t['cat'] == c and not t.get('variant'))
+        big = ' wide' if sum(1 for t in TOOLS if t['cat'] == c and not t.get('variant')) > 10 and len(cats) > 1 else ''
         cols += f'<div class="mcol{big}"><h4>{c}</h4><div class="mitems">{items}</div></div>'
     return f'<div class="mega {cls}" hidden>{cols}</div>'
 
@@ -368,7 +407,7 @@ HEADER = build_header()
 def footer():
     cols = ''
     for c in CATS:
-        items = ''.join(f'<li><a href="/tools/{t["slug"]}">{E(t["name"])}</a></li>' for t in TOOLS if t['cat'] == c)
+        items = ''.join(f'<li><a href="/tools/{t["slug"]}">{E(t["name"])}</a></li>' for t in TOOLS if t['cat'] == c and not t.get('variant'))
         cols += f'<div><h4>{c}</h4><ul>{items}</ul></div>'
     return f'''<footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Grainroom App</h4><ul><li><a href="/editor">Free online photo editor</a></li><li><a href="/tools">All tools</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/fr">Français</a></li><li><a href="{ISSUES}" rel="noopener">Feedback</a></li></ul></div>
@@ -408,7 +447,7 @@ def tool_page(t):
     return (head(t['title'], t['desc'], path, ld) + HEADER + f'''<main class="wrap">
 {crumbs(cr)}
 <div class="hero herorow">{icon(t, 68)}<div><h1>{E(t['h1'])}</h1><p class="lead">{E(t['lead'])}</p><div class="badges">{badges}</div></div></div>
-<div class="toolbox" id="tool" data-tool="{t['slug']}"><noscript><p>This tool needs JavaScript. Nothing is uploaded: it all runs in your browser.</p></noscript></div>
+<div class="toolbox" id="tool" data-tool="{t.get('tool', t['slug'])}"{(' data-preset="' + t['preset'] + '"') if t.get('preset') else ''}><noscript><p>This tool needs JavaScript. Nothing is uploaded: it all runs in your browser.</p></noscript></div>
 <section class="block prose"><h2>How to use it</h2><ol class="steps">{steps}</ol></section>
 <section class="block"><h2>Frequently asked questions</h2>{faqs}</section>
 <section class="block"><h2>More free tools</h2><div class="grid">{rel}</div>
@@ -424,10 +463,10 @@ def hub():
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + '/tools/' + t['slug'], "name": t['name']} for i, t in enumerate(TOOLS)]}},
           crumb_ld(cr)]
     chips = '<button type="button" class="chip on" data-f="all">All</button>' + ''.join(f'<button type="button" class="chip" data-f="{c}">{c}</button>' for c in CATS)
-    cards = ''.join(f'<a class="tcard" href="/tools/{t["slug"]}" data-cat="{t["cat"]}">{icon(t, 56)}<h3>{E(t["name"])}</h3><p>{E(t["lead"].split(". ")[0].rstrip("."))}.</p></a>' for t in TOOLS)
+    cards = ''.join(f'<a class="tcard" href="/tools/{t["slug"]}" data-cat="{t["cat"]}">{icon(t, 56)}<h3>{E(t["name"])}</h3><p>{E(t["lead"].split(". ")[0].rstrip("."))}.</p></a>' for t in TOOLS if not t.get('variant'))
     return (head('Free Online Image & PDF Tools — Compress, Convert, Merge | Grainroom', 'Every tool to work with images and PDFs, free and in your browser: compress, convert, resize, merge, split, watermark, remove EXIF, collage, QR code and more. No upload, no signup.', '/tools', ld) + HEADER + f'''<main class="wrap">
 <div class="hero" style="text-align:center;padding-top:34px"><h1>Every tool to work with images and PDFs</h1><p class="lead" style="margin:0 auto">Free, fast and private. Everything runs in your browser: no upload, no signup, no limits. <span lang="fr">En ligne, dans le navigateur, sans téléchargement.</span></p></div>
-<div class="searchrow"><input id="q" type="search" placeholder="Search {len(TOOLS)} tools (compress, pdf, gif, qr…)" aria-label="Search tools"></div>
+<div class="searchrow"><input id="q" type="search" placeholder="Search {sum(1 for t in TOOLS if not t.get('variant'))} tools (compress, pdf, gif, qr…)" aria-label="Search tools"></div>
 <div class="chips" role="tablist" aria-label="Categories">{chips}</div>
 <div class="tgrid2" id="all">{cards}</div>
 <p id="none" class="stat" style="display:none;color:var(--muted);margin-top:24px;text-align:center">No tool matches your search.</p>

@@ -761,22 +761,25 @@ TOOLS['rotate-pdf'] = root => fileTool(root, {
 /* ---------- ID photo (passport / CNI / visa) ---------- */
 TOOLS['id-photo'] = root => {
   let im = null;
-  const SIZES = [['35x45', '35 × 45 mm (passport / ID, common in EU, Morocco)'], ['51x51', '51 × 51 mm (2 × 2 in, US)'], ['40x50', '40 × 50 mm'], ['30x40', '30 × 40 mm'], ['25x35', '25 × 35 mm (small ID)'], ['custom', 'Custom size (mm)']];
+  const SIZES = [['35x45', '35 × 45 mm: passport / ID (EU, UK, Morocco, France, Japan…)'], ['51x51', '51 × 51 mm (2 × 2 in): USA, India'], ['50x70', '50 × 70 mm: Canada'], ['33x48', '33 × 48 mm: China'], ['40x50', '40 × 50 mm'], ['30x40', '30 × 40 mm (3 × 4 cm)'], ['25x35', '25 × 35 mm (small ID)'], ['custom', 'Custom size (mm)']];
+  const pre = root.dataset.preset; const startSize = SIZES.some(z => z[0] === pre) ? pre : '35x45';
   const ui = optionsUI([
-    { id: 'size', label: 'Photo size', type: 'select', value: '35x45', choices: SIZES },
+    { id: 'size', label: 'Photo size', type: 'select', value: startSize, choices: SIZES },
     { id: 'mw', label: 'Width (mm)', type: 'number', min: 10, max: 120, value: 35, when: o => o.size === 'custom' },
     { id: 'mh', label: 'Height (mm)', type: 'number', min: 10, max: 160, value: 45, when: o => o.size === 'custom' },
     { id: 'zoom', label: 'Zoom', type: 'range', min: 100, max: 300, value: 100, suffix: '%' },
     { id: 'fx', label: 'Move left / right', type: 'range', min: 0, max: 100, value: 50, suffix: '%' },
     { id: 'fy', label: 'Move up / down', type: 'range', min: 0, max: 100, value: 40, suffix: '%' },
-    { id: 'bg', label: 'Background colour', type: 'color', value: '#ffffff' }
+    { id: 'bg', label: 'Background colour', type: 'color', value: '#ffffff' },
+    { id: 'guide', label: 'Show face guide (preview only, not in the download)', type: 'checkbox', value: true }
   ], () => draw());
   const cv = makeCanvas(10, 10), wrap = el('div', { class: 'canvas-wrap', style: 'display:none' }, cv), stat = el('span', { class: 'stat' });
   const b1 = el('button', { class: 'btn', type: 'button', disabled: '' }, '⬇ Single photo');
   const b2 = el('button', { class: 'btn outline', type: 'button', disabled: '' }, '⬇ Print sheet 10×15 cm');
   const b3 = el('button', { class: 'btn outline', type: 'button', disabled: '' }, '⬇ Print sheet A4');
+  const b4 = el('button', { class: 'btn outline', type: 'button', disabled: '' }, '⬇ Print sheet 4×6 in');
   dropzone(root, { multiple: false, label: 'Drop a portrait photo here or click to choose', onFiles: async fs => { try { im = await loadImage(fs[0]); draw(); } catch (e) { stat.textContent = '⚠ ' + e.message; } } });
-  root.append(ui.box, el('div', { class: 'bar' }, b1, b2, b3, el('span', { class: 'grow' }), stat), wrap,
+  root.append(ui.box, el('div', { class: 'bar' }, b1, b2, b3, b4, el('span', { class: 'grow' }), stat), wrap,
     el('p', { class: 'info' }, 'Tip: face the camera, even light, neutral expression. Requirements differ by country and document, so always check the rules of the office that issues yours.')); privacyNote(root);
   const mm = o => o.size === 'custom' ? [o.mw, o.mh] : o.size.split('x').map(Number);
   const px = v => Math.round(v / 25.4 * 300);
@@ -788,8 +791,11 @@ TOOLS['id-photo'] = root => {
   }
   function draw() {
     if (!im) return; const o = ui.get(); const c = photoCanvas(o);
-    cv.width = c.width; cv.height = c.height; cv.getContext('2d').drawImage(c, 0, 0); cv.style.maxHeight = '420px'; cv.style.width = 'auto';
-    wrap.style.display = ''; b1.disabled = b2.disabled = b3.disabled = false;
+    cv.width = c.width; cv.height = c.height; const gx = cv.getContext('2d'); gx.drawImage(c, 0, 0); cv.style.maxHeight = '420px'; cv.style.width = 'auto';
+    if (o.guide) { const W = c.width, H = c.height; gx.save(); gx.lineWidth = Math.max(2, W / 150); gx.strokeStyle = 'rgba(0,200,120,.95)'; gx.setLineDash([W / 30, W / 40]);
+      gx.beginPath(); gx.ellipse(W / 2, H * .43, W * .30, H * .33, 0, 0, Math.PI * 2); gx.stroke();
+      gx.beginPath(); gx.moveTo(W * .12, H * .38); gx.lineTo(W * .88, H * .38); gx.stroke(); gx.restore(); }
+    wrap.style.display = ''; b1.disabled = b2.disabled = b3.disabled = b4.disabled = false;
     const [mw, mh] = mm(o); stat.textContent = mw + '×' + mh + ' mm · ' + c.width + '×' + c.height + ' px @300 dpi';
   }
   function sheet(Wmm, Hmm) {
@@ -803,6 +809,7 @@ TOOLS['id-photo'] = root => {
   }
   b1.onclick = async () => download(await toBlob(photoCanvas(ui.get()), 'image/jpeg', .95), 'grainroom-id-photo.jpg');
   b2.onclick = async () => { const { c, n } = sheet(100, 150); stat.textContent = n + ' photos on the sheet'; download(await toBlob(c, 'image/jpeg', .95), 'grainroom-id-sheet-10x15.jpg'); };
+  b4.onclick = async () => { const { c, n } = sheet(101.6, 152.4); stat.textContent = n + ' photos on the sheet'; download(await toBlob(c, 'image/jpeg', .95), 'grainroom-id-sheet-4x6in.jpg'); };
   b3.onclick = async () => { const { c, n } = sheet(210, 297); stat.textContent = n + ' photos on the sheet'; download(await toBlob(c, 'image/jpeg', .95), 'grainroom-id-sheet-A4.jpg'); };
 };
 
