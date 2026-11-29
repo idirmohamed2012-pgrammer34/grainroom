@@ -1,0 +1,20 @@
+/* Grainroom icon tiles: gradient tile + duotone glyph. Shared by tool pages and the home pages. */
+.ti{position:relative;overflow:hidden;display:inline-grid;place-items:center;flex:none;width:var(--s,44px);height:var(--s,44px);border-radius:calc(var(--s,44px)*.28);
+  background:linear-gradient(155deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 82%,#000));
+  box-shadow:0 6px 16px color-mix(in srgb,var(--c) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.14);
+  transition:transform .22s cubic-bezier(.3,1.5,.5,1),box-shadow .22s}
+.ti::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 80% at 18% 0,rgba(255,255,255,.38),transparent 58%);pointer-events:none}
+.ti svg{position:relative;z-index:1;width:56%;height:56%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));transition:transform .22s}
+.ti .f{fill:#fff;fill-opacity:.3}
+.ti.b svg{transform:translate(-7%,-7%) scale(.9)}
+.ti .fmt{position:absolute;z-index:2;right:calc(var(--s)*.07);bottom:calc(var(--s)*.07);font:700 calc(var(--s)*.19)/1 'DM Sans',system-ui,sans-serif;font-style:normal;
+  letter-spacing:.03em;color:#fff;background:rgba(0,0,0,.3);border-radius:calc(var(--s)*.09);padding:calc(var(--s)*.045) calc(var(--s)*.085)}
+.tcard:hover .ti,.card:hover .ti,.tgrid a:hover .ti,.mcol a:hover .ti,.herorow:hover .ti{transform:translateY(-2px) rotate(-6deg) scale(1.07)}
+.tcard:hover .ti svg,.tgrid a:hover .ti svg{transform:scale(1.06)}
+.tcard:hover .ti.b svg,.tgrid a:hover .ti.b svg{transform:translate(-7%,-7%) scale(.95)}
+.card>.ti{margin-bottom:14px}
+.tgrid a .tt{display:block;min-width:0}
+.ci{width:16px;height:16px;vertical-align:-3px;margin-right:7px;color:var(--c,currentColor);flex:none}
+.mcol h4{display:flex;align-items:center}.mcol h4 .ci{margin-right:7px;vertical-align:0}
+.chip{display:inline-flex;align-items:center}.chip .ci{margin-right:7px;vertical-align:0}
+@media(prefers-reduced-motion:reduce){.ti,.ti svg{transition:none}.tcard:hover .ti,.card:hover .ti,.tgrid a:hover .ti,.mcol a:hover .ti,.herorow:hover .ti{transform:none}}

@@ -256,6 +256,51 @@ TOOLS += [
            [PRIV, ('Can I start at a different number?', 'Yes. Set “Start at” to any number, for example 0 to skip a cover page.'), ('What formats are available?', '1, 2, 3 or Page 1 or 1 / 10.')],
            ['delete-pdf-pages', 'merge-pdf', 'split-pdf', 'rotate-pdf'], ('Free', 'No upload', 'No watermark')),
 ]
+
+NEW = {'remove-bg', 'film-grain', 'ascii-art', 'quote-maker', 'image-info', 'image-compare', 'reorder-pdf'}
+TOOLS += [
+    simple('remove-bg', '🪄', 'Edit', 'Background Remover', 'Remove a plain background from a photo and download a transparent PNG, with adjustable tolerance and soft edges.', 'Remove the background from a photo',
+           'Make a plain background transparent in one click. The colour is detected from the corners, or you pick it. It works best on studio shots, product photos, logos and signatures on white or a solid colour.',
+           ['Drop your images on the box above.', 'Leave "Detect from the corners" on, or pick the colour to remove.', 'Raise the tolerance until the background disappears, then download the transparent PNG.'],
+           [PRIV, ('Does it remove any background?', 'It removes flat, even backgrounds such as white, grey or a studio colour. It is not an AI cut-out, so busy backgrounds like a street or a forest will not be removed cleanly.'),
+            ('Why are parts of my subject disappearing?', 'The subject probably has colours close to the background. Lower the tolerance, or keep "Only the background touching the edges" selected so inside areas are protected.'),
+            ('Is the result transparent?', 'Yes. The download is a PNG with a real alpha channel, ready to place on any other picture.')],
+           ['circle-crop', 'add-border', 'film-grain', 'png-to-webp'], ('Free', 'No upload', 'Transparent PNG')),
+    simple('film-grain', '🎞️', 'Edit', 'Film Grain & Retro Look', 'Add film grain, faded blacks, a warm or cool tint and a vignette to give photos an analogue look.', 'Add film grain and a retro look to photos',
+           'Give clean digital photos the feel of real film: fine grain, lifted blacks, a colour tint and a soft vignette. Tweak each slider and download in batch.',
+           ['Drop your photos on the box above.', 'Set the grain amount and size, then fade, tint and vignette to taste.', 'Download the results or a ZIP.'],
+           [PRIV, ('Is the grain different on every photo?', 'The pattern is the same for every run, so a batch looks consistent and the same settings always give the same result.'),
+            ('Does it work on large photos?', 'Yes. Photos above 4000 px on the long side are scaled down to keep your browser responsive.'),
+            ('Can I make it black and white?', 'Use Photo Filters for black and white, then add the film look. Or open the Grainroom editor for film presets.')],
+           ['photo-filters', 'remove-bg', 'compress', 'add-border'], ('Free', 'No upload', 'Batch')),
+    simple('ascii-art', '🔠', 'Design', 'Image to ASCII Art', 'Turn any picture into ASCII text art, with adjustable width and character sets. Copy it or download it as a text file.', 'Convert an image to ASCII art',
+           'Rebuild a photo out of text characters. Choose the width and the character set, then copy the result or save it as a .txt file.',
+           ['Drop an image on the box above.', 'Choose the width in characters and a character set.', 'Click Copy text, or download the .txt file.'],
+           [PRIV, ('Which settings look best?', 'Around 100 characters wide with the Classic set suits most portraits. Use Reverse brightness if you paste it on a white page instead of a dark one.'),
+            ('Why does the art look stretched when I paste it?', 'ASCII art needs a monospaced font such as Courier or Consolas, and a small line spacing. In chat apps, paste it inside a code block.')],
+           ['pixel-art', 'photo-filters', 'quote-maker', 'resize'], ('Free', 'No upload', 'Copy or .txt')),
+    simple('quote-maker', '💬', 'Create', 'Quote Image Maker', 'Make a quote image for Instagram, Stories or the web, with gradient backgrounds, fonts and your name.', 'Create a quote image',
+           'Type a quote and get a clean, shareable picture. Pick a background, a font and a format for a square post, a portrait, a story or a wide banner.',
+           ['Type or paste your quote and optional author.', 'Choose a background, a font, the format and the alignment.', 'Download the PNG.'],
+           [PRIV, ('Is there a watermark?', 'No. The image is yours to use anywhere.'), ('Which format should I pick?', 'Square 1080 × 1080 for feed posts, Portrait 1080 × 1350 for taller Instagram posts, Story 1080 × 1920 for Stories and Reels, and Wide 1200 × 630 for link previews.'),
+            ('Long quotes?', 'The text shrinks automatically to fit. You can also use the size slider.')],
+           ['meme', 'gradient-generator', 'screenshot-frame', 'placeholder-image'], ('Free', 'No watermark', 'No upload')),
+    simple('image-info', 'ℹ️', 'Privacy', 'Image Info Viewer', 'See the size, dimensions, aspect ratio, print size, transparency, camera and GPS data of any image.', 'Image info: size, dimensions and metadata',
+           'Find out everything about a picture in one place: pixel size, megapixels, aspect ratio, print size at 300 dpi, transparency, camera details and whether GPS location is hidden inside.',
+           ['Drop an image on the box above.', 'Read the details in the table.', 'If GPS data is embedded, open the EXIF remover to clean the photo before sharing.'],
+           [PRIV, ('What is the print size?', 'The size the picture would be printed at 300 dpi, the usual quality for photo prints.'), ('Why is there no camera data?', 'Only JPG photos from cameras and phones usually carry EXIF. Screenshots, PNGs and photos from social apps often have it stripped already.')],
+           ['remove-exif', 'compress', 'resize', 'color-picker'], ('Free', 'No upload')),
+    simple('image-compare', '↔️', 'Optimise', 'Before & After Slider', 'Compare two images with a draggable slider, and download the split picture. Great for edits, retouching and compression checks.', 'Compare two images with a slider',
+           'Show a before and after in one picture. Drag the slider to reveal the difference, then download the split image to share.',
+           ['Drop two images: the "before" first, then the "after".', 'Drag the slider to compare them.', 'Click Download split image to save what you see.'],
+           [PRIV, ('Do the images need the same size?', 'No. The after image is scaled to fill the frame of the before image, so use two versions of the same picture for the best result.'), ('Can I swap them?', 'Yes, use the Swap button.'), ('What does the download contain?', 'A PNG with the before on the left and the after on the right, split where the slider is.')],
+           ['compress', 'photo-filters', 'film-grain', 'resize'], ('Free', 'No upload')),
+    simple('reorder-pdf', '🔀', 'PDF', 'Reorder PDF Pages', 'Rearrange the pages of a PDF, reverse them or duplicate pages by typing the new order.', 'Reorder PDF pages online',
+           'Put pages in a new order, reverse a whole document, or repeat a page. Type the order you want, for example 3, 1, 2.',
+           ['Add a PDF. The page count appears.', 'Type the new page order, or choose Reverse all pages.', 'Click Reorder pages and download.'],
+           [PRIV, ('How do I write the order?', 'Use commas and dashes: 3, 1, 2 puts page 3 first. 5-1 counts down from 5 to 1. You can repeat a page to duplicate it, for example 1, 1, 2.'), ('Do pages I leave out disappear?', 'Yes. Only the pages you list are kept, so this also works to extract pages in a custom order.'), ('Is quality kept?', 'Yes. Pages are copied without recompressing.')],
+           ['merge-pdf', 'split-pdf', 'delete-pdf-pages', 'rotate-pdf'], ('Free', 'No upload', 'No watermark')),
+]
 BY = {t['slug']: t for t in TOOLS}
 CATS = ['Optimise', 'Edit', 'Convert', 'PDF', 'Create', 'Privacy', 'Design']
 CAT_DESC = {'Edit': 'Rotate, crop and filter photos', 'PDF': 'Merge, split and rotate PDF files', 'Optimise': 'Make images lighter and the right size', 'Convert': 'Switch between image formats and PDF', 'Create': 'Make collages, memes and watermarks', 'Privacy': 'Protect what you share', 'Design': 'Colour tools'}
@@ -269,49 +314,81 @@ GTM_NS = '''<!-- Google Tag Manager (noscript) -->
 <!-- End Google Tag Manager (noscript) -->
 '''
 
-# ---- icon system: coloured tile + simple line glyph (original artwork) ----
+# ---- icon system: gradient tile + duotone glyph (original artwork) ----
+# Shapes with class="f" get a soft white fill (see assets/icons.css) for the two-tone look.
 COL = {'Optimise': '#2fb872', 'Edit': '#8b5cf6', 'Convert': '#f59e0b', 'PDF': '#ef5b3c', 'Create': '#3b82f6', 'Privacy': '#0ea5b7', 'Design': '#ec4899'}
+PAGE = '<path class="f" d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>'
 G = {
- 'compress': '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
- 'convert': '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
- 'resize': '<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>',
- 'rotate': '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
- 'crop': '<path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/>',
- 'filters': '<path d="M4 6h8M17 6h3M4 12h3M12 12h8M4 18h10M19 18h1"/><circle cx="14.5" cy="6" r="2"/><circle cx="9.5" cy="12" r="2"/><circle cx="16.5" cy="18" r="2"/>',
- 'watermark': '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
- 'shield': '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 5-5"/>',
- 'hide': '<path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6a14 14 0 0 1-3 3.6M6.5 7.6C4.6 9 3.3 10.8 2.5 12c1 2 4.5 6 9.5 6 1.4 0 2.7-.3 3.8-.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
- 'grid': '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
- 'smile': '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/>',
- 'dropper': '<path d="M15 4l5 5-3 3-5-5zM12 7l-8 8v5h5l8-8"/>',
- 'file': '<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 13h6M10 17h6"/>',
- 'layers': '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
- 'scissors': '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/>',
- 'trash': '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
- 'hash': '<path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>',
- 'image': '<path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15" cy="9" r="1"/>',
- 'star': '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
- 'code': '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
- 'qr': '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2M14 18h2v2h4v-4"/>',
- 'window': '<path d="M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01"/>',
- 'id': '<path d="M3 6h18v12H3z"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.5-1.5 1.7-2 2.5-2s2 .5 2.5 2M13 10h5M13 14h4"/>',
- 'circle': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
- 'frame': '<path d="M3 3h18v18H3zM7 7h10v10H7z"/>',
- 'pixel': '<path d="M4 4h5v5H4zM15 4h5v5h-5zM9.5 9.5h5v5h-5zM4 15h5v5H4zM15 15h5v5h-5z"/>',
- 'split': '<path d="M3 3h18v18H3zM12 3v18M3 12h18"/>',
- 'film': '<path d="M3 5h18v14H3zM7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
- 'palette': '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-6-4-11-8-11z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>',
- 'placeholder': '<path d="M3 5h18v14H3zM3 5l18 14M21 5L3 19"/>',
+ '_conv': '<rect class="f" x="3" y="3" width="13" height="11" rx="2"/><path d="M3 11l3.5-3.5L10 11l2-2 4 4"/><path d="M11 19h10M18 16l3 3-3 3"/>',
+ 'compress': '<rect class="f" x="4" y="9.5" width="16" height="5" rx="2"/><path d="M12 3v6M9 6l3 3 3-3M12 21v-6M9 18l3-3 3 3"/>',
+ 'resize': '<rect class="f" x="4" y="10" width="10" height="10" rx="2"/><path d="M13 4h7v7M20 4l-7 7"/>',
+ 'watermark': '<path class="f" d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.3 15.2a3 3 0 0 0 2.4 2.1"/>',
+ 'remove-exif': '<path class="f" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/><path d="M4 4l16 16"/>',
+ 'collage': '<rect class="f" x="3.5" y="3.5" width="8" height="10" rx="1.5"/><rect x="14" y="3.5" width="6.5" height="6" rx="1.5"/><rect x="14" y="12" width="6.5" height="8.5" rx="1.5"/><rect x="3.5" y="16" width="8" height="4.5" rx="1.5"/>',
+ 'meme': '<circle class="f" cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/>',
+ 'color-picker': '<path class="f" d="M15 4l5 5-3 3-5-5z"/><path d="M12 7l-8 8v5h5l8-8"/>',
+ 'image-to-pdf': PAGE + '<path d="M9.5 12h5M9.5 15h5M9.5 18h3"/>',
+ 'rotate': '<rect class="f" x="9" y="9" width="6" height="6" rx="1"/><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+ 'crop-image': '<rect class="f" x="8.5" y="8.5" width="6" height="6" rx="1"/><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/>',
+ 'photo-filters': '<path d="M4 6h8M17 6h3M4 12h3M12 12h8M4 18h10M19 18h1"/><circle class="f" cx="14.5" cy="6" r="2"/><circle class="f" cx="9.5" cy="12" r="2"/><circle class="f" cx="16.5" cy="18" r="2"/>',
+ 'favicon': '<path class="f" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ 'image-to-base64': '<rect class="f" x="3" y="5" width="18" height="14" rx="3"/><path d="M9.5 9.5L7 12l2.5 2.5M14.5 9.5L17 12l-2.5 2.5M13 8.5l-2 7"/>',
+ 'merge-pdf': '<path class="f" d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5M3 17.5l9 4.5 9-4.5"/>',
+ 'split-pdf': PAGE + '<path d="M3 14h18" stroke-dasharray="2.4 2.4"/>',
+ 'rotate-pdf': '<rect class="f" x="8" y="8" width="8" height="8" rx="1.5"/><path d="M20 9a8.5 8.5 0 0 0-14.5-3M5.5 2.5V6H9M4 15a8.5 8.5 0 0 0 14.5 3M18.5 21.5V18H15"/>',
+ 'id-photo': '<rect class="f" x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.5-1.6 1.8-2.3 3.2-2.3s2.7.7 3.2 2.3M14 10h4.5M14 13.5h3"/>',
+ 'blur-image': '<path class="f" d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4l16 16"/>',
+ 'qr-code': '<rect class="f" x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2h-2z"/>',
+ 'screenshot-frame': '<rect class="f" x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6.5 6.8h.01M9.5 6.8h.01"/>',
+ 'circle-crop': '<circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="10" r="2.6"/><path d="M6.8 17.5c1-2.2 2.9-3.2 5.2-3.2s4.2 1 5.2 3.2"/>',
+ 'add-border': '<rect x="3" y="3" width="18" height="18" rx="2.5"/><rect class="f" x="7" y="7" width="10" height="10" rx="1"/>',
+ 'pixel-art': '<path class="f" d="M4 4h5v5H4zM15 4h5v5h-5zM9.5 9.5h5v5h-5zM4 15h5v5H4zM15 15h5v5h-5z"/>',
+ 'split-image': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><rect class="f" x="9" y="9" width="6" height="6"/>',
+ 'gif-maker': '<rect class="f" x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/>',
+ 'gradient-generator': '<path class="f" d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-6-4-11-8-11z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>',
+ 'placeholder-image': '<rect class="f" x="3" y="5" width="18" height="14" rx="2"/><path d="M3 5l18 14M21 5L3 19"/>',
+ 'pdf-to-jpg': PAGE + '<path d="M8.5 18l2.5-3 2 2 1.5-1.5"/><circle cx="11" cy="11.5" r=".6"/>',
+ 'delete-pdf-pages': PAGE + '<path d="M9.5 12l5 5M14.5 12l-5 5"/>',
+ 'pdf-page-numbers': PAGE + '<path d="M10.5 11l-1 7M14.5 11l-1 7M8.5 13.2h7M8.2 16h7"/>',
 }
-SLUG_GLYPH = {'compress': 'compress', 'resize': 'resize', 'rotate': 'rotate', 'crop-image': 'crop', 'photo-filters': 'filters', 'watermark': 'watermark',
-  'remove-exif': 'shield', 'blur-image': 'hide', 'collage': 'grid', 'meme': 'smile', 'color-picker': 'dropper', 'image-to-pdf': 'file', 'merge-pdf': 'layers',
-  'split-pdf': 'scissors', 'rotate-pdf': 'rotate', 'delete-pdf-pages': 'trash', 'pdf-page-numbers': 'hash', 'pdf-to-jpg': 'image', 'favicon': 'star',
-  'image-to-base64': 'code', 'qr-code': 'qr', 'screenshot-frame': 'window', 'id-photo': 'id', 'circle-crop': 'circle', 'add-border': 'frame', 'pixel-art': 'pixel',
-  'split-image': 'split', 'gif-maker': 'film', 'gradient-generator': 'palette', 'placeholder-image': 'placeholder'}
+
+G.update({
+ 'remove-bg': '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5" stroke-dasharray="3 2.6"/><circle class="f" cx="12" cy="10" r="3"/><path class="f" d="M6.5 19c.6-3 2.7-4.7 5.5-4.7s4.9 1.7 5.5 4.7z"/>',
+ 'film-grain': '<rect class="f" x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h.01M12 8h.01M16 10h.01M9.5 13h.01M14 14h.01M7.5 16.5h.01M17 17h.01M12 17h.01"/>',
+ 'ascii-art': '<rect class="f" x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 9h2M12 9h4.5M7.5 12.5h5M15 12.5h1.5M7.5 16h3M13 16h3.5"/>',
+ 'quote-maker': '<g transform="translate(0 2.5)"><path class="f" d="M4 15V9a5 5 0 0 1 5-5v3a2 2 0 0 0-2 2v1h4v5zM14 15V9a5 5 0 0 1 5-5v3a2 2 0 0 0-2 2v1h4v5z"/></g>',
+ 'image-info': '<circle class="f" cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/>',
+ 'image-compare': '<rect class="f" x="3" y="5" width="18" height="14" rx="2.5"/><path d="M12 3v18M8.5 10l-2.5 2 2.5 2M15.5 10l2.5 2-2.5 2"/>',
+ 'reorder-pdf': PAGE + '<path d="M9 11.5h6M13 9.5l2 2-2 2M15 17.5H9M11 15.5l-2 2 2 2"/>',
+})
+BADGE_NEW = {'remove-bg': 'PNG', 'reorder-pdf': 'PDF', 'ascii-art': 'TXT'}
+# small format label shown on the tile (the target format for converters)
+BADGE = {'gif-maker': 'GIF', 'image-to-pdf': 'PDF', 'pdf-to-jpg': 'JPG', 'favicon': 'ICO', 'image-to-base64': '64', 'split-pdf': 'PDF', 'merge-pdf': 'PDF',
+         'rotate-pdf': 'PDF', 'delete-pdf-pages': 'PDF', 'pdf-page-numbers': 'PDF', 'qr-code': 'SVG'}
+BADGE.update(BADGE_NEW)
+# category glyphs (stroke only, used in chips and menu headings)
+CATG = {
+ 'All': '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+ 'Optimise': '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+ 'Edit': '<path d="M4 6h8M17 6h3M4 12h3M12 12h8M4 18h10M19 18h1"/><circle cx="14.5" cy="6" r="2"/><circle cx="9.5" cy="12" r="2"/><circle cx="16.5" cy="18" r="2"/>',
+ 'Convert': '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+ 'PDF': '<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 13h6M10 17h6"/>',
+ 'Create': '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+ 'Privacy': '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 5-5"/>',
+ 'Design': '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-6-4-11-8-11z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>',
+}
+def tile(glyph, color, size=44, badge=''):
+    fmt = f'<i class="fmt">{badge}</i>' if badge and size >= 40 else ''
+    cls = 'ti b' if fmt else 'ti'
+    return (f'<span class="{cls}" style="--c:{color};--s:{size}px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round">{glyph}</svg>{fmt}</span>')
 def icon(t, size=44):
-    g = G[SLUG_GLYPH.get(t['slug'], 'convert')]
-    return (f'<span class="ti" style="--c:{COL[t["cat"]]};--s:{size}px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" '
-            f'stroke-linecap="round" stroke-linejoin="round">{g}</svg></span>')
+    slug = t['slug']
+    badge = BADGE.get(slug) or (slug.split('-to-')[1].upper() if '-to-' in slug else '')
+    return tile(G.get(slug) or G['_conv'], COL[t['cat']], size, badge)
+def cat_icon(c):
+    return (f'<svg class="ci" style="--c:{COL.get(c, "#ff6b3d")}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{CATG[c]}</svg>')
 CHEV = '<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap">'
@@ -338,7 +415,9 @@ def head(title, desc, path, ld=(), robots=None):
 <meta name="twitter:card" content="summary_large_image">
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/icons.css">
 <link rel="stylesheet" href="/assets/fx.css">
+<link rel="stylesheet" href="/assets/glow.css">
 {''.join(jl(x) for x in ld)}
 </head>
 <body>
@@ -349,7 +428,7 @@ def mega(cats, cls=''):
     for c in cats:
         items = ''.join(f'<a href="/tools/{t["slug"]}">{icon(t, 28)}<span>{E(t["name"])}</span></a>' for t in TOOLS if t['cat'] == c)
         big = ' wide' if sum(1 for t in TOOLS if t['cat'] == c) > 10 and len(cats) > 1 else ''
-        cols += f'<div class="mcol{big}"><h4>{c}</h4><div class="mitems">{items}</div></div>'
+        cols += f'<div class="mcol{big}"><h4>{cat_icon(c)}{c}</h4><div class="mitems">{items}</div></div>'
     return f'<div class="mega {cls}" hidden>{cols}</div>'
 
 def build_header():
@@ -409,6 +488,7 @@ def tool_page(t):
 {crumbs(cr)}
 <div class="hero herorow">{icon(t, 68)}<div><h1>{E(t['h1'])}</h1><p class="lead">{E(t['lead'])}</p><div class="badges">{badges}</div></div></div>
 <div class="toolbox" id="tool" data-tool="{t['slug']}"><noscript><p>This tool needs JavaScript. Nothing is uploaded: it all runs in your browser.</p></noscript></div>
+<div class="trust"><div><b>Private</b><span>Files never leave your device</span></div><div><b>Instant</b><span>No queue, no waiting for a server</span></div><div><b>Free</b><span>No signup, no watermark</span></div></div>
 <section class="block prose"><h2>How to use it</h2><ol class="steps">{steps}</ol></section>
 <section class="block"><h2>Frequently asked questions</h2>{faqs}</section>
 <section class="block"><h2>More free tools</h2><div class="grid">{rel}</div>
@@ -417,21 +497,24 @@ def tool_page(t):
 <script src="/assets/tools.js"></script>
 ''' + footer())
 
+def newtag(t): return '<em class="new">New</em>' if t['slug'] in NEW else ''
+
 def hub():
     cr = [('Home', '/'), ('Tools', None)]
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free online image and PDF tools", "url": SITE + '/tools',
            "description": "Free image and PDF tools that run in your browser: compress, convert, resize, merge, split, watermark, remove EXIF, collage, meme, QR code and more.",
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + '/tools/' + t['slug'], "name": t['name']} for i, t in enumerate(TOOLS)]}},
           crumb_ld(cr)]
-    chips = '<button type="button" class="chip on" data-f="all">All</button>' + ''.join(f'<button type="button" class="chip" data-f="{c}">{c}</button>' for c in CATS)
-    cards = ''.join(f'<a class="tcard" href="/tools/{t["slug"]}" data-cat="{t["cat"]}">{icon(t, 56)}<h3>{E(t["name"])}</h3><p>{E(t["lead"].split(". ")[0].rstrip("."))}.</p></a>' for t in TOOLS)
+    chips = f'<button type="button" class="chip on" data-f="all">{cat_icon("All")}All</button>' + ''.join(f'<button type="button" class="chip" data-f="{c}">{cat_icon(c)}{c}</button>' for c in CATS)
+    cards = ''.join(f'<a class="tcard" href="/tools/{t["slug"]}" data-cat="{t["cat"]}">{icon(t, 56)}<h3>{E(t["name"])}{newtag(t)}</h3><p>{E(t["lead"].split(". ")[0].rstrip("."))}.</p></a>' for t in TOOLS)
     return (head('Free Online Image & PDF Tools — Compress, Convert, Merge | Grainroom', 'Every tool to work with images and PDFs, free and in your browser: compress, convert, resize, merge, split, watermark, remove EXIF, collage, QR code and more. No upload, no signup.', '/tools', ld) + HEADER + f'''<main class="wrap">
-<div class="hero" style="text-align:center;padding-top:34px"><h1>Every tool to work with images and PDFs</h1><p class="lead" style="margin:0 auto">Free, fast and private. Everything runs in your browser: no upload, no signup, no limits. <span lang="fr">En ligne, dans le navigateur, sans téléchargement.</span></p></div>
+<div class="hero hub-hero"><span class="eyebrow">{len(TOOLS)} free tools · no upload</span><h1>Every tool to work with <em>images and PDFs</em></h1><p class="lead" style="margin:0 auto">Free, fast and private. Everything runs in your browser: no upload, no signup, no limits. <span lang="fr">En ligne, dans le navigateur, sans téléchargement.</span></p></div>
+<div class="stats"><div><b>{len(TOOLS)}</b><span>free tools</span></div><div><b>0</b><span>files uploaded</span></div><div><b>0</b><span>signups</span></div><div><b>∞</b><span>files per day</span></div></div>
 <div class="searchrow"><input id="q" type="search" placeholder="Search {len(TOOLS)} tools (compress, pdf, gif, qr…)" aria-label="Search tools"></div>
 <div class="chips" role="tablist" aria-label="Categories">{chips}</div>
 <div class="tgrid2" id="all">{cards}</div>
 <p id="none" class="stat" style="display:none;color:var(--muted);margin-top:24px;text-align:center">No tool matches your search.</p>
-<a class="tcard wide" href="/editor">{'<span class="ti" style="--c:#ff6b3d;--s:56px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15" cy="9" r="1"/></svg></span>'}<div><h3>Grainroom Photo Editor</h3><p>Need more than a quick fix? Layers, masks, selections, retouching and film looks, free in your browser.</p></div></a>
+<a class="tcard wide" href="/editor">{tile(G['placeholder-image'].replace('M3 5l18 14M21 5L3 19', 'M4 16l5-5 4 4 3-3 4 4') , '#ff6b3d', 56)}<div><h3>Grainroom Photo Editor</h3><p>Need more than a quick fix? Layers, masks, selections, retouching and film looks, free in your browser.</p></div></a>
 </main>
 <script>(function(){{var q=document.getElementById('q'),n=document.getElementById('none'),cur='all';function run(){{var v=q.value.trim().toLowerCase(),shown=0;document.querySelectorAll('#all .tcard').forEach(function(c){{var m=(cur==='all'||c.dataset.cat===cur)&&(!v||c.textContent.toLowerCase().indexOf(v)>-1||(c.getAttribute('href')||'').indexOf(v)>-1);c.style.display=m?'':'none';if(m)shown++}});n.style.display=shown?'none':''}}q.addEventListener('input',run);document.querySelectorAll('.chip').forEach(function(b){{b.addEventListener('click',function(){{cur=b.dataset.f;document.querySelectorAll('.chip').forEach(function(x){{x.classList.toggle('on',x===b)}});run()}})}})}})();</script>
 ''' + footer())
