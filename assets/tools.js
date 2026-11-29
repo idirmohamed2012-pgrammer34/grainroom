@@ -153,7 +153,7 @@ function dropzone(root, { multiple = true, accept = 'image/*', label = 'Drop ima
   const input = el('input', { type: 'file', accept, hidden: '' }); if (multiple) input.multiple = true;
   const pdfMode = accept.includes('pdf');
   const dz = el('div', { class: 'drop', tabindex: '0', role: 'button', 'aria-label': 'Choose files' }, el('strong', {}, label), el('span', {}, pdfMode ? 'PDF files · processed on your device' : 'JPG, PNG, WebP, GIF, BMP, AVIF, SVG · processed on your device'));
-  const go = fl => { const f = [...fl].filter(x => pdfMode ? (x.type === 'application/pdf' || /\.pdf$/i.test(x.name)) : (x.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|svg)$/i.test(x.name))); if (f.length) onFiles(multiple ? f : f.slice(0, 1)); };
+  const go = fl => { const f = [...fl].filter(x => pdfMode ? (x.type === 'application/pdf' || /\.pdf$/i.test(x.name)) : (x.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|svg|heic|heif)$/i.test(x.name))); if (f.length) onFiles(multiple ? f : f.slice(0, 1)); };
   dz.onclick = () => input.click();
   dz.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } };
   input.onchange = () => { go(input.files); input.value = ''; };
@@ -668,6 +668,24 @@ TOOLS['svg-to-png'] = converter2('png', true);
 TOOLS['avif-to-jpg'] = converter2('jpg'); TOOLS['avif-to-png'] = converter2('png');
 TOOLS['gif-to-png'] = converter2('png'); TOOLS['gif-to-jpg'] = converter2('jpg');
 TOOLS['bmp-to-jpg'] = converter2('jpg'); TOOLS['bmp-to-png'] = converter2('png');
+
+/* ---------- HEIC / HEIF (iPhone photos) ---------- */
+function heicConverter(to) {
+  return root => batchTool(root, {
+    zipName: 'heic-to-' + to,
+    dropLabel: 'Drop HEIC photos here or click to choose',
+    options: [{ ...QOPT, value: 92, when: () => to === 'jpg' }],
+    async process(file, o) {
+      await loadScript('/assets/vendor/heic2any.min.js', () => window.heic2any);
+      const type = to === 'jpg' ? 'image/jpeg' : 'image/png';
+      let out;
+      try { out = await window.heic2any({ blob: file, toType: type, quality: o.q / 100 }); }
+      catch (e) { throw new Error('This file could not be read as HEIC. It may be damaged or already converted.'); }
+      return { blob: Array.isArray(out) ? out[0] : out, name: baseName(file.name) + '.' + to };
+    }
+  });
+}
+TOOLS['heic-to-jpg'] = heicConverter('jpg'); TOOLS['heic-to-png'] = heicConverter('png');
 
 function icoFrom(pngs) { // pngs: [{size, bytes}]
   const n = pngs.length, head = new DataView(new ArrayBuffer(6 + n * 16)); head.setUint16(2, 1, true); head.setUint16(4, n, true);

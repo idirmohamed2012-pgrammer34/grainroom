@@ -152,6 +152,8 @@ TOOLS += [
     conv('svg', 'png', 'SVG', 'PNG', 'Pick the output width for a sharp result at any size.', 'PNG is a raster image, so choose an output width large enough for where you will use it. SVG itself stays perfectly sharp at any size.'),
     conv('avif', 'jpg', 'AVIF', 'JPG', 'Open AVIF photos in software that does not support them yet.', 'JPG is lossy, so keep the quality at 90% or above. Transparent areas are filled with the background colour you choose.'),
     conv('avif', 'png', 'AVIF', 'PNG', 'PNG keeps transparency and works everywhere.', 'PNG is lossless, so no more quality is lost. The file will be larger than the AVIF.'),
+    conv('heic', 'jpg', 'HEIC', 'JPG', 'Photos from an iPhone are saved as HEIC, which many apps and websites still reject. JPG opens everywhere.', 'JPG is lossy, so keep the quality at 90% or above and the difference will be invisible. The converted file is usually larger than the HEIC because HEIC compresses more efficiently.'),
+    conv('heic', 'png', 'HEIC', 'PNG', 'PNG is lossless and works in every editor.', 'PNG is lossless, so no further quality is lost, but the file will be much larger than the HEIC.'),
     conv('gif', 'png', 'GIF', 'PNG', 'Extracts the first frame of the GIF as a PNG.', 'PNG is lossless. For animated GIFs only the first frame is converted.'),
     conv('gif', 'jpg', 'GIF', 'JPG', 'Extracts the first frame of the GIF as a JPG.', 'JPG is lossy but at 90% quality the difference is invisible. For animated GIFs only the first frame is converted.'),
     conv('bmp', 'jpg', 'BMP', 'JPG', 'BMP files are huge. JPG makes them far smaller.', 'JPG is lossy, but at 90% quality the difference is invisible, and the file is usually 90% smaller than the BMP.'),
@@ -339,6 +341,10 @@ TOOLS += [
         [('What size is a US passport photo?', '2 × 2 inches (51 × 51 mm). The head must fit inside a specific height range and the background must be plain, so check the US State Department photo requirements before printing.')],
         'Keep the size on 51 × 51 mm (2 × 2 in) and use the 4×6 in print sheet.'),
 ]
+for _t in TOOLS:
+    if _t['slug'].startswith('heic-to-'):
+        _t['faqs'] += [('Why do my iPhone photos not open on Windows or on websites?', 'iPhones save photos as HEIC (also called HEIF) to save space. Many Windows apps, older software and upload forms do not support it yet, so converting to JPG gives you a file that opens everywhere.'),
+                       ('Can I stop my iPhone from saving HEIC?', 'Yes. On iPhone open Settings, then Camera, then Formats and choose “Most Compatible”. New photos will be saved as JPG. Photos you already took stay HEIC, which is what this converter is for.')]
 BY = {t['slug']: t for t in TOOLS}
 PUB = [t for t in TOOLS if not t.get('variant')]
 CATS = ['Optimise', 'Edit', 'Convert', 'PDF', 'Create', 'Privacy', 'Design']
