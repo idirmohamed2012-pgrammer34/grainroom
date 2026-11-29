@@ -256,6 +256,51 @@ TOOLS += [
            [PRIV, ('Can I start at a different number?', 'Yes. Set “Start at” to any number, for example 0 to skip a cover page.'), ('What formats are available?', '1, 2, 3 or Page 1 or 1 / 10.')],
            ['delete-pdf-pages', 'merge-pdf', 'split-pdf', 'rotate-pdf'], ('Free', 'No upload', 'No watermark')),
 ]
+
+NEW = {'remove-bg', 'film-grain', 'ascii-art', 'quote-maker', 'image-info', 'image-compare', 'reorder-pdf'}
+TOOLS += [
+    simple('remove-bg', '🪄', 'Edit', 'Background Remover', 'Remove a plain background from a photo and download a transparent PNG, with adjustable tolerance and soft edges.', 'Remove the background from a photo',
+           'Make a plain background transparent in one click. The colour is detected from the corners, or you pick it. It works best on studio shots, product photos, logos and signatures on white or a solid colour.',
+           ['Drop your images on the box above.', 'Leave "Detect from the corners" on, or pick the colour to remove.', 'Raise the tolerance until the background disappears, then download the transparent PNG.'],
+           [PRIV, ('Does it remove any background?', 'It removes flat, even backgrounds such as white, grey or a studio colour. It is not an AI cut-out, so busy backgrounds like a street or a forest will not be removed cleanly.'),
+            ('Why are parts of my subject disappearing?', 'The subject probably has colours close to the background. Lower the tolerance, or keep "Only the background touching the edges" selected so inside areas are protected.'),
+            ('Is the result transparent?', 'Yes. The download is a PNG with a real alpha channel, ready to place on any other picture.')],
+           ['circle-crop', 'add-border', 'film-grain', 'png-to-webp'], ('Free', 'No upload', 'Transparent PNG')),
+    simple('film-grain', '🎞️', 'Edit', 'Film Grain & Retro Look', 'Add film grain, faded blacks, a warm or cool tint and a vignette to give photos an analogue look.', 'Add film grain and a retro look to photos',
+           'Give clean digital photos the feel of real film: fine grain, lifted blacks, a colour tint and a soft vignette. Tweak each slider and download in batch.',
+           ['Drop your photos on the box above.', 'Set the grain amount and size, then fade, tint and vignette to taste.', 'Download the results or a ZIP.'],
+           [PRIV, ('Is the grain different on every photo?', 'The pattern is the same for every run, so a batch looks consistent and the same settings always give the same result.'),
+            ('Does it work on large photos?', 'Yes. Photos above 4000 px on the long side are scaled down to keep your browser responsive.'),
+            ('Can I make it black and white?', 'Use Photo Filters for black and white, then add the film look. Or open the Grainroom editor for film presets.')],
+           ['photo-filters', 'remove-bg', 'compress', 'add-border'], ('Free', 'No upload', 'Batch')),
+    simple('ascii-art', '🔠', 'Design', 'Image to ASCII Art', 'Turn any picture into ASCII text art, with adjustable width and character sets. Copy it or download it as a text file.', 'Convert an image to ASCII art',
+           'Rebuild a photo out of text characters. Choose the width and the character set, then copy the result or save it as a .txt file.',
+           ['Drop an image on the box above.', 'Choose the width in characters and a character set.', 'Click Copy text, or download the .txt file.'],
+           [PRIV, ('Which settings look best?', 'Around 100 characters wide with the Classic set suits most portraits. Use Reverse brightness if you paste it on a white page instead of a dark one.'),
+            ('Why does the art look stretched when I paste it?', 'ASCII art needs a monospaced font such as Courier or Consolas, and a small line spacing. In chat apps, paste it inside a code block.')],
+           ['pixel-art', 'photo-filters', 'quote-maker', 'resize'], ('Free', 'No upload', 'Copy or .txt')),
+    simple('quote-maker', '💬', 'Create', 'Quote Image Maker', 'Make a quote image for Instagram, Stories or the web, with gradient backgrounds, fonts and your name.', 'Create a quote image',
+           'Type a quote and get a clean, shareable picture. Pick a background, a font and a format for a square post, a portrait, a story or a wide banner.',
+           ['Type or paste your quote and optional author.', 'Choose a background, a font, the format and the alignment.', 'Download the PNG.'],
+           [PRIV, ('Is there a watermark?', 'No. The image is yours to use anywhere.'), ('Which format should I pick?', 'Square 1080 × 1080 for feed posts, Portrait 1080 × 1350 for taller Instagram posts, Story 1080 × 1920 for Stories and Reels, and Wide 1200 × 630 for link previews.'),
+            ('Long quotes?', 'The text shrinks automatically to fit. You can also use the size slider.')],
+           ['meme', 'gradient-generator', 'screenshot-frame', 'placeholder-image'], ('Free', 'No watermark', 'No upload')),
+    simple('image-info', 'ℹ️', 'Privacy', 'Image Info Viewer', 'See the size, dimensions, aspect ratio, print size, transparency, camera and GPS data of any image.', 'Image info: size, dimensions and metadata',
+           'Find out everything about a picture in one place: pixel size, megapixels, aspect ratio, print size at 300 dpi, transparency, camera details and whether GPS location is hidden inside.',
+           ['Drop an image on the box above.', 'Read the details in the table.', 'If GPS data is embedded, open the EXIF remover to clean the photo before sharing.'],
+           [PRIV, ('What is the print size?', 'The size the picture would be printed at 300 dpi, the usual quality for photo prints.'), ('Why is there no camera data?', 'Only JPG photos from cameras and phones usually carry EXIF. Screenshots, PNGs and photos from social apps often have it stripped already.')],
+           ['remove-exif', 'compress', 'resize', 'color-picker'], ('Free', 'No upload')),
+    simple('image-compare', '↔️', 'Optimise', 'Before & After Slider', 'Compare two images with a draggable slider, and download the split picture. Great for edits, retouching and compression checks.', 'Compare two images with a slider',
+           'Show a before and after in one picture. Drag the slider to reveal the difference, then download the split image to share.',
+           ['Drop two images: the "before" first, then the "after".', 'Drag the slider to compare them.', 'Click Download split image to save what you see.'],
+           [PRIV, ('Do the images need the same size?', 'No. The after image is scaled to fill the frame of the before image, so use two versions of the same picture for the best result.'), ('Can I swap them?', 'Yes, use the Swap button.'), ('What does the download contain?', 'A PNG with the before on the left and the after on the right, split where the slider is.')],
+           ['compress', 'photo-filters', 'film-grain', 'resize'], ('Free', 'No upload')),
+    simple('reorder-pdf', '🔀', 'PDF', 'Reorder PDF Pages', 'Rearrange the pages of a PDF, reverse them or duplicate pages by typing the new order.', 'Reorder PDF pages online',
+           'Put pages in a new order, reverse a whole document, or repeat a page. Type the order you want, for example 3, 1, 2.',
+           ['Add a PDF. The page count appears.', 'Type the new page order, or choose Reverse all pages.', 'Click Reorder pages and download.'],
+           [PRIV, ('How do I write the order?', 'Use commas and dashes: 3, 1, 2 puts page 3 first. 5-1 counts down from 5 to 1. You can repeat a page to duplicate it, for example 1, 1, 2.'), ('Do pages I leave out disappear?', 'Yes. Only the pages you list are kept, so this also works to extract pages in a custom order.'), ('Is quality kept?', 'Yes. Pages are copied without recompressing.')],
+           ['merge-pdf', 'split-pdf', 'delete-pdf-pages', 'rotate-pdf'], ('Free', 'No upload', 'No watermark')),
+]
 BY = {t['slug']: t for t in TOOLS}
 CATS = ['Optimise', 'Edit', 'Convert', 'PDF', 'Create', 'Privacy', 'Design']
 CAT_DESC = {'Edit': 'Rotate, crop and filter photos', 'PDF': 'Merge, split and rotate PDF files', 'Optimise': 'Make images lighter and the right size', 'Convert': 'Switch between image formats and PDF', 'Create': 'Make collages, memes and watermarks', 'Privacy': 'Protect what you share', 'Design': 'Colour tools'}
@@ -275,7 +320,7 @@ COL = {'Optimise': '#2fb872', 'Edit': '#8b5cf6', 'Convert': '#f59e0b', 'PDF': '#
 PAGE = '<path class="f" d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>'
 G = {
  '_conv': '<rect class="f" x="3" y="3" width="13" height="11" rx="2"/><path d="M3 11l3.5-3.5L10 11l2-2 4 4"/><path d="M11 19h10M18 16l3 3-3 3"/>',
- 'compress': '<rect class="f" x="8.5" y="8.5" width="7" height="7" rx="1.5"/><path d="M9 3.5v5.5H3.5M15 3.5v5.5h5.5M9 20.5V15H3.5M15 20.5V15h5.5"/>',
+ 'compress': '<rect class="f" x="4" y="9.5" width="16" height="5" rx="2"/><path d="M12 3v6M9 6l3 3 3-3M12 21v-6M9 18l3-3 3 3"/>',
  'resize': '<rect class="f" x="4" y="10" width="10" height="10" rx="2"/><path d="M13 4h7v7M20 4l-7 7"/>',
  'watermark': '<path class="f" d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.3 15.2a3 3 0 0 0 2.4 2.1"/>',
  'remove-exif': '<path class="f" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/><path d="M4 4l16 16"/>',
@@ -306,9 +351,21 @@ G = {
  'delete-pdf-pages': PAGE + '<path d="M9.5 12l5 5M14.5 12l-5 5"/>',
  'pdf-page-numbers': PAGE + '<path d="M10.5 11l-1 7M14.5 11l-1 7M8.5 13.2h7M8.2 16h7"/>',
 }
+
+G.update({
+ 'remove-bg': '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5" stroke-dasharray="3 2.6"/><circle class="f" cx="12" cy="10" r="3"/><path class="f" d="M6.5 19c.6-3 2.7-4.7 5.5-4.7s4.9 1.7 5.5 4.7z"/>',
+ 'film-grain': '<rect class="f" x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h.01M12 8h.01M16 10h.01M9.5 13h.01M14 14h.01M7.5 16.5h.01M17 17h.01M12 17h.01"/>',
+ 'ascii-art': '<rect class="f" x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 9h2M12 9h4.5M7.5 12.5h5M15 12.5h1.5M7.5 16h3M13 16h3.5"/>',
+ 'quote-maker': '<g transform="translate(0 2.5)"><path class="f" d="M4 15V9a5 5 0 0 1 5-5v3a2 2 0 0 0-2 2v1h4v5zM14 15V9a5 5 0 0 1 5-5v3a2 2 0 0 0-2 2v1h4v5z"/></g>',
+ 'image-info': '<circle class="f" cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/>',
+ 'image-compare': '<rect class="f" x="3" y="5" width="18" height="14" rx="2.5"/><path d="M12 3v18M8.5 10l-2.5 2 2.5 2M15.5 10l2.5 2-2.5 2"/>',
+ 'reorder-pdf': PAGE + '<path d="M9 11.5h6M13 9.5l2 2-2 2M15 17.5H9M11 15.5l-2 2 2 2"/>',
+})
+BADGE_NEW = {'remove-bg': 'PNG', 'reorder-pdf': 'PDF', 'ascii-art': 'TXT'}
 # small format label shown on the tile (the target format for converters)
 BADGE = {'gif-maker': 'GIF', 'image-to-pdf': 'PDF', 'pdf-to-jpg': 'JPG', 'favicon': 'ICO', 'image-to-base64': '64', 'split-pdf': 'PDF', 'merge-pdf': 'PDF',
          'rotate-pdf': 'PDF', 'delete-pdf-pages': 'PDF', 'pdf-page-numbers': 'PDF', 'qr-code': 'SVG'}
+BADGE.update(BADGE_NEW)
 # category glyphs (stroke only, used in chips and menu headings)
 CATG = {
  'All': '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
@@ -360,6 +417,7 @@ def head(title, desc, path, ld=(), robots=None):
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/icons.css">
 <link rel="stylesheet" href="/assets/fx.css">
+<link rel="stylesheet" href="/assets/glow.css">
 {''.join(jl(x) for x in ld)}
 </head>
 <body>
@@ -430,6 +488,7 @@ def tool_page(t):
 {crumbs(cr)}
 <div class="hero herorow">{icon(t, 68)}<div><h1>{E(t['h1'])}</h1><p class="lead">{E(t['lead'])}</p><div class="badges">{badges}</div></div></div>
 <div class="toolbox" id="tool" data-tool="{t['slug']}"><noscript><p>This tool needs JavaScript. Nothing is uploaded: it all runs in your browser.</p></noscript></div>
+<div class="trust"><div><b>Private</b><span>Files never leave your device</span></div><div><b>Instant</b><span>No queue, no waiting for a server</span></div><div><b>Free</b><span>No signup, no watermark</span></div></div>
 <section class="block prose"><h2>How to use it</h2><ol class="steps">{steps}</ol></section>
 <section class="block"><h2>Frequently asked questions</h2>{faqs}</section>
 <section class="block"><h2>More free tools</h2><div class="grid">{rel}</div>
@@ -438,6 +497,8 @@ def tool_page(t):
 <script src="/assets/tools.js"></script>
 ''' + footer())
 
+def newtag(t): return '<em class="new">New</em>' if t['slug'] in NEW else ''
+
 def hub():
     cr = [('Home', '/'), ('Tools', None)]
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free online image and PDF tools", "url": SITE + '/tools',
@@ -445,9 +506,10 @@ def hub():
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + '/tools/' + t['slug'], "name": t['name']} for i, t in enumerate(TOOLS)]}},
           crumb_ld(cr)]
     chips = f'<button type="button" class="chip on" data-f="all">{cat_icon("All")}All</button>' + ''.join(f'<button type="button" class="chip" data-f="{c}">{cat_icon(c)}{c}</button>' for c in CATS)
-    cards = ''.join(f'<a class="tcard" href="/tools/{t["slug"]}" data-cat="{t["cat"]}">{icon(t, 56)}<h3>{E(t["name"])}</h3><p>{E(t["lead"].split(". ")[0].rstrip("."))}.</p></a>' for t in TOOLS)
+    cards = ''.join(f'<a class="tcard" href="/tools/{t["slug"]}" data-cat="{t["cat"]}">{icon(t, 56)}<h3>{E(t["name"])}{newtag(t)}</h3><p>{E(t["lead"].split(". ")[0].rstrip("."))}.</p></a>' for t in TOOLS)
     return (head('Free Online Image & PDF Tools — Compress, Convert, Merge | Grainroom', 'Every tool to work with images and PDFs, free and in your browser: compress, convert, resize, merge, split, watermark, remove EXIF, collage, QR code and more. No upload, no signup.', '/tools', ld) + HEADER + f'''<main class="wrap">
-<div class="hero" style="text-align:center;padding-top:34px"><h1>Every tool to work with images and PDFs</h1><p class="lead" style="margin:0 auto">Free, fast and private. Everything runs in your browser: no upload, no signup, no limits. <span lang="fr">En ligne, dans le navigateur, sans téléchargement.</span></p></div>
+<div class="hero hub-hero"><span class="eyebrow">{len(TOOLS)} free tools · no upload</span><h1>Every tool to work with <em>images and PDFs</em></h1><p class="lead" style="margin:0 auto">Free, fast and private. Everything runs in your browser: no upload, no signup, no limits. <span lang="fr">En ligne, dans le navigateur, sans téléchargement.</span></p></div>
+<div class="stats"><div><b>{len(TOOLS)}</b><span>free tools</span></div><div><b>0</b><span>files uploaded</span></div><div><b>0</b><span>signups</span></div><div><b>∞</b><span>files per day</span></div></div>
 <div class="searchrow"><input id="q" type="search" placeholder="Search {len(TOOLS)} tools (compress, pdf, gif, qr…)" aria-label="Search tools"></div>
 <div class="chips" role="tablist" aria-label="Categories">{chips}</div>
 <div class="tgrid2" id="all">{cards}</div>
