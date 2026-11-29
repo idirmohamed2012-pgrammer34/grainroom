@@ -1126,6 +1126,264 @@ TOOLS['pdf-page-numbers'] = root => fileTool(root, {
   }
 });
 
+/* ---------- v3 tools: background remover, film look, ASCII, quotes, image info, compare, reorder PDF ---------- */
+const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+function copyText(t) {
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  const ta = el('textarea', { style: 'position:fixed;opacity:0' }); ta.value = t; document.body.append(ta); ta.select(); try { document.execCommand('copy'); } finally { ta.remove(); } return Promise.resolve();
+}
+
+/* Background remover: removes a flat colour (detected from the corners or picked) */
+function cornerColor(p, W, H) {
+  let r = 0, g = 0, b = 0, n = 0;
+  for (const [cx, cy] of [[0, 0], [W - 1, 0], [0, H - 1], [W - 1, H - 1]]) for (let dy = 0; dy < 4; dy++) for (let dx = 0; dx < 4; dx++) {
+    const x = clamp(cx + (cx ? -dx : dx), 0, W - 1), y = clamp(cy + (cy ? -dy : dy), 0, H - 1), i = (y * W + x) * 4; r += p[i]; g += p[i + 1]; b += p[i + 2]; n++;
+  }
+  return [r / n, g / n, b / n];
+}
+function removeBackground(d, W, H, key, tol, mode, soft) {
+  const p = d.data, thr = tol / 100 * 220, thr2 = thr * thr, N = W * H, rem = new Uint8Array(N);
+  const dist2 = k => { const i = k * 4, a = p[i] - key[0], b = p[i + 1] - key[1], c = p[i + 2] - key[2]; return a * a + b * b + c * c; };
+  if (mode === 'all') { for (let k = 0; k < N; k++) if (dist2(k) <= thr2) rem[k] = 1; }
+  else {
+    const st = new Int32Array(N); let sp = 0;
+    const seed = k => { if (!rem[k] && dist2(k) <= thr2) { rem[k] = 1; st[sp++] = k; } };
+    for (let x = 0; x < W; x++) { seed(x); seed((H - 1) * W + x); }
+    for (let y = 0; y < H; y++) { seed(y * W); seed(y * W + W - 1); }
+    while (sp) {
+      const k = st[--sp], x = k % W, y = (k - x) / W;
+      if (x > 0) seed(k - 1); if (x < W - 1) seed(k + 1); if (y > 0) seed(k - W); if (y < H - 1) seed(k + W);
+    }
+  }
+  let removed = 0;
+  const edge = [];
+  for (let k = 0; k < N; k++) {
+    if (rem[k]) { p[k * 4 + 3] = 0; removed++; continue; }
+    if (!soft) continue;
+    const x = k % W, y = (k - x) / W;
+    if ((x > 0 && rem[k - 1]) || (x < W - 1 && rem[k + 1]) || (y > 0 && rem[k - W]) || (y < H - 1 && rem[k + W])) edge.push(k);
+  }
+  for (const k of edge) { const a = clamp((Math.sqrt(dist2(k)) - thr * 0.6) / (thr * 0.8), 0, 1); p[k * 4 + 3] = Math.min(p[k * 4 + 3], Math.round(a * 255)); }
+  return removed / N;
+}
+TOOLS['remove-bg'] = root => batchTool(root, {
+  zipName: 'no-background',
+  options: [
+    { id: 'src', label: 'Background colour', type: 'select', value: 'auto', choices: [['auto', 'Detect from the corners'], ['custom', 'Pick a colour']] },
+    { id: 'col', label: 'Colour to remove', type: 'color', value: '#ffffff', when: o => o.src === 'custom' },
+    { id: 'tol', label: 'Tolerance', type: 'range', min: 1, max: 100, value: 28, suffix: '%' },
+    { id: 'mode', label: 'Remove', type: 'select', value: 'edge', choices: [['edge', 'Only the background touching the edges'], ['all', 'This colour everywhere']] },
+    { id: 'soft', label: 'Soft edges', type: 'checkbox', value: true }
+  ],
+  async process(file, o) {
+    const im = await loadImage(file), s = Math.min(1, 4000 / Math.max(im.w, im.h)), c = makeCanvas(im.w * s, im.h * s), x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(im.src, 0, 0, c.width, c.height);
+    const d = x.getImageData(0, 0, c.width, c.height), key = o.src === 'custom' ? hex2rgb(o.col) : cornerColor(d.data, c.width, c.height);
+    const ratio = removeBackground(d, c.width, c.height, key, o.tol, o.mode, o.soft);
+    x.putImageData(d, 0, 0);
+    return { blob: await toBlob(c, 'image/png'), name: baseName(file.name) + '-nobg.png', note: Math.round(ratio * 100) + '% made transparent' };
+  }
+});
+
+/* Film look: grain, faded blacks, tint, vignette */
+function filmLook(d, W, H, o) {
+  const p = d.data, s = Math.max(1, o.gsize | 0), gw = Math.ceil(W / s), gh = Math.ceil(H / s), ch = o.mono ? 1 : 3, rnd = mulberry(1234567);
+  const amp = o.grain / 100 * 70, noise = new Float32Array(gw * gh * ch);
+  for (let i = 0; i < noise.length; i++) noise[i] = (rnd() + rnd() + rnd() - 1.5) * 1.33 * amp;
+  const fade = o.fade / 100, lift = fade * 28, scale = 1 - fade * 0.12, warm = o.warm * 0.45, vig = o.vig / 100;
+  for (let y = 0; y < H; y++) {
+    const ny = (y / H - 0.5) * 2, gy = Math.floor(y / s);
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4, nx = (x / W - 0.5) * 2, r2 = (nx * nx + ny * ny) / 2;
+      let r = p[i] * scale + lift + warm, g = p[i + 1] * scale + lift + warm * 0.15, b = p[i + 2] * scale + lift - warm;
+      const f = Math.min(1, Math.max(0, r2 - 0.18) / 0.82), vm = 1 - vig * f * 0.92; r *= vm; g *= vm; b *= vm;
+      const L = (0.3 * r + 0.59 * g + 0.11 * b) / 255, wgt = 1 - Math.abs(2 * L - 1) * 0.55, gi = (gy * gw + Math.floor(x / s)) * ch;
+      if (o.mono) { const n = noise[gi] * wgt; r += n; g += n; b += n; } else { r += noise[gi] * wgt; g += noise[gi + 1] * wgt; b += noise[gi + 2] * wgt; }
+      p[i] = r < 0 ? 0 : r > 255 ? 255 : r; p[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g; p[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+    }
+  }
+}
+TOOLS['film-grain'] = root => batchTool(root, {
+  zipName: 'film-look',
+  options: [
+    { id: 'grain', label: 'Grain', type: 'range', min: 0, max: 100, value: 35, suffix: '%' },
+    { id: 'gsize', label: 'Grain size', type: 'range', min: 1, max: 4, value: 2 },
+    { id: 'mono', label: 'Monochrome grain', type: 'checkbox', value: true },
+    { id: 'fade', label: 'Faded blacks', type: 'range', min: 0, max: 100, value: 25, suffix: '%' },
+    { id: 'warm', label: 'Tint (cool to warm)', type: 'range', min: -50, max: 50, value: 12 },
+    { id: 'vig', label: 'Vignette', type: 'range', min: 0, max: 100, value: 35, suffix: '%' },
+    FMTOPT, { ...QOPT, value: 92, when: o => o.fmt !== 'image/png' }
+  ],
+  async process(file, o) {
+    const im = await loadImage(file), type = outType(file, o), s = Math.min(1, 4000 / Math.max(im.w, im.h)), c = makeCanvas(im.w * s, im.h * s), x = c.getContext('2d', { willReadFrequently: true });
+    if (type === 'image/jpeg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+    x.drawImage(im.src, 0, 0, c.width, c.height);
+    const d = x.getImageData(0, 0, c.width, c.height); filmLook(d, c.width, c.height, o); x.putImageData(d, 0, 0);
+    return { blob: await toBlob(c, type, o.q / 100), name: baseName(file.name) + '-film.' + EXT[type] };
+  }
+});
+
+/* Image to ASCII art */
+const RAMPS = { classic: ' .:-=+*#%@', detailed: ' .\'`^",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$', blocks: ' ░▒▓█', simple: ' .oO@' };
+function toAscii(data, W, H, ramp, invert) {
+  const chars = [...ramp], n = chars.length; let out = '';
+  for (let y = 0; y < H; y++) {
+    let line = '';
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4, a = data[i + 3] / 255, L = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255 * a;
+      let k = Math.round(L * (n - 1)); if (invert) k = n - 1 - k; line += chars[clamp(k, 0, n - 1)];
+    }
+    out += line.replace(/\s+$/, '') + '\n';
+  }
+  return out;
+}
+TOOLS['ascii-art'] = root => {
+  let im = null, text = '';
+  const ui = optionsUI([
+    { id: 'cols', label: 'Width (characters)', type: 'range', min: 20, max: 220, value: 100 },
+    { id: 'ramp', label: 'Characters', type: 'select', value: 'classic', choices: [['classic', 'Classic'], ['detailed', 'Detailed'], ['blocks', 'Blocks'], ['simple', 'Simple']] },
+    { id: 'invert', label: 'Reverse brightness', type: 'checkbox', value: false }
+  ], () => draw());
+  const pre = el('pre', { class: 'ascii', 'aria-label': 'ASCII art result' }), box = el('div', { class: 'canvas-wrap ascii-wrap', style: 'display:none;text-align:left' }, pre);
+  const copy = el('button', { class: 'btn', type: 'button', disabled: '' }, 'Copy text'), dl = el('button', { class: 'btn outline', type: 'button', disabled: '' }, '⬇ Download .txt'), stat = el('span', { class: 'stat' });
+  dropzone(root, { multiple: false, label: 'Drop an image here or click to choose', onFiles: async fs => { try { im = await loadImage(fs[0]); im.name = fs[0].name; draw(); } catch (e) { stat.textContent = '⚠ ' + e.message; } } });
+  root.append(ui.box, el('div', { class: 'bar' }, copy, dl, el('span', { class: 'grow' }), stat), box); privacyNote(root);
+  function draw() {
+    if (!im) return; const o = ui.get(), W = o.cols, H = Math.max(1, Math.round(im.h / im.w * W * 0.5));
+    const c = makeCanvas(W, H), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im.src, 0, 0, W, H);
+    text = toAscii(x.getImageData(0, 0, W, H).data, W, H, RAMPS[o.ramp], o.invert);
+    pre.textContent = text; box.style.display = ''; copy.disabled = dl.disabled = false; stat.textContent = W + ' × ' + H + ' characters';
+    pre.style.fontSize = Math.max(3, Math.min(11, Math.floor(860 / W * 1.6))) + 'px';
+  }
+  copy.onclick = async () => { try { await copyText(text); stat.textContent = '✓ Copied'; } catch (e) { stat.textContent = '⚠ Copy failed'; } };
+  dl.onclick = () => download(new Blob([text], { type: 'text/plain' }), baseName(im.name || 'image') + '-ascii.txt');
+};
+
+/* Quote maker */
+TOOLS['quote-maker'] = root => {
+  const THEMES = { sunset: GRADS.sunset, ocean: GRADS.ocean, grape: GRADS.grape, forest: GRADS.forest, night: GRADS.night, peach: GRADS.peach, paper: ['#f4efe6', '#e8dfcf'], ink: ['#16130f', '#16130f'] };
+  const LIGHT = { peach: 1, paper: 1 };
+  const FONTS = { serif: '"Playfair Display", Georgia, "Times New Roman", serif', sans: '"DM Sans", system-ui, sans-serif', mono: 'ui-monospace, Menlo, Consolas, monospace' };
+  const ta = el('textarea', { class: 'qtext', rows: '3', maxlength: '400', placeholder: 'Type your quote…', 'aria-label': 'Quote text' }); ta.value = 'The best photograph is the one you actually took.';
+  const ui = optionsUI([
+    { id: 'author', label: 'Author (optional)', type: 'text', value: 'Grainroom', placeholder: 'Name' },
+    { id: 'theme', label: 'Background', type: 'select', value: 'sunset', choices: Object.keys(THEMES).map(k => [k, k[0].toUpperCase() + k.slice(1)]) },
+    { id: 'font', label: 'Font', type: 'select', value: 'serif', choices: [['serif', 'Elegant serif'], ['sans', 'Clean sans'], ['mono', 'Typewriter']] },
+    { id: 'size', label: 'Format', type: 'select', value: '1080x1080', choices: [['1080x1080', 'Square 1080 × 1080'], ['1080x1350', 'Portrait 1080 × 1350'], ['1080x1920', 'Story 1080 × 1920'], ['1200x630', 'Wide 1200 × 630']] },
+    { id: 'align', label: 'Alignment', type: 'select', value: 'center', choices: [['center', 'Centre'], ['left', 'Left']] },
+    { id: 'fs', label: 'Text size', type: 'range', min: 50, max: 140, value: 100, suffix: '%' },
+    { id: 'mark', label: 'Big quote mark', type: 'checkbox', value: true }
+  ], () => draw());
+  const cv = makeCanvas(10, 10), wrap = el('div', { class: 'canvas-wrap' }, cv), dl = el('button', { class: 'btn', type: 'button' }, '⬇ Download PNG'), stat = el('span', { class: 'stat' });
+  root.append(el('div', { class: 'opt', style: 'margin-bottom:12px' }, el('label', {}, 'Quote'), ta), ui.box, el('div', { class: 'bar' }, dl, el('span', { class: 'grow' }), stat), wrap); privacyNote(root);
+  function lines(x, t, maxW) { const out = []; for (const para of t.split('\n')) { let cur = ''; for (const w of para.split(/\s+/).filter(Boolean)) { const test = cur ? cur + ' ' + w : w; if (x.measureText(test).width > maxW && cur) { out.push(cur); cur = w; } else cur = test; } out.push(cur); } return out; }
+  async function draw() {
+    const o = ui.get(), [W, H] = o.size.split('x').map(Number), t = ta.value.trim() || ' ';
+    try { await document.fonts.load('700 40px ' + FONTS[o.font].split(',')[0]); } catch (e) { /* fallback font */ }
+    cv.width = W; cv.height = H; const x = cv.getContext('2d'), [c1, c2] = THEMES[o.theme], light = !!LIGHT[o.theme], fg = light ? '#2a2018' : '#ffffff';
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, c1); g.addColorStop(1, c2); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const pad = Math.round(W * 0.11), maxW = W - pad * 2, left = o.align === 'left';
+    if (o.mark) { x.fillStyle = light ? 'rgba(42,32,24,.12)' : 'rgba(255,255,255,.2)'; x.font = '900 ' + Math.round(H * 0.34) + 'px ' + FONTS.serif; x.textAlign = left ? 'left' : 'center'; x.textBaseline = 'top'; x.fillText('“', left ? pad - W * 0.01 : W / 2, H * 0.05); }
+    let fs = Math.round(Math.min(W, H * 1.15) * 0.075 * o.fs / 100), L;
+    const author = o.author.trim(), reserve = author ? fs * 1.6 : 0;
+    for (;;) { x.font = (o.font === 'serif' ? '700 ' : '600 ') + fs + 'px ' + FONTS[o.font]; L = lines(x, t, maxW); if (L.length * fs * 1.28 + reserve <= H - pad * 1.6 || fs <= 18) break; fs -= 2; }
+    const total = L.length * fs * 1.28 + reserve; let y = (H - total) / 2;
+    x.fillStyle = fg; x.textAlign = left ? 'left' : 'center'; x.textBaseline = 'top'; const px = left ? pad : W / 2;
+    L.forEach(l => { x.fillText(l, px, y); y += fs * 1.28; });
+    if (author) { y += fs * 0.35; x.globalAlpha = .8; x.font = '500 ' + Math.round(fs * 0.5) + 'px ' + FONTS.sans; x.fillText('— ' + author, px, y); x.globalAlpha = 1; }
+    stat.textContent = W + ' × ' + H + ' px';
+  }
+  ta.addEventListener('input', debounce(draw, 120)); dl.onclick = async () => download(await toBlob(cv, 'image/png'), 'grainroom-quote.png'); draw();
+};
+
+/* Image info */
+TOOLS['image-info'] = root => {
+  const out = el('div', { class: 'infogrid' });
+  dropzone(root, { multiple: false, label: 'Drop an image here or click to choose', onFiles: async fs => { try { await analyze(fs[0]); } catch (e) { out.replaceChildren(el('p', { class: 'err' }, '⚠ ' + (e.message || e))); } } });
+  root.append(out); privacyNote(root);
+  async function analyze(f) {
+    const im = await loadImage(f), isJpg = f.type === 'image/jpeg' || /\.jpe?g$/i.test(f.name);
+    const g = gcd(im.w, im.h), s = Math.min(1, 200 / Math.max(im.w, im.h)), c = makeCanvas(im.w * s, im.h * s), x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im.src, 0, 0, c.width, c.height);
+    const d = x.getImageData(0, 0, c.width, c.height).data; let r = 0, gg = 0, b = 0, n = 0, alpha = false;
+    for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 250) alpha = true; r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++; }
+    const avg = rgb2hex(Math.round(r / n), Math.round(gg / n), Math.round(b / n));
+    let ex = null; if (isJpg) ex = readExif(new Uint8Array(await f.arrayBuffer()));
+    const url = URL.createObjectURL(f); setTimeout(() => URL.revokeObjectURL(url), 30000);
+    const cm = v => (v / 300 * 2.54).toFixed(1);
+    const rows = [
+      ['File name', f.name], ['File type', f.type || 'unknown'], ['File size', fmtBytes(f.size)],
+      ['Dimensions', im.w + ' × ' + im.h + ' px'], ['Megapixels', (im.w * im.h / 1e6).toFixed(2) + ' MP'],
+      ['Aspect ratio', (im.w / g) + ':' + (im.h / g) + ' (' + (im.w / im.h).toFixed(3) + ')'], ['Orientation', im.w === im.h ? 'Square' : im.w > im.h ? 'Landscape' : 'Portrait'],
+      ['Print size at 300 dpi', cm(im.w) + ' × ' + cm(im.h) + ' cm'], ['Transparency', alpha ? 'Yes, has transparent pixels' : 'No'], ['Average colour', el('span', {}, el('i', { class: 'dot', style: 'background:' + avg }), avg.toUpperCase())]
+    ];
+    if (ex) {
+      rows.push(['Camera', (ex.make + ' ' + ex.model).trim() || 'Not stored'], ['Date taken', ex.date || 'Not stored'], ['Software', ex.software || 'Not stored']);
+      rows.push(['GPS location', ex.gps ? el('span', { class: 'bad' }, 'Embedded. Remove it with the ', el('a', { href: '/tools/remove-exif' }, 'EXIF remover'), ' before sharing.') : el('span', { class: 'good' }, 'None found')]);
+    } else if (isJpg === false) rows.push(['Metadata', 'EXIF is read from JPG files only']);
+    out.replaceChildren(el('img', { class: 'thumb', src: url, alt: 'Preview of ' + f.name }), el('dl', {}, rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)])));
+  }
+};
+
+/* Before / after comparison slider */
+TOOLS['image-compare'] = root => {
+  const st = { a: null, b: null };
+  const stage = el('div', { class: 'cmp', style: 'display:none' }), ia = el('img', { alt: 'Before' }), ib = el('img', { alt: 'After', class: 'cmp-b' }), line = el('div', { class: 'cmp-line' }, el('i', {}));
+  const la = el('span', { class: 'cmp-tag l' }, 'Before'), lb = el('span', { class: 'cmp-tag r' }, 'After');
+  const pos = el('input', { type: 'range', min: '0', max: '100', value: '50', class: 'cmp-range', 'aria-label': 'Comparison position' });
+  stage.append(ia, ib, line, la, lb);
+  const swap = el('button', { class: 'btn outline', type: 'button', disabled: '' }, '⇄ Swap'), dl = el('button', { class: 'btn', type: 'button', disabled: '' }, '⬇ Download split image'), stat = el('span', { class: 'stat' });
+  dropzone(root, { multiple: true, label: 'Drop two images: first the "before", then the "after"', onFiles: fs => { if (fs.length >= 2) { set('a', fs[0]); set('b', fs[1]); } else set(st.a && !st.b ? 'b' : 'a', fs[0]); } });
+  root.append(el('div', { class: 'bar' }, swap, dl, el('span', { class: 'grow' }), stat), stage, pos); pos.style.display = 'none'; privacyNote(root);
+  async function set(k, f) {
+    try { const im = await loadImage(f); if (st[k]) URL.revokeObjectURL(st[k].url); st[k] = { f, im, url: URL.createObjectURL(f) }; show(); } catch (e) { stat.textContent = '⚠ ' + (e.message || e); }
+  }
+  function move() { const v = pos.value; ib.style.clipPath = 'inset(0 0 0 ' + v + '%)'; line.style.left = v + '%'; }
+  function show() {
+    const A = st.a, B = st.b; if (!A) return; ia.src = A.url; stage.style.display = ''; stage.style.aspectRatio = A.im.w + ' / ' + A.im.h;
+    if (B) { ib.src = B.url; pos.style.display = ''; swap.disabled = dl.disabled = false; stat.textContent = A.im.w + ' × ' + A.im.h + ' px'; } else { ib.removeAttribute('src'); stat.textContent = 'Now add the "after" image'; }
+    move();
+  }
+  pos.addEventListener('input', move);
+  swap.onclick = () => { [st.a, st.b] = [st.b, st.a]; show(); };
+  dl.onclick = async () => {
+    const A = st.a, B = st.b, s = Math.min(1, 2400 / Math.max(A.im.w, A.im.h)), W = Math.round(A.im.w * s), H = Math.round(A.im.h * s), c = makeCanvas(W, H), x = c.getContext('2d'), cut = Math.round(W * pos.value / 100);
+    x.drawImage(A.im.src, 0, 0, W, H);
+    const k = Math.max(W / B.im.w, H / B.im.h), bw = B.im.w * k, bh = B.im.h * k; x.save(); x.beginPath(); x.rect(cut, 0, W - cut, H); x.clip(); x.drawImage(B.im.src, (W - bw) / 2, (H - bh) / 2, bw, bh); x.restore();
+    x.fillStyle = '#fff'; x.fillRect(cut - 2, 0, 4, H); x.beginPath(); x.arc(cut, H / 2, Math.max(14, W / 70), 0, 7); x.fill();
+    download(await toBlob(c, 'image/png'), 'grainroom-compare.png');
+  };
+};
+
+/* Reorder / duplicate / reverse PDF pages */
+function parseOrder(str, n) {
+  const out = [];
+  for (const part of String(str).split(',').map(x => x.trim()).filter(Boolean)) {
+    const m = part.match(/^(\d+)\s*-\s*(\d+)$/) || part.match(/^(\d+)$/);
+    if (!m) throw new Error('Cannot read "' + part + '". Use numbers like 3, 1, 2 or 5-1');
+    const a = +m[1], b = m.length === 2 ? a : +m[2];
+    if (a < 1 || b < 1 || a > n || b > n) throw new Error('Pages must be between 1 and ' + n + ' (got "' + part + '")');
+    for (let i = a; a <= b ? i <= b : i >= b; a <= b ? i++ : i--) out.push(i - 1);
+  }
+  if (!out.length) throw new Error('Enter the new page order, for example 3, 1, 2');
+  return out;
+}
+TOOLS['reorder-pdf'] = root => fileTool(root, {
+  accept: 'application/pdf', multiple: false, dropLabel: 'Drop a PDF here or click to choose', button: '⬇ Reorder pages',
+  options: [
+    { id: 'mode', label: 'Action', type: 'select', value: 'custom', choices: [['custom', 'Type a new page order'], ['reverse', 'Reverse all pages']] },
+    { id: 'order', label: 'New order (e.g. 3, 1, 2 or 5-1)', type: 'text', value: '', when: o => o.mode === 'custom' }
+  ],
+  onOptions: (o, files, info) => pdfInfo(files, info),
+  async run(files, o) {
+    const { PDFDocument } = await loadPdfLib(), src = await PDFDocument.load(await files[0].arrayBuffer(), { ignoreEncryption: true }), n = src.getPageCount();
+    const idx = o.mode === 'reverse' ? Array.from({ length: n }, (_, i) => n - 1 - i) : parseOrder(o.order, n);
+    const dst = await PDFDocument.create(); (await dst.copyPages(src, idx)).forEach(p => dst.addPage(p));
+    return [{ name: pdfName(files[0]) + '-reordered.pdf', blob: new Blob([await dst.save()], { type: 'application/pdf' }) }];
+  }
+});
+
 window.GrainroomTools = { crc32, makeZip, buildPdf, readExif, stripJpegMeta, parseRanges, icoFrom, TOOLS };
 function boot() { const r = $('#tool'); if (!r) return; const f = TOOLS[r.dataset.tool]; if (f) f(r); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
