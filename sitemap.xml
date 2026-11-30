@@ -1,127 +1,1084 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>https://grainroomapp.vercel.app/</loc><lastmod>2026-11-29</lastmod><priority>1.0</priority>
-<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/"/><xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr"/>
+<url><loc>https://grainroomapp.vercel.app/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/fr</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority>
-<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/"/><xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr"/>
+<url><loc>https://grainroomapp.vercel.app/fr</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/editor</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority>
+<url><loc>https://grainroomapp.vercel.app/ar</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority>
+<url><loc>https://grainroomapp.vercel.app/editor</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://grainroomapp.vercel.app/tools</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/compress</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/png-to-jpg</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/jpg-to-png</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/compress</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/compress"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/compress"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/compress"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/compress"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/webp-to-jpg</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/compress</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/compress"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/compress"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/compress"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/compress"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/webp-to-png</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/compress</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/compress"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/compress"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/compress"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/compress"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/jpg-to-webp</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/png-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/png-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/png-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/png-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/png-to-jpg"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/png-to-webp</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/png-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/png-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/png-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/png-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/png-to-jpg"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/resize</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/png-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/png-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/png-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/png-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/png-to-jpg"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/watermark</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/jpg-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/jpg-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/jpg-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/jpg-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/jpg-to-png"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/remove-exif</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/jpg-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/jpg-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/jpg-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/jpg-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/jpg-to-png"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/collage</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/jpg-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/jpg-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/jpg-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/jpg-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/jpg-to-png"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/meme</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/webp-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/webp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/webp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/webp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/webp-to-jpg"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/color-picker</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/webp-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/webp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/webp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/webp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/webp-to-jpg"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/image-to-pdf</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/webp-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/webp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/webp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/webp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/webp-to-jpg"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/rotate</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/webp-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/webp-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/webp-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/webp-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/webp-to-png"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/crop-image</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/webp-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/webp-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/webp-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/webp-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/webp-to-png"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/photo-filters</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/webp-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/webp-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/webp-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/webp-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/webp-to-png"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/favicon</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/jpg-to-webp</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/jpg-to-webp"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/jpg-to-webp"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/jpg-to-webp"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/jpg-to-webp"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/image-to-base64</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/jpg-to-webp</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/jpg-to-webp"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/jpg-to-webp"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/jpg-to-webp"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/jpg-to-webp"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/svg-to-png</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/jpg-to-webp</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/jpg-to-webp"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/jpg-to-webp"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/jpg-to-webp"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/jpg-to-webp"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/avif-to-jpg</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/png-to-webp</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/png-to-webp"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/png-to-webp"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/png-to-webp"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/png-to-webp"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/avif-to-png</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/png-to-webp</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/png-to-webp"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/png-to-webp"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/png-to-webp"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/png-to-webp"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/heic-to-jpg</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/png-to-webp</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/png-to-webp"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/png-to-webp"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/png-to-webp"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/png-to-webp"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/heic-to-png</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/resize</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/resize"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/resize"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/resize"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/resize"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/gif-to-png</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/resize</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/resize"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/resize"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/resize"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/resize"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/gif-to-jpg</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/resize</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/resize"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/resize"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/resize"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/resize"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/bmp-to-jpg</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/watermark</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/watermark"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/watermark"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/watermark"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/watermark"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/bmp-to-png</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/watermark</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/watermark"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/watermark"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/watermark"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/watermark"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/merge-pdf</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/watermark</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/watermark"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/watermark"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/watermark"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/watermark"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/split-pdf</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/remove-exif</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/remove-exif"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/remove-exif"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/remove-exif"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/remove-exif"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/rotate-pdf</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/remove-exif</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/remove-exif"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/remove-exif"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/remove-exif"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/remove-exif"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/id-photo</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/remove-exif</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/remove-exif"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/remove-exif"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/remove-exif"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/remove-exif"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/blur-image</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/collage</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/collage"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/collage"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/collage"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/collage"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/qr-code</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/collage</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/collage"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/collage"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/collage"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/collage"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/screenshot-frame</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/collage</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/collage"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/collage"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/collage"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/collage"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/circle-crop</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/meme</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/meme"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/meme"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/meme"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/meme"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/add-border</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/meme</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/meme"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/meme"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/meme"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/meme"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/pixel-art</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/meme</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/meme"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/meme"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/meme"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/meme"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/split-image</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/color-picker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/color-picker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/color-picker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/color-picker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/color-picker"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/gif-maker</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/color-picker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/color-picker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/color-picker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/color-picker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/color-picker"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/gradient-generator</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/color-picker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/color-picker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/color-picker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/color-picker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/color-picker"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/placeholder-image</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/image-to-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-to-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-to-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-to-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-to-pdf"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/pdf-to-jpg</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/image-to-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-to-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-to-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-to-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-to-pdf"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/delete-pdf-pages</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/image-to-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-to-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-to-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-to-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-to-pdf"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/pdf-page-numbers</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/rotate</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/rotate"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/rotate"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/rotate"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/rotate"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/remove-bg</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/rotate</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/rotate"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/rotate"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/rotate"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/rotate"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/film-grain</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/rotate</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/rotate"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/rotate"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/rotate"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/rotate"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/ascii-art</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/crop-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/crop-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/crop-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/crop-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/crop-image"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/quote-maker</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/crop-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/crop-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/crop-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/crop-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/crop-image"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/image-info</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/crop-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/crop-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/crop-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/crop-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/crop-image"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/image-compare</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/photo-filters</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/photo-filters"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/photo-filters"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/photo-filters"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/photo-filters"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/reorder-pdf</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/photo-filters</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/photo-filters"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/photo-filters"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/photo-filters"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/photo-filters"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/passport-photo-morocco</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/photo-filters</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/photo-filters"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/photo-filters"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/photo-filters"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/photo-filters"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/passport-photo-france</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/favicon</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/favicon"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/favicon"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/favicon"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/favicon"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/tools/us-passport-photo-maker</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/favicon</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/favicon"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/favicon"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/favicon"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/favicon"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/about</loc><lastmod>2026-11-29</lastmod><priority>0.4</priority>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/favicon</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/favicon"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/favicon"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/favicon"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/favicon"/>
 </url>
-<url><loc>https://grainroomapp.vercel.app/privacy</loc><lastmod>2026-11-29</lastmod><priority>0.3</priority>
+<url><loc>https://grainroomapp.vercel.app/tools/image-to-base64</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-to-base64"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-to-base64"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-to-base64"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-to-base64"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/image-to-base64</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-to-base64"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-to-base64"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-to-base64"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-to-base64"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/image-to-base64</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-to-base64"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-to-base64"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-to-base64"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-to-base64"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/svg-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/svg-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/svg-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/svg-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/svg-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/svg-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/svg-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/svg-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/svg-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/svg-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/svg-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/svg-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/svg-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/svg-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/svg-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/avif-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/avif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/avif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/avif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/avif-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/avif-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/avif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/avif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/avif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/avif-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/avif-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/avif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/avif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/avif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/avif-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/avif-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/avif-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/avif-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/avif-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/avif-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/avif-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/avif-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/avif-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/avif-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/avif-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/avif-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/avif-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/avif-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/avif-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/avif-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/heic-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/heic-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/heic-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/heic-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/heic-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/heic-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/heic-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/heic-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/heic-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/heic-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/heic-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/heic-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/heic-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/heic-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/heic-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/heic-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/heic-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/heic-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/heic-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/heic-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/heic-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/heic-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/heic-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/heic-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/heic-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/heic-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/heic-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/heic-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/heic-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/heic-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/gif-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gif-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gif-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gif-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gif-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/gif-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gif-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gif-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gif-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gif-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/gif-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gif-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gif-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gif-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gif-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/gif-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gif-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/gif-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gif-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/gif-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gif-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gif-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/bmp-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/bmp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/bmp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/bmp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/bmp-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/bmp-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/bmp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/bmp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/bmp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/bmp-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/bmp-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/bmp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/bmp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/bmp-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/bmp-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/bmp-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/bmp-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/bmp-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/bmp-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/bmp-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/bmp-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/bmp-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/bmp-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/bmp-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/bmp-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/bmp-to-png</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/bmp-to-png"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/bmp-to-png"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/bmp-to-png"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/bmp-to-png"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/merge-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/merge-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/merge-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/merge-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/merge-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/merge-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/merge-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/merge-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/merge-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/merge-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/merge-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/merge-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/merge-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/merge-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/merge-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/split-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/split-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/split-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/split-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/split-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/split-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/split-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/split-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/split-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/split-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/split-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/split-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/split-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/split-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/split-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/rotate-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/rotate-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/rotate-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/rotate-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/rotate-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/rotate-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/rotate-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/rotate-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/rotate-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/rotate-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/rotate-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/rotate-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/rotate-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/rotate-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/rotate-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/id-photo</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/id-photo"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/id-photo"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/id-photo"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/id-photo"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/id-photo</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/id-photo"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/id-photo"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/id-photo"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/id-photo"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/id-photo</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/id-photo"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/id-photo"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/id-photo"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/id-photo"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/blur-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/blur-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/blur-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/blur-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/blur-image"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/blur-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/blur-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/blur-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/blur-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/blur-image"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/blur-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/blur-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/blur-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/blur-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/blur-image"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/qr-code</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/qr-code"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/qr-code"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/qr-code"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/qr-code"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/qr-code</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/qr-code"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/qr-code"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/qr-code"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/qr-code"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/qr-code</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/qr-code"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/qr-code"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/qr-code"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/qr-code"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/screenshot-frame</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/screenshot-frame"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/screenshot-frame"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/screenshot-frame"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/screenshot-frame"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/screenshot-frame</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/screenshot-frame"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/screenshot-frame"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/screenshot-frame"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/screenshot-frame"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/screenshot-frame</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/screenshot-frame"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/screenshot-frame"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/screenshot-frame"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/screenshot-frame"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/circle-crop</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/circle-crop"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/circle-crop"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/circle-crop"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/circle-crop"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/circle-crop</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/circle-crop"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/circle-crop"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/circle-crop"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/circle-crop"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/circle-crop</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/circle-crop"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/circle-crop"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/circle-crop"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/circle-crop"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/add-border</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/add-border"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/add-border"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/add-border"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/add-border"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/add-border</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/add-border"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/add-border"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/add-border"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/add-border"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/add-border</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/add-border"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/add-border"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/add-border"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/add-border"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/pixel-art</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/pixel-art"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/pixel-art"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/pixel-art"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/pixel-art"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/pixel-art</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/pixel-art"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/pixel-art"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/pixel-art"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/pixel-art"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/pixel-art</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/pixel-art"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/pixel-art"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/pixel-art"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/pixel-art"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/split-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/split-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/split-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/split-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/split-image"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/split-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/split-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/split-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/split-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/split-image"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/split-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/split-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/split-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/split-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/split-image"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/gif-maker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gif-maker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gif-maker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gif-maker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gif-maker"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/gif-maker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gif-maker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gif-maker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gif-maker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gif-maker"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/gif-maker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gif-maker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gif-maker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gif-maker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gif-maker"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/gradient-generator</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gradient-generator"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gradient-generator"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gradient-generator"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gradient-generator"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/gradient-generator</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gradient-generator"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gradient-generator"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gradient-generator"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gradient-generator"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/gradient-generator</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/gradient-generator"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/gradient-generator"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/gradient-generator"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/gradient-generator"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/placeholder-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/placeholder-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/placeholder-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/placeholder-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/placeholder-image"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/placeholder-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/placeholder-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/placeholder-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/placeholder-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/placeholder-image"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/placeholder-image</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/placeholder-image"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/placeholder-image"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/placeholder-image"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/placeholder-image"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/pdf-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/pdf-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/pdf-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/pdf-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/pdf-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/pdf-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/pdf-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/pdf-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/pdf-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/pdf-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/pdf-to-jpg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/pdf-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/pdf-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/pdf-to-jpg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/pdf-to-jpg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/delete-pdf-pages</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/delete-pdf-pages"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/delete-pdf-pages"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/delete-pdf-pages"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/delete-pdf-pages"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/delete-pdf-pages</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/delete-pdf-pages"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/delete-pdf-pages"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/delete-pdf-pages"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/delete-pdf-pages"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/delete-pdf-pages</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/delete-pdf-pages"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/delete-pdf-pages"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/delete-pdf-pages"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/delete-pdf-pages"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/pdf-page-numbers</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/pdf-page-numbers"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/pdf-page-numbers"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/pdf-page-numbers"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/pdf-page-numbers"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/pdf-page-numbers</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/pdf-page-numbers"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/pdf-page-numbers"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/pdf-page-numbers"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/pdf-page-numbers"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/pdf-page-numbers</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/pdf-page-numbers"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/pdf-page-numbers"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/pdf-page-numbers"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/pdf-page-numbers"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/remove-bg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/remove-bg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/remove-bg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/remove-bg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/remove-bg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/remove-bg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/remove-bg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/remove-bg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/remove-bg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/remove-bg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/remove-bg</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/remove-bg"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/remove-bg"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/remove-bg"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/remove-bg"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/film-grain</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/film-grain"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/film-grain"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/film-grain"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/film-grain"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/film-grain</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/film-grain"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/film-grain"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/film-grain"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/film-grain"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/film-grain</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/film-grain"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/film-grain"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/film-grain"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/film-grain"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/ascii-art</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/ascii-art"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/ascii-art"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/ascii-art"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/ascii-art"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/ascii-art</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/ascii-art"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/ascii-art"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/ascii-art"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/ascii-art"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/ascii-art</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/ascii-art"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/ascii-art"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/ascii-art"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/ascii-art"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/quote-maker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/quote-maker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/quote-maker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/quote-maker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/quote-maker"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/quote-maker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/quote-maker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/quote-maker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/quote-maker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/quote-maker"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/quote-maker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/quote-maker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/quote-maker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/quote-maker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/quote-maker"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/image-info</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-info"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-info"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-info"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-info"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/image-info</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-info"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-info"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-info"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-info"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/image-info</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-info"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-info"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-info"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-info"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/image-compare</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-compare"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-compare"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-compare"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-compare"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/image-compare</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-compare"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-compare"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-compare"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-compare"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/image-compare</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/image-compare"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/image-compare"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/image-compare"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/image-compare"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/reorder-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/reorder-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/reorder-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/reorder-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/reorder-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/reorder-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/reorder-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/reorder-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/reorder-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/reorder-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/reorder-pdf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/reorder-pdf"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/reorder-pdf"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/reorder-pdf"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/reorder-pdf"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/passport-photo-morocco</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/passport-photo-morocco"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/passport-photo-morocco"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/passport-photo-morocco"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/passport-photo-morocco"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/passport-photo-morocco</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/passport-photo-morocco"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/passport-photo-morocco"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/passport-photo-morocco"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/passport-photo-morocco"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/passport-photo-morocco</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/passport-photo-morocco"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/passport-photo-morocco"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/passport-photo-morocco"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/passport-photo-morocco"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/passport-photo-france</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/passport-photo-france"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/passport-photo-france"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/passport-photo-france"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/passport-photo-france"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/passport-photo-france</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/passport-photo-france"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/passport-photo-france"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/passport-photo-france"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/passport-photo-france"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/passport-photo-france</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/passport-photo-france"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/passport-photo-france"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/passport-photo-france"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/passport-photo-france"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/tools/us-passport-photo-maker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/us-passport-photo-maker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/us-passport-photo-maker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/us-passport-photo-maker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/us-passport-photo-maker"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/tools/us-passport-photo-maker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/us-passport-photo-maker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/us-passport-photo-maker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/us-passport-photo-maker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/us-passport-photo-maker"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/tools/us-passport-photo-maker</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/tools/us-passport-photo-maker"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/tools/us-passport-photo-maker"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/tools/us-passport-photo-maker"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/tools/us-passport-photo-maker"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/proof</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/proof"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/proof"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/proof"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/proof"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/proof</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/proof"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/proof"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/proof"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/proof"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/proof</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/proof"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/proof"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/proof"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/proof"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/about</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/about"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/about"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/about"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/about"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/about</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/about"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/about"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/about"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/about"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/about</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/about"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/about"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/about"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/about"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/privacy</loc><lastmod>2026-11-30</lastmod><priority>0.3</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/privacy"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/privacy"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/privacy"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/privacy"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/fr/privacy</loc><lastmod>2026-11-30</lastmod><priority>0.3</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/privacy"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/privacy"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/privacy"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/privacy"/>
+</url>
+<url><loc>https://grainroomapp.vercel.app/ar/privacy</loc><lastmod>2026-11-30</lastmod><priority>0.3</priority>
+<xhtml:link rel="alternate" hreflang="en" href="https://grainroomapp.vercel.app/privacy"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://grainroomapp.vercel.app/fr/privacy"/>
+<xhtml:link rel="alternate" hreflang="ar" href="https://grainroomapp.vercel.app/ar/privacy"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://grainroomapp.vercel.app/privacy"/>
 </url>
 </urlset>

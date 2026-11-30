@@ -191,7 +191,9 @@ function optionsUI(defs, onChange) {
   return { box, get, set(id, v) { vals[id] = v; const i = nodes[id].querySelector('input,select'); if (i.type === 'checkbox') i.checked = v; else i.value = v; refresh(); } };
 }
 function privacyNote(root) {
-  root.append(el('p', { class: 'privacy-note' }, el('b', {}, '🔒 100% private.'), ' Your files never leave this page: everything is processed by your browser, nothing is uploaded to any server.'));
+  const L = { fr: ['🔒 100 % privé.', ' Vos fichiers ne quittent jamais cette page : tout est traité par votre navigateur, rien n’est envoyé à un serveur. ', 'Vérifiez-le'], ar: ['🔒 خصوصية 100%.', ' لا تغادر ملفاتك هذه الصفحة: كل شيء يُعالج في متصفحك ولا يُرفع أي شيء إلى خادم. ', 'تحقّق بنفسك'] }[document.documentElement.lang] || ['🔒 100% private.', ' Your files never leave this page: everything is processed by your browser, nothing is uploaded to any server. ', 'Check it yourself'];
+  const pf = { fr: '/fr', ar: '/ar' }[document.documentElement.lang] || '';
+  root.append(el('p', { class: 'privacy-note' }, el('b', {}, L[0]), L[1], el('a', { href: pf + '/proof' }, L[2] + ' →')));
 }
 
 /* ---------- batch framework ---------- */

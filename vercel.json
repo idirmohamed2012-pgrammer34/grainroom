@@ -3,7 +3,8 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/editor", "destination": "/editor.html" },
-    { "source": "/fr", "destination": "/fr.html" }
+    { "source": "/fr", "destination": "/fr.html" },
+    { "source": "/ar", "destination": "/ar.html" }
   ],
   "headers": [
     {
