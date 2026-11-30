@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Generates the static SEO pages (tools hub, tool pages, about, privacy, 404) and sitemap.xml.
 Run from the repo root: python3 scripts/build_pages.py"""
-import json, html, os, datetime
+import json, html, os, re, sys, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i18n_ui import *
+import i18n_tools
 
 SITE = 'https://grainroomapp.vercel.app'
 ISSUES = 'https://github.com/idirmohamed2012-pgrammer34/grainroom/issues'
@@ -440,29 +443,72 @@ FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=D
 
 def jl(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>'
 
-def head(title, desc, path, ld=(), robots=None):
-    url = SITE + path
+LANG = 'en'
+def U(k, **kw):
+    v = UI[LANG].get(k) or UI['en'][k]
+    return v.format(**kw) if kw else v
+def P(path, lang=None):
+    """Public URL path of an English-source path in a language ('/' is the language home)."""
+    pf = PFX[lang or LANG]
+    return (pf or '/') if path == '/' else pf + path
+
+def tr(t):
+    """Tool dict in the current language (falls back to English fields)."""
+    if LANG == 'en': return t
+    d = i18n_tools.get(LANG, t)
+    return {**t, **d} if d else t
+def has_lang(t, lang): return lang == 'en' or i18n_tools.get(lang, t) is not None
+def tname(t): return tr(t)['name']
+def tbadges(t): return [UI[LANG].get('b_' + b, b) for b in t['badges']]
+
+def loc(h):
+    """Point links to localisable pages at the current language's version."""
+    if LANG == 'en': return h
+    h = re.sub(r'href="/(tools|about|privacy|proof)([^"]*)"', lambda m: f'href="{PFX[LANG]}/{m.group(1)}{m.group(2)}"', h)
+    return h.replace('href="/"', f'href="{PFX[LANG]}"')
+
+AVAIL_PATHS = {'en': None, 'fr': {'/tools', '/about', '/privacy', '/proof'}, 'ar': {'/tools', '/about', '/privacy', '/proof'}}
+HOME_LANGS = set()   # languages that have a landing page (filled in main from the files present)
+def page_langs(path, tool=None):
+    out = []
+    for l in LANGS:
+        if l == 'en': ok = True
+        elif tool is not None: ok = has_lang(tool, l)
+        elif path == '/': ok = l in HOME_LANGS
+        else: ok = path in AVAIL_PATHS[l]
+        if ok: out.append(l)
+    return out
+
+def head(title, desc, path, ld=(), robots=None, tool=None):
+    url = SITE + P(path)
+    langs = page_langs(path, tool)
+    alt = ''.join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{SITE}{P(path, l)}">' for l in langs)
+    if len(langs) > 1: alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{P(path, "en")}">'
+    rtl = LANG == 'ar'
+    fonts = FONTS + ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&display=swap">' if rtl else '')
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="{HTML_LANG[LANG]}"{' dir="rtl"' if rtl else ''}>
 <head>
 {GTM}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
+{alt}
 {f'<meta name="robots" content="{robots}">' if robots else ''}
 <meta name="theme-color" content="#0f0e0c">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Grainroom App">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Grainroom App"><meta property="og:locale" content="{OG_LOCALE[LANG]}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-{FONTS}
+{fonts}
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/icons.css">
 <link rel="stylesheet" href="/assets/fx.css">
 <link rel="stylesheet" href="/assets/glow.css">
+{'<link rel="stylesheet" href="/assets/rtl.css">' if rtl else ''}
 {''.join(jl(x) for x in ld)}
 </head>
 <body>
@@ -471,41 +517,46 @@ def head(title, desc, path, ld=(), robots=None):
 def mega(cats, cls=''):
     cols = ''
     for c in cats:
-        items = ''.join(f'<a href="/tools/{t["slug"]}">{icon(t, 28)}<span>{E(t["name"])}</span></a>' for t in PUB if t['cat'] == c)
-        big = ' wide' if sum(1 for t in PUB if t['cat'] == c) > 10 and len(cats) > 1 else ''
-        cols += f'<div class="mcol{big}"><h4>{cat_icon(c)}{c}</h4><div class="mitems">{items}</div></div>'
+        items = ''.join(f'<a href="/tools/{t["slug"]}">{icon(t, 28)}<span>{E(tname(t))}</span></a>' for t in PUB if t['cat'] == c and has_lang(t, LANG))
+        big = ' wide' if sum(1 for t in PUB if t['cat'] == c and has_lang(t, LANG)) > 10 and len(cats) > 1 else ''
+        cols += f'<div class="mcol{big}"><h4>{cat_icon(c)}{U("cat_" + c)}</h4><div class="mitems">{items}</div></div>'
     return f'<div class="mega {cls}" hidden>{cols}</div>'
 
-def build_header():
-    return f'''<header class="site"><div class="wrap">
+def langsw(path, tool=None):
+    ls = [l for l in page_langs(path, tool) if l != LANG]
+    links = ''.join(f'<a href="{SITE}{P(path, l)}" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}">{LANG_NAME[l]}</a>' for l in ls)
+    return f'<div class="langsw" aria-label="{U("skip")}">{links}</div>' if links else ''
+
+def header(path, tool=None):
+    return loc(f'''<header class="site"><div class="wrap">
 <a class="logo" href="/">Grain<span>room</span></a>
 <nav class="main" aria-label="Main">
-<a class="hide-md" href="/tools/merge-pdf">Merge PDF</a><a class="hide-md" href="/tools/split-pdf">Split PDF</a><a class="hide-md" href="/tools/compress">Compress</a>
-<div class="dd"><button type="button" class="ddb" aria-expanded="false">Convert {CHEV}</button>{mega(['Convert'], 'mega-sm')}</div>
-<div class="dd"><button type="button" class="ddb" aria-expanded="false">All tools {CHEV}</button>{mega(CATS)}</div>
-<a class="hide-sm" href="/editor">Editor</a><a class="btn sm" href="/editor">Open Editor →</a>
+<a class="hide-md" href="/tools/merge-pdf">{U('nav_merge')}</a><a class="hide-md" href="/tools/split-pdf">{U('nav_split')}</a><a class="hide-md" href="/tools/compress">{U('nav_compress')}</a>
+<div class="dd"><button type="button" class="ddb" aria-expanded="false">{U('nav_convert')} {CHEV}</button>{mega(['Convert'], 'mega-sm')}</div>
+<div class="dd"><button type="button" class="ddb" aria-expanded="false">{U('nav_all')} {CHEV}</button>{mega(CATS)}</div>
+<a class="hide-sm" href="/editor">{U('nav_editor')}</a>{langsw(path, tool)}<a class="btn sm" href="/editor">{U('nav_open')}</a>
 </nav>
 </div></header>
-'''
-HEADER = build_header()
+''')
 
 def footer():
     cols = ''
     for c in CATS:
-        items = ''.join(f'<li><a href="/tools/{t["slug"]}">{E(t["name"])}</a></li>' for t in PUB if t['cat'] == c)
-        cols += f'<div><h4>{c}</h4><ul>{items}</ul></div>'
-    return f'''<footer class="site"><div class="wrap"><div class="cols">
-<div><h4>Grainroom App</h4><ul><li><a href="/editor">Free online photo editor</a></li><li><a href="/tools">All tools</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/fr">Français</a></li><li><a href="{ISSUES}" rel="noopener">Feedback</a></li></ul></div>
+        items = ''.join(f'<li><a href="/tools/{t["slug"]}">{E(tname(t))}</a></li>' for t in PUB if t['cat'] == c and has_lang(t, LANG))
+        cols += f'<div><h4>{U("cat_" + c)}</h4><ul>{items}</ul></div>'
+    homes = ''.join(f'<li><a href="{SITE}{P("/", l)}" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}">{LANG_NAME[l]}</a></li>' for l in page_langs('/') if l != LANG)
+    return loc(f'''<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>{U('f_app')}</h4><ul><li><a href="/editor">{U('f_editor')}</a></li><li><a href="/tools">{U('f_tools')}</a></li><li><a href="/proof">{U('f_proof')}</a></li><li><a href="/about">{U('f_about')}</a></li><li><a href="/privacy">{U('f_privacy')}</a></li><li><a href="{ISSUES}" rel="noopener">{U('f_feedback')}</a></li>{homes}</ul></div>
 {cols}
 </div>
-<p style="margin-top:22px">Grainroom App is a web app that runs in your browser. It is separate from the Grainroom Photo Studio mobile app. © {datetime.date.today().year} Grainroom.</p>
+<p style="margin-top:22px">{U('f_tag')} © {datetime.date.today().year} Grainroom.</p>
 </div></footer>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/assets/fx.js"></script>
 <script defer src="/assets/nav.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{{}}))</script>
 </body></html>
-'''
+''')
 
 def crumbs(items):
     h = ' <span>›</span> '.join(f'<a href="{u}">{E(n)}</a>' if u else E(n) for n, u in items)
@@ -513,13 +564,14 @@ def crumbs(items):
 
 def crumb_ld(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": n, **({"item": SITE + u} if u else {})} for i, (n, u) in enumerate(items)]}
+        {"@type": "ListItem", "position": i + 1, "name": n, **({"item": SITE + P(u)} if u else {})} for i, (n, u) in enumerate(items)]}
 
-def tool_page(t):
-    path = '/tools/' + t['slug']
-    cr = [('Home', '/'), ('Tools', '/tools'), (t['name'], None)]
+def tool_page(t0):
+    t = tr(t0)
+    path = '/tools/' + t0['slug']
+    cr = [(U('crumb_home'), '/'), (U('crumb_tools'), '/tools'), (t['name'], None)]
     ld = [
-        {"@context": "https://schema.org", "@type": "WebApplication", "name": t['name'] + ' — Grainroom', "url": SITE + path,
+        {"@context": "https://schema.org", "@type": "WebApplication", "name": t['name'] + ' — Grainroom', "url": SITE + P(path), "inLanguage": HTML_LANG[LANG],
          "applicationCategory": "MultimediaApplication", "operatingSystem": "All", "browserRequirements": "Requires HTML5 support",
          "description": t['desc'], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -527,103 +579,102 @@ def tool_page(t):
         crumb_ld(cr)]
     steps = ''.join(f'<li>{E(s)}</li>' for s in t['steps'])
     faqs = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in t['faqs'])
-    rel = ''.join(f'<a class="card" href="/tools/{r}">{icon(BY[r], 44)}<h3>{E(BY[r]["name"])}</h3><p>{E(BY[r]["lead"][:90].rsplit(" ", 1)[0])}…</p></a>' for r in t['related'])
-    badges = ''.join(f'<span class="badge"><b>✓</b> {E(b)}</span>' for b in t['badges'])
-    return (head(t['title'], t['desc'], path, ld) + HEADER + f'''<main class="wrap">
+    rel = ''.join(f'<a class="card" href="/tools/{r}">{icon(BY[r], 44)}<h3>{E(tname(BY[r]))}</h3><p>{E(tr(BY[r])["lead"][:90].rsplit(" ", 1)[0])}…</p></a>' for r in t['related'] if has_lang(BY[r], LANG))
+    badges = ''.join(f'<span class="badge"><b>✓</b> {E(b)}</span>' for b in tbadges(t0))
+    preset = (' data-preset="' + t0['preset'] + '"') if t0.get('preset') else ''
+    return (head(t['title'], t['desc'], path, ld, tool=t0) + header(path, t0) + loc(f'''<main class="wrap">
 {crumbs(cr)}
-<div class="hero herorow">{icon(t, 68)}<div><h1>{E(t['h1'])}</h1><p class="lead">{E(t['lead'])}</p><div class="badges">{badges}</div></div></div>
-<div class="toolbox" id="tool" data-tool="{t.get('tool', t['slug'])}"{(' data-preset="' + t['preset'] + '"') if t.get('preset') else ''}><noscript><p>This tool needs JavaScript. Nothing is uploaded: it all runs in your browser.</p></noscript></div>
-<div class="trust"><div><b>Private</b><span>Files never leave your device</span></div><div><b>Instant</b><span>No queue, no waiting for a server</span></div><div><b>Free</b><span>No signup, no watermark</span></div></div>
-<section class="block prose"><h2>How to use it</h2><ol class="steps">{steps}</ol></section>
-<section class="block"><h2>Frequently asked questions</h2>{faqs}</section>
-<section class="block"><h2>More free tools</h2><div class="grid">{rel}</div>
-<p class="prose" style="margin-top:16px">Need more than a quick fix? Open the <a href="/editor">Grainroom online photo editor</a> for layers, masks, retouching and film looks, free in your browser.</p></section>
+<div class="hero herorow">{icon(t0, 68)}<div><h1>{E(t['h1'])}</h1><p class="lead">{E(t['lead'])}</p><div class="badges">{badges}</div></div></div>
+<div class="toolbox" id="tool" data-tool="{t0.get('tool', t0['slug'])}"{preset}><noscript><p>{U('noscript')}</p></noscript></div>
+<div class="trust"><div><b>{U('trust1')}</b><span>{U('trust1d')}</span></div><div><b>{U('trust2')}</b><span>{U('trust2d')}</span></div><div><b>{U('trust3')}</b><span>{U('trust3d')}</span></div></div>
+<p class="proof-link"><a href="/proof">{U('trust_proof')}</a></p>
+<section class="block prose"><h2>{U('how')}</h2><ol class="steps">{steps}</ol></section>
+<section class="block"><h2>{U('faq')}</h2>{faqs}</section>
+<section class="block"><h2>{U('more')}</h2><div class="grid">{rel}</div>
+<p class="prose" style="margin-top:16px">{U('editor_cta')}</p></section>
 </main>
 <script src="/assets/tools.js"></script>
-''' + footer())
+''') + footer())
 
-def newtag(t): return '<em class="new">New</em>' if t['slug'] in NEW else ''
+def newtag(t): return f'<em class="new">{U("new")}</em>' if t['slug'] in NEW else ''
 
 def hub():
-    cr = [('Home', '/'), ('Tools', None)]
-    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free online image and PDF tools", "url": SITE + '/tools',
-           "description": "Free image and PDF tools that run in your browser: compress, convert, resize, merge, split, watermark, remove EXIF, collage, meme, QR code and more.",
-           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + '/tools/' + t['slug'], "name": t['name']} for i, t in enumerate(PUB)]}},
+    cr = [(U('crumb_home'), '/'), (U('crumb_tools'), None)]
+    pub = [t for t in PUB if has_lang(t, LANG)]
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": U('hub_ld_name'), "url": SITE + P('/tools'), "inLanguage": HTML_LANG[LANG],
+           "description": U('hub_ld_desc'),
+           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + P('/tools/' + t['slug']), "name": tname(t)} for i, t in enumerate(pub)]}},
           crumb_ld(cr)]
-    chips = f'<button type="button" class="chip on" data-f="all">{cat_icon("All")}All</button>' + ''.join(f'<button type="button" class="chip" data-f="{c}">{cat_icon(c)}{c}</button>' for c in CATS)
-    cards = ''.join(f'<a class="tcard" href="/tools/{t["slug"]}" data-cat="{t["cat"]}">{icon(t, 56)}<h3>{E(t["name"])}{newtag(t)}</h3><p>{E(t["lead"].split(". ")[0].rstrip("."))}.</p></a>' for t in PUB)
-    return (head('Free Online Image & PDF Tools — Compress, Convert, Merge | Grainroom', 'Every tool to work with images and PDFs, free and in your browser: compress, convert, resize, merge, split, watermark, remove EXIF, collage, QR code and more. No upload, no signup.', '/tools', ld) + HEADER + f'''<main class="wrap">
-<div class="hero hub-hero"><span class="eyebrow">{len(PUB)} free tools · no upload</span><h1>Every tool to work with <em>images and PDFs</em></h1><p class="lead" style="margin:0 auto">Free, fast and private. Everything runs in your browser: no upload, no signup, no limits. <span lang="fr">En ligne, dans le navigateur, sans téléchargement.</span></p></div>
-<div class="stats"><div><b>{len(PUB)}</b><span>free tools</span></div><div><b>0</b><span>files uploaded</span></div><div><b>0</b><span>signups</span></div><div><b>∞</b><span>files per day</span></div></div>
-<div class="searchrow"><input id="q" type="search" placeholder="Search {len(PUB)} tools (compress, pdf, gif, qr…)" aria-label="Search tools"></div>
-<div class="chips" role="tablist" aria-label="Categories">{chips}</div>
+    chips = f'<button type="button" class="chip on" data-f="all">{cat_icon("All")}{U("cat_All")}</button>' + ''.join(f'<button type="button" class="chip" data-f="{c}">{cat_icon(c)}{U("cat_" + c)}</button>' for c in CATS)
+    cards = ''.join(f'<a class="tcard" href="/tools/{t["slug"]}" data-cat="{t["cat"]}">{icon(t, 56)}<h3>{E(tname(t))}{newtag(t)}</h3><p>{E(tr(t)["lead"].split(". ")[0].rstrip(".").rstrip("۔"))}.</p></a>' for t in pub)
+    return (head(U('hub_title'), U('hub_desc'), '/tools', ld) + header('/tools') + loc(f'''<main class="wrap">
+<div class="hero hub-hero"><span class="eyebrow">{U('hub_eyebrow', n=len(pub))}</span><h1>{U('hub_h1')}</h1><p class="lead" style="margin:0 auto">{U('hub_lead')}</p></div>
+<div class="stats"><div><b>{len(pub)}</b><span>{U('stat1')}</span></div><div><b>0</b><span>{U('stat2')}</span></div><div><b>0</b><span>{U('stat3')}</span></div><div><b>∞</b><span>{U('stat4')}</span></div></div>
+<div class="searchrow"><input id="q" type="search" placeholder="{E(U('search_ph', n=len(pub)))}" aria-label="{U('search_label')}"></div>
+<div class="chips" role="tablist" aria-label="{U('cats_label')}">{chips}</div>
 <div class="tgrid2" id="all">{cards}</div>
-<p id="none" class="stat" style="display:none;color:var(--muted);margin-top:24px;text-align:center">No tool matches your search.</p>
-<a class="tcard wide" href="/editor">{tile(G['placeholder-image'].replace('M3 5l18 14M21 5L3 19', 'M4 16l5-5 4 4 3-3 4 4') , '#ff6b3d', 56)}<div><h3>Grainroom Photo Editor</h3><p>Need more than a quick fix? Layers, masks, selections, retouching and film looks, free in your browser.</p></div></a>
+<p id="none" class="stat" style="display:none;color:var(--muted);margin-top:24px;text-align:center">{U('none')}</p>
+<a class="tcard wide" href="/editor">{tile(G['placeholder-image'].replace('M3 5l18 14M21 5L3 19', 'M4 16l5-5 4 4 3-3 4 4') , '#ff6b3d', 56)}<div><h3>{U('hub_editor_h')}</h3><p>{U('hub_editor_p')}</p></div></a>
 </main>
-<script>(function(){{var q=document.getElementById('q'),n=document.getElementById('none'),cur='all';function run(){{var v=q.value.trim().toLowerCase(),shown=0;document.querySelectorAll('#all .tcard').forEach(function(c){{var m=(cur==='all'||c.dataset.cat===cur)&&(!v||c.textContent.toLowerCase().indexOf(v)>-1||(c.getAttribute('href')||'').indexOf(v)>-1);c.style.display=m?'':'none';if(m)shown++}});n.style.display=shown?'none':''}}q.addEventListener('input',run);document.querySelectorAll('.chip').forEach(function(b){{b.addEventListener('click',function(){{cur=b.dataset.f;document.querySelectorAll('.chip').forEach(function(x){{x.classList.toggle('on',x===b)}});run()}})}})}})();</script>
-''' + footer())
+''') + HUBJS + footer())
 
-def about():
-    cr = [('Home', '/'), ('About', None)]
-    ld = [{"@context": "https://schema.org", "@type": "AboutPage", "name": "About Grainroom App", "url": SITE + '/about'}, crumb_ld(cr)]
-    return (head('About Grainroom App — Free Online Photo Editor & Web Studio', 'About Grainroom App: a free, private photo editor and set of image tools that run entirely in your web browser. Learn how it works and how it differs from the Photo Studio mobile app.', '/about', ld) + HEADER + f'''<main class="wrap prose">
-{crumbs(cr)}
-<div class="hero"><h1>About Grainroom App</h1><p class="lead">A free photo editor and image toolkit that lives in your browser.</p></div>
-<section class="block"><h2>What it is</h2>
-<p>Grainroom App is a web app: open the page and start editing. There is nothing to install and no account to create. The <a href="/editor">editor</a> offers layers, masks, selections, free transform, retouching, film looks, text and stickers. The <a href="/tools">tools</a> handle quick jobs such as compressing, converting and resizing.</p></section>
-<section class="block"><h2>Web app vs. mobile app</h2>
-<p><strong>Grainroom App</strong> (this site, grainroomapp.vercel.app) runs in your browser on any device with a modern browser. <strong>Grainroom Photo Studio</strong> is a separate mobile app. They are different products with different features.</p></section>
-<section class="block"><h2>How it works</h2>
-<p>Everything is processed by your browser using the canvas and standard web APIs. Your photos are not uploaded to a server. After the first visit the editor and tools are cached so they keep working offline. Details are on the <a href="/privacy">privacy page</a>.</p></section>
-<section class="block"><h2>Feedback</h2>
-<p>Found a bug or want a tool added? Open an issue on <a href="{ISSUES}" rel="noopener">GitHub</a>.</p></section>
-</main>
-''' + footer())
+HUBJS = r'''<script>(function(){var q=document.getElementById('q'),n=document.getElementById('none'),cur='all';function run(){var v=q.value.trim().toLowerCase(),shown=0;document.querySelectorAll('#all .tcard').forEach(function(c){var m=(cur==='all'||c.dataset.cat===cur)&&(!v||c.textContent.toLowerCase().indexOf(v)>-1||(c.getAttribute('href')||'').indexOf(v)>-1);c.style.display=m?'':'none';if(m)shown++});n.style.display=shown?'none':''}q.addEventListener('input',run);document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.f;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});run()})})})();</script>'''
 
-def privacy():
-    cr = [('Home', '/'), ('Privacy', None)]
+def simple_page(key, path, extra_main='', extra_script=''):
+    d = {'about': ABOUT, 'privacy': PRIVACY, 'proof': PROOF}[key][LANG]
+    cr = [(U('crumb_home'), '/'), (U('crumb_' + key if key != 'proof' else 'crumb_proof'), None)]
     ld = [crumb_ld(cr)]
-    return (head('Privacy — Grainroom App', 'How Grainroom App handles your photos and data: files are processed locally in your browser and are not uploaded. Details on local storage, analytics and fonts.', '/privacy', ld) + HEADER + f'''<main class="wrap prose">
+    if key == 'about': ld.insert(0, {"@context": "https://schema.org", "@type": "AboutPage", "name": d['title'], "url": SITE + P(path)})
+    body = d['body'].replace('{issues}', ISSUES)
+    if key == 'proof': body = body.replace('data-lang="' + LANG + '"', 'data-lang="' + LANG + '" data-i="' + E(json.dumps(d['js'], ensure_ascii=False)) + '"')
+    upd = f'<p class="stat" style="color:var(--muted)">{d["updated"].format(today=TODAY)}</p>' if 'updated' in d else ''
+    return (head(d['title'], d['desc'], path, ld) + header(path) + loc(f'''<main class="wrap prose-page">
 {crumbs(cr)}
-<div class="hero"><h1>Privacy</h1><p class="lead">Short version: your photos stay on your device.</p></div>
-<section class="block"><h2>Your images</h2>
-<p>The editor and every tool process images locally in your browser. Images are not sent to our servers. We cannot see them.</p></section>
-<section class="block"><h2>Data stored on your device</h2>
-<p>To make the editor convenient it saves some things in your browser: an autosave of your current project (IndexedDB), small preferences (local storage) and a cache of the site files so it works offline (service worker). This data never leaves your device. You can clear it from your browser settings at any time.</p></section>
-<section class="block"><h2>Analytics and third parties</h2>
-<ul><li>We use Vercel Web Analytics to count page views. It is designed to be privacy-friendly and does not use cookies.</li>
-<li>We use Google Tag Manager and Google Analytics to understand which pages and tools are used. They load on every visit, may set cookies (such as _ga) and send anonymised usage data to Google. Your photos and files are never part of this data.</li>
-<li>Fonts are loaded from Google Fonts, which means your browser contacts Google to download them.</li>
-<li>The site is hosted on Vercel, which processes standard server logs such as IP address to deliver pages.</li></ul></section>
-<section class="block"><h2>Contact</h2><p>Questions? Open an issue on <a href="{ISSUES}" rel="noopener">GitHub</a>.</p></section>
-<p class="stat" style="color:var(--muted)">Last updated {TODAY}.</p>
+<div class="hero"><h1>{d['h1']}</h1><p class="lead">{d['lead']}</p></div>
+{body}
+{upd}
 </main>
-''' + footer())
+''') + extra_script + footer())
 
 def notfound():
-    return (head('Page not found — Grainroom App', 'This page does not exist. Try the free online photo editor or the image tools.', '/404', robots='noindex') + HEADER + '''<main class="wrap"><div class="hero" style="padding:70px 0"><h1>Page not found</h1><p class="lead">That page does not exist. Try the <a href="/editor">photo editor</a> or the <a href="/tools">free image tools</a>.</p></div></main>
-''' + footer())
+    return (head(U('nf_title'), U('nf_desc'), '/404', robots='noindex') + header('/404') + loc(f'''<main class="wrap"><div class="hero" style="padding:70px 0"><h1>{U('nf_h1')}</h1><p class="lead">{U('nf_p')}</p>
+<p style="margin-top:22px"><a class="btn" href="/editor">{U('nf_btn1')}</a> <a class="btn outline" href="/tools">{U('nf_btn2')}</a></p></div></main>
+''') + footer())
 
 def write(path, content):
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     open(path, 'w', encoding='utf-8').write(content)
 
 def sitemap():
-    urls = [('/', 1.0, True), ('/fr', 0.9, True), ('/editor', 0.9, False), ('/tools', 0.8, False)] + [('/tools/' + t['slug'], 0.7, False) for t in TOOLS] + [('/about', 0.4, False), ('/privacy', 0.3, False)]
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for p, pr, alt in urls:
-        u = SITE + (p if p != '/' else '/')
-        out.append(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority>')
-        if alt:
-            out.append(f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="fr" href="{SITE}/fr"/>')
-        out.append('</url>')
+    def entry(en_path, pr, langs):
+        for l in langs:
+            out.append(f'<url><loc>{SITE}{P(en_path, l)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority>')
+            if len(langs) > 1:
+                out.extend(f'<xhtml:link rel="alternate" hreflang="{HTML_LANG[x]}" href="{SITE}{P(en_path, x)}"/>' for x in langs)
+                out.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{P(en_path, "en")}"/>')
+            out.append('</url>')
+    entry('/', 1.0, page_langs('/'))
+    out.append(f'<url><loc>{SITE}/editor</loc><lastmod>{TODAY}</lastmod><priority>0.9</priority></url>')
+    entry('/tools', 0.8, page_langs('/tools'))
+    for t in TOOLS: entry('/tools/' + t['slug'], 0.7, page_langs('/tools/' + t['slug'], t))
+    for pth, pr in (('/proof', 0.6), ('/about', 0.4), ('/privacy', 0.3)): entry(pth, pr, page_langs(pth))
     out.append('</urlset>')
     return '\n'.join(out) + '\n'
 
 if __name__ == '__main__':
-    write('tools/index.html', hub())
-    for t in TOOLS: write(f'tools/{t["slug"]}.html', tool_page(t))
-    write('about.html', about()); write('privacy.html', privacy()); write('404.html', notfound())
+    HOME_LANGS.update(l for l in LANGS if l == 'fr' and os.path.exists('fr.html') or l == 'ar' and os.path.exists('ar.html'))
+    for lang in LANGS:
+        LANG = lang
+        pf = PFX[lang].strip('/') + '/' if lang != 'en' else ''
+        pf_path = pf
+        write(pf_path + 'tools/index.html', hub())
+        for t in TOOLS:
+            if has_lang(t, lang): write(f'{pf_path}tools/{t["slug"]}.html', tool_page(t))
+        write(pf_path + 'about.html', simple_page('about', '/about'))
+        write(pf_path + 'privacy.html', simple_page('privacy', '/privacy'))
+        write(pf_path + 'proof.html', simple_page('proof', '/proof', extra_script='<script src="/assets/proof.js"></script>'))
+        if lang == 'en': write('404.html', notfound())
+    LANG = 'en'
     write('sitemap.xml', sitemap())
-    print('built', len(TOOLS), 'tool pages')
+    print('built', len(TOOLS), 'English tool pages;', {l: sum(1 for t in TOOLS if has_lang(t, l)) for l in LANGS})

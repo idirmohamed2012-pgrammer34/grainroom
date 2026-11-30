@@ -1,0 +1,14 @@
+/* Right-to-left adjustments for Arabic pages. Layout (flex/grid) mirrors on its own with dir="rtl". */
+body{font-family:'Noto Sans Arabic','DM Sans',system-ui,sans-serif;line-height:1.85}
+.hero h1,section.block h2,.logo{font-family:'Noto Sans Arabic','Playfair Display',serif;letter-spacing:0}
+.logo,.logo span{direction:ltr;unicode-bidi:isolate}
+.steps li{padding:12px 52px 12px 14px}.steps li:before{left:auto;right:14px}
+.opt .val{float:left}
+.ci,.chip .ci,.mcol h4 .ci,.mcol h4 .ci{margin-right:0;margin-left:7px}
+.logo::before{margin-right:0;margin-left:.42em}
+em.new{margin-left:0;margin-right:8px}
+.cat{padding-left:0;padding-right:14px}.cat::before{left:auto;right:0}
+.infogrid .dot{margin-right:0;margin-left:8px}
+.crumbs span{display:inline-block;transform:scaleX(-1)}
+input[type=file],.drop,.canvas-wrap,.ascii,code,pre,.stat{unicode-bidi:plaintext}
+[dir=rtl] input[type=number],[dir=rtl] input[type=color]{direction:ltr}
