@@ -149,11 +149,11 @@ function stripJpegMeta(u8) { // drops EXIF/XMP (APP1), APP13 (IPTC) and comments
 }
 
 /* ---------- generic UI pieces ---------- */
-function dropzone(root, { multiple = true, accept = 'image/*', label = 'Drop images here or click to choose', onFiles }) {
+function dropzone(root, { multiple = true, accept = 'image/*', label = 'Drop images here or click to choose', onFiles, exts, hint }) {
   const input = el('input', { type: 'file', accept, hidden: '' }); if (multiple) input.multiple = true;
   const pdfMode = accept.includes('pdf');
-  const dz = el('div', { class: 'drop', tabindex: '0', role: 'button', 'aria-label': 'Choose files' }, el('strong', {}, label), el('span', {}, pdfMode ? 'PDF files · processed on your device' : 'JPG, PNG, WebP, GIF, BMP, AVIF, SVG · processed on your device'));
-  const go = fl => { const f = [...fl].filter(x => pdfMode ? (x.type === 'application/pdf' || /\.pdf$/i.test(x.name)) : (x.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|svg|heic|heif)$/i.test(x.name))); if (f.length) onFiles(multiple ? f : f.slice(0, 1)); };
+  const dz = el('div', { class: 'drop', tabindex: '0', role: 'button', 'aria-label': 'Choose files' }, el('strong', {}, label), el('span', {}, hint ? hint + ' · processed on your device' : pdfMode ? 'PDF files · processed on your device' : 'JPG, PNG, WebP, GIF, BMP, AVIF, SVG · processed on your device'));
+  const go = fl => { const f = [...fl].filter(x => exts ? exts.test(x.name) : pdfMode ? (x.type === 'application/pdf' || /\.pdf$/i.test(x.name)) : (x.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|svg|heic|heif)$/i.test(x.name))); if (f.length) onFiles(multiple ? f : f.slice(0, 1)); };
   dz.onclick = () => input.click();
   dz.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } };
   input.onchange = () => { go(input.files); input.value = ''; };
@@ -543,13 +543,13 @@ function fileTool(root, cfg) {
   const go = el('button', { class: 'btn', type: 'button', disabled: '' }, cfg.button || 'Download');
   const clear = el('button', { class: 'btn outline', type: 'button', disabled: '' }, 'Clear');
   const multi = cfg.multiple !== false;
-  dropzone(root, { multiple: multi, accept: cfg.accept || 'image/*', label: cfg.dropLabel, onFiles: async fs => { if (!multi) files.length = 0; fs.forEach(f => files.push(f)); await draw(); } });
+  dropzone(root, { multiple: multi, accept: cfg.accept || 'image/*', label: cfg.dropLabel, exts: cfg.exts, hint: cfg.hint, onFiles: async fs => { if (!multi) files.length = 0; fs.forEach(f => files.push(f)); await draw(); } });
   if ((cfg.options || []).length) root.append(ui.box);
   root.append(info, el('div', { class: 'bar' }, go, clear, el('span', { class: 'grow' }), stat), list); privacyNote(root);
   async function draw() {
     list.replaceChildren(...files.map((f, i) => {
       const mv = d => () => { const j = i + d; if (j < 0 || j >= files.length) return; [files[i], files[j]] = [files[j], files[i]]; draw(); };
-      const th = cfg.accept === 'application/pdf' ? el('div', { class: 'meta', style: 'width:56px;height:56px;display:grid;place-items:center;background:#000;border-radius:6px;font-size:1.4rem' }, '📄') : el('img', { alt: '', src: URL.createObjectURL(f) });
+      const th = (cfg.accept === 'application/pdf' || cfg.exts) ? el('div', { class: 'meta', style: 'width:56px;height:56px;display:grid;place-items:center;background:#000;border-radius:6px;font-size:1.4rem' }, cfg.icon || '📄') : el('img', { alt: '', src: URL.createObjectURL(f) });
       return el('div', { class: 'row' }, th, el('div', {}, el('div', { class: 'nm' }, (multi ? (i + 1) + '. ' : '') + f.name), el('div', { class: 'meta' }, fmtBytes(f.size))),
         el('div', { class: 'acts' }, multi && cfg.reorder ? [el('button', { class: 'btn sm outline', type: 'button', title: 'Move up', onclick: mv(-1) }, '↑'), ' ', el('button', { class: 'btn sm outline', type: 'button', title: 'Move down', onclick: mv(1) }, '↓'), ' '] : null,
           el('button', { class: 'btn sm outline', type: 'button', title: 'Remove', onclick: () => { files.splice(i, 1); draw(); } }, '✕')));
@@ -563,7 +563,7 @@ function fileTool(root, cfg) {
     try {
       const outs = await cfg.run(files.slice(), ui.get(), t => { stat.textContent = t; });
       if (outs.length === 1) download(outs[0].blob, outs[0].name); else download(await makeZip(outs), 'grainroom-' + (cfg.zipName || 'files') + '.zip');
-      stat.textContent = '✓ ' + outs.length + ' file' + (outs.length > 1 ? 's' : '') + ' ready';
+      stat.textContent = '✓ ' + outs.length + ' file' + (outs.length > 1 ? 's' : '') + ' ready' + (outs.note ? ' · ' + outs.note : '');
     } catch (e) { stat.textContent = '⚠ ' + (e.message || e); }
     go.disabled = !files.length;
   };
@@ -1403,6 +1403,205 @@ TOOLS['reorder-pdf'] = root => fileTool(root, {
     return [{ name: pdfName(files[0]) + '-reordered.pdf', blob: new Blob([await dst.save()], { type: 'application/pdf' }) }];
   }
 });
+
+/* ---------- document converters (Word, PDF, PowerPoint, Excel, text) ---------- */
+const DOC_SRC = { jszip: '/assets/vendor/jszip.min.js', pdflib: '/assets/vendor/pdf-lib.min.js', pdfjs: '/assets/vendor/pdf.min.js', pptx: '/assets/vendor/pptxgen.min.js', read: '/assets/doc-read.js', pdf: '/assets/doc-pdf.js', write: '/assets/doc-write.js' };
+const DOC_OK = { jszip: () => window.JSZip, pdflib: () => window.PDFLib, pdfjs: () => window.pdfjsLib, pptx: () => window.PptxGenJS, read: () => window.GRdoc && window.GRdoc.readDocx, pdf: () => window.GRdoc && window.GRdoc.extractPdf, write: () => window.GRdoc && window.GRdoc.writeDocx };
+async function loadDoc(list) {
+  for (const n of ['jszip', 'pdflib', 'pdfjs', 'pptx', 'read', 'pdf', 'write']) if (list.includes(n)) await loadScript(DOC_SRC[n], DOC_OK[n]);
+  if (window.pdfjsLib) window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdf.worker.min.js';
+  return window.GRdoc;
+}
+const PAPER = { id: 'paper', label: 'Page size', type: 'select', value: 'doc', choices: [['doc', 'Same as the original'], ['a4', 'A4'], ['letter', 'US Letter']] };
+const DOCX_T = { accept: '.docx', exts: /\.docx$/i, hint: 'Word files (.docx)', icon: '📝', dropLabel: 'Drop Word (.docx) files here or click to choose' };
+const PPTX_T = { accept: '.pptx', exts: /\.pptx$/i, hint: 'PowerPoint files (.pptx)', icon: '📽️', dropLabel: 'Drop PowerPoint (.pptx) files here or click to choose' };
+const XLSX_T = { accept: '.xlsx', exts: /\.xlsx$/i, hint: 'Excel files (.xlsx)', icon: '📊', dropLabel: 'Drop Excel (.xlsx) files here or click to choose' };
+const PDF_T = { accept: 'application/pdf', dropLabel: 'Drop PDF files here or click to choose' };
+const TXT_T = { accept: '.txt,.md,.markdown,.text,.log', exts: /\.(txt|md|markdown|text|log)$/i, hint: 'Text or Markdown files (.txt, .md)', icon: '🗒️', dropLabel: 'Drop text files here or click to choose' };
+const bn = f => baseName(f.name);
+const txtBlob = t => new Blob([t], { type: 'text/plain;charset=utf-8' });
+const safe = s => String(s).replace(/[^\w\-. ]+/g, '_').trim() || 'sheet';
+/** runs fn for every file, labels errors with the file name, collects warnings into outs.note */
+async function eachDoc(files, say, fn) {
+  const outs = [], notes = new Set();
+  for (const f of files) {
+    say((files.length > 1 ? f.name + ': ' : '') + 'Converting…');
+    try { const r = await fn(f, n => notes.add(n)); outs.push(...(Array.isArray(r) ? r : [r])); }
+    catch (e) { throw new Error(f.name + ': ' + (e.message || e)); }
+  }
+  if (notes.size) outs.note = [...notes].slice(0, 2).join(' ');
+  return outs;
+}
+const RASTER_NOTE = 'This document uses characters outside the standard PDF fonts, so pages were saved as images (text is not selectable).';
+
+TOOLS['word-to-pdf'] = root => fileTool(root, { ...DOCX_T, multiple: true, button: '⬇ Convert to PDF', zipName: 'word-to-pdf', options: [PAPER],
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'pdflib', 'read', 'pdf']);
+    return eachDoc(files, say, async (f, note) => {
+      const doc = await D.readDocx(await f.arrayBuffer()), r = await D.docToPdf(doc, { paper: o.paper }, bn(f));
+      if (r.raster) note(RASTER_NOTE); (doc.warnings || []).forEach(note);
+      return { name: bn(f) + '.pdf', blob: r.blob };
+    });
+  } });
+TOOLS['word-to-text'] = root => fileTool(root, { ...DOCX_T, multiple: true, button: '⬇ Extract text', zipName: 'word-to-text',
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'read']);
+    return eachDoc(files, say, async f => ({ name: bn(f) + '.txt', blob: txtBlob(D.docToText(await D.readDocx(await f.arrayBuffer()))) }));
+  } });
+TOOLS['word-to-jpg'] = root => fileTool(root, { ...DOCX_T, multiple: false, button: '⬇ Convert pages to JPG', zipName: 'word-pages',
+  options: [PAPER, { id: 'scale', label: 'Quality', type: 'select', value: '2', choices: [['1.4', 'Screen (100 dpi)'], ['2', 'High (144 dpi)'], ['3', 'Print (216 dpi)']] }],
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'read', 'pdf']), f = files[0], doc = await D.readDocx(await f.arrayBuffer());
+    const { pages, M } = await D.docToPages(doc, { paper: o.paper }), outs = [];
+    await D.pagesToJpegs(pages, M, +o.scale, 0.92, (i, blob) => { say('Page ' + (i + 1) + '/' + pages.length + '…'); outs.push({ name: bn(f) + '-page-' + (i + 1) + '.jpg', blob }); });
+    return outs;
+  } });
+
+TOOLS['pdf-to-word'] = root => fileTool(root, { ...PDF_T, multiple: true, button: '⬇ Convert to Word', zipName: 'pdf-to-word',
+  options: [
+    { id: 'mode', label: 'Result', type: 'select', value: 'text', choices: [['text', 'Editable text (best for text documents)'], ['image', 'Keep appearance (pages as images, not editable)']] },
+    { id: 'strip', label: 'Remove repeated headers, footers and page numbers', type: 'checkbox', value: true, when: o => o.mode === 'text' }
+  ],
+  onOptions: (o, files, info) => pdfInfo(files, info),
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'pdfjs', 'read', 'pdf', 'write']);
+    return eachDoc(files, say, async (f, note) => {
+      const buf = await f.arrayBuffer();
+      if (o.mode === 'image') {
+        const blocks = []; let page = null;
+        await D.pdfEach(buf, 2, async ({ i, n, canvas, w, h }) => {
+          say('Page ' + (i + 1) + '/' + n + '…');
+          const blob = await toBlob(canvas, 'image/jpeg', 0.9); if (!page) page = { w, h, mt: 14, mr: 14, mb: 14, ml: 14 };
+          blocks.push({ t: 'img', data: new Uint8Array(await blob.arrayBuffer()), mime: 'image/jpeg', w: w * 0.97, h: h * 0.97, align: 'center', pbBefore: i > 0 });
+        });
+        return { name: bn(f) + '.docx', blob: await D.writeDocx({ blocks, page }, { title: bn(f) }) };
+      }
+      const ex = await D.extractPdf(buf, { stripRepeated: o.strip, onPage: (i, n) => say('Reading page ' + i + '/' + n + '…') });
+      ex.warnings.forEach(note);
+      return { name: bn(f) + '.docx', blob: await D.writeDocx(D.pdfToDoc(ex), { title: bn(f) }) };
+    });
+  } });
+TOOLS['pdf-to-text'] = root => fileTool(root, { ...PDF_T, multiple: true, button: '⬇ Extract text', zipName: 'pdf-to-text',
+  options: [{ id: 'strip', label: 'Remove repeated headers, footers and page numbers', type: 'checkbox', value: true }],
+  onOptions: (o, files, info) => pdfInfo(files, info),
+  async run(files, o, say) {
+    const D = await loadDoc(['pdfjs', 'read', 'pdf']);
+    return eachDoc(files, say, async (f, note) => {
+      const ex = await D.extractPdf(await f.arrayBuffer(), { stripRepeated: o.strip, onPage: (i, n) => say('Reading page ' + i + '/' + n + '…') });
+      ex.warnings.forEach(note); return { name: bn(f) + '.txt', blob: txtBlob(D.pdfToText(ex)) };
+    });
+  } });
+TOOLS['pdf-to-pptx'] = root => fileTool(root, { ...PDF_T, multiple: true, button: '⬇ Convert to PowerPoint', zipName: 'pdf-to-pptx',
+  options: [
+    { id: 'mode', label: 'Result', type: 'select', value: 'image', choices: [['image', 'Page images (looks identical, not editable)'], ['text', 'Editable text boxes (pictures are not kept)']] },
+    { id: 'scale', label: 'Image quality', type: 'select', value: '2', choices: [['1.5', 'Good (108 dpi)'], ['2', 'High (144 dpi)'], ['3', 'Print (216 dpi)']], when: o => o.mode === 'image' }
+  ],
+  onOptions: (o, files, info) => pdfInfo(files, info),
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'pdfjs', 'pptx', 'read', 'pdf', 'write']);
+    return eachDoc(files, say, async (f, note) => {
+      const buf = await f.arrayBuffer();
+      if (o.mode === 'text') {
+        const ex = await D.extractPdf(buf, { stripRepeated: false, onPage: (i, n) => say('Reading page ' + i + '/' + n + '…') }); ex.warnings.forEach(note);
+        return { name: bn(f) + '.pptx', blob: await D.writePptxText(ex.pages, { title: bn(f) }) };
+      }
+      const imgs = [];
+      await D.pdfEach(buf, +o.scale, async ({ i, n, canvas, w, h }) => { say('Page ' + (i + 1) + '/' + n + '…'); imgs.push({ blob: await toBlob(canvas, 'image/jpeg', 0.9), w, h }); });
+      return { name: bn(f) + '.pptx', blob: await D.writePptxImages(imgs, { title: bn(f) }) };
+    });
+  } });
+
+TOOLS['pptx-to-pdf'] = root => fileTool(root, { ...PPTX_T, multiple: true, button: '⬇ Convert to PDF', zipName: 'pptx-to-pdf',
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'pdflib', 'read', 'pdf']);
+    return eachDoc(files, say, async (f, note) => {
+      const pres = await D.readPptx(await f.arrayBuffer()), r = await D.slidesToPdf(pres, {}, bn(f));
+      if (r.raster) note(RASTER_NOTE); (pres.warnings || []).forEach(note);
+      return { name: bn(f) + '.pdf', blob: r.blob };
+    });
+  } });
+TOOLS['pptx-to-jpg'] = root => fileTool(root, { ...PPTX_T, multiple: false, button: '⬇ Convert slides to JPG', zipName: 'slides',
+  options: [{ id: 'scale', label: 'Quality', type: 'select', value: '2', choices: [['1', 'Screen (about 1000 px wide)'], ['2', 'High (about 2000 px wide)'], ['3', 'Print (about 3000 px wide)']] }],
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'read', 'pdf']), f = files[0], pres = await D.readPptx(await f.arrayBuffer());
+    const { pages, M } = await D.slidesToPages(pres, {}), outs = [];
+    await D.pagesToJpegs(pages, M, +o.scale * 1.4, 0.92, (i, blob) => { say('Slide ' + (i + 1) + '/' + pages.length + '…'); outs.push({ name: bn(f) + '-slide-' + (i + 1) + '.jpg', blob }); });
+    return outs;
+  } });
+TOOLS['pptx-to-text'] = root => fileTool(root, { ...PPTX_T, multiple: true, button: '⬇ Extract text', zipName: 'pptx-to-text',
+  options: [{ id: 'notes', label: 'Include speaker notes', type: 'checkbox', value: true }],
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'read']);
+    return eachDoc(files, say, async f => ({ name: bn(f) + '.txt', blob: txtBlob(D.slidesToText(await D.readPptx(await f.arrayBuffer()), { notes: o.notes })) }));
+  } });
+TOOLS['pptx-to-word'] = root => fileTool(root, { ...PPTX_T, multiple: true, button: '⬇ Convert to Word', zipName: 'pptx-to-word',
+  options: [{ id: 'notes', label: 'Include speaker notes', type: 'checkbox', value: true }, { id: 'pb', label: 'Start every slide on a new page', type: 'checkbox', value: false }],
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'read', 'pdf', 'write']);
+    return eachDoc(files, say, async (f, note) => {
+      const pres = await D.readPptx(await f.arrayBuffer()), doc = D.slidesToDoc(pres, { notes: o.notes, pageBreaks: o.pb });
+      doc.warnings.forEach(note); return { name: bn(f) + '.docx', blob: await D.writeDocx(doc, { title: bn(f) }) };
+    });
+  } });
+
+TOOLS['excel-to-csv'] = root => fileTool(root, { ...XLSX_T, multiple: true, button: '⬇ Convert to CSV', zipName: 'excel-to-csv',
+  options: [
+    { id: 'delim', label: 'Separator', type: 'select', value: ',', choices: [[',', 'Comma ( , )'], [';', 'Semicolon ( ; )'], ['\t', 'Tab']] },
+    { id: 'bom', label: 'Add a BOM so Excel shows accents correctly', type: 'checkbox', value: true }
+  ],
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'read', 'write']);
+    return eachDoc(files, say, async f => {
+      const wb = await D.readXlsx(await f.arrayBuffer());
+      return wb.sheets.map(s => ({ name: wb.sheets.length > 1 ? bn(f) + '-' + safe(s.name) + '.csv' : bn(f) + '.csv', blob: new Blob([D.toCsv(s.rows, o.delim, o.bom)], { type: 'text/csv;charset=utf-8' }) }));
+    });
+  } });
+TOOLS['csv-to-excel'] = root => fileTool(root, { accept: '.csv,.tsv,.txt', exts: /\.(csv|tsv|txt)$/i, hint: 'CSV files (.csv, .tsv)', icon: '📊', dropLabel: 'Drop CSV files here or click to choose', multiple: true, button: '⬇ Convert to Excel', zipName: 'csv-to-excel',
+  options: [
+    { id: 'delim', label: 'Separator', type: 'select', value: 'auto', choices: [['auto', 'Detect automatically'], [',', 'Comma ( , )'], [';', 'Semicolon ( ; )'], ['\t', 'Tab'], ['|', 'Pipe ( | )']] },
+    { id: 'header', label: 'First row is a header (bold and frozen)', type: 'checkbox', value: true },
+    { id: 'numbers', label: 'Store numbers as numbers', type: 'checkbox', value: true },
+    { id: 'dc', label: 'Numbers use a decimal comma (12,5)', type: 'checkbox', value: false, when: o => o.numbers }
+  ],
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'read', 'write']);
+    return eachDoc(files, say, async f => {
+      const text = await D.decodeText(f), rows = D.parseCsv(text, o.delim === 'auto' ? D.detectDelimiter(text) : o.delim);
+      if (!rows.length) throw new Error('The file is empty');
+      return { name: bn(f) + '.xlsx', blob: await D.writeXlsx([{ name: bn(f), rows }], { header: o.header, numbers: o.numbers, decimalComma: o.dc }) };
+    });
+  } });
+TOOLS['excel-to-pdf'] = root => fileTool(root, { ...XLSX_T, multiple: true, button: '⬇ Convert to PDF', zipName: 'excel-to-pdf',
+  options: [
+    { id: 'orient', label: 'Orientation', type: 'select', value: 'l', choices: [['l', 'Landscape (wide sheets)'], ['p', 'Portrait']] },
+    { id: 'paper', label: 'Page size', type: 'select', value: 'a4', choices: [['a4', 'A4'], ['letter', 'US Letter']] },
+    { id: 'header', label: 'Style the first row as a header', type: 'checkbox', value: true }
+  ],
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'pdflib', 'read', 'pdf']);
+    return eachDoc(files, say, async (f, note) => {
+      const wb = await D.readXlsx(await f.arrayBuffer()), M = await D.makePdfMeasure();
+      const doc = D.sheetsToDoc(wb.sheets, { paper: o.paper, landscape: o.orient === 'l', header: o.header }, M), r = await D.docToPdf(doc, {}, bn(f));
+      if (r.raster) note(RASTER_NOTE); return { name: bn(f) + '.pdf', blob: r.blob };
+    });
+  } });
+
+const TXT_OPTS = [
+  { id: 'font', label: 'Font', type: 'select', value: 'sans', choices: [['sans', 'Sans-serif'], ['serif', 'Serif'], ['mono', 'Monospace']] },
+  { id: 'fsize', label: 'Font size', type: 'range', min: 8, max: 18, value: 11, suffix: ' pt' },
+  { id: 'md', label: 'Format', type: 'select', value: 'auto', choices: [['auto', 'Auto (Markdown for .md files)'], ['yes', 'Markdown'], ['no', 'Plain text']] }
+];
+const txtDoc = async (D, f, o) => D.readText(await D.decodeText(f), { markdown: o.md === 'yes' || (o.md === 'auto' && /\.(md|markdown)$/i.test(f.name)), size: o.fsize, font: o.font });
+TOOLS['text-to-pdf'] = root => fileTool(root, { ...TXT_T, multiple: true, button: '⬇ Convert to PDF', zipName: 'text-to-pdf', options: [...TXT_OPTS, { ...PAPER, value: 'a4', choices: [['a4', 'A4'], ['letter', 'US Letter']] }],
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'pdflib', 'read', 'pdf']);
+    return eachDoc(files, say, async (f, note) => { const r = await D.docToPdf(await txtDoc(D, f, o), { paper: o.paper, fontSize: o.fsize }, bn(f)); if (r.raster) note(RASTER_NOTE); return { name: bn(f) + '.pdf', blob: r.blob }; });
+  } });
+TOOLS['text-to-word'] = root => fileTool(root, { ...TXT_T, multiple: true, button: '⬇ Convert to Word', zipName: 'text-to-word', options: TXT_OPTS,
+  async run(files, o, say) {
+    const D = await loadDoc(['jszip', 'read', 'pdf', 'write']);
+    return eachDoc(files, say, async f => { const doc = await txtDoc(D, f, o); doc.blocks.forEach(b => { if (b.t === 'p') b.runs.forEach(r => { r.font = { sans: 'Calibri', serif: 'Times New Roman', mono: 'Courier New' }[o.font] || r.font; }); }); return { name: bn(f) + '.docx', blob: await D.writeDocx(doc, { title: bn(f) }) }; });
+  } });
 
 window.GrainroomTools = { crc32, makeZip, buildPdf, readExif, stripJpegMeta, parseRanges, icoFrom, TOOLS };
 function boot() { const r = $('#tool'); if (!r) return; const f = TOOLS[r.dataset.tool]; if (f) f(r); }

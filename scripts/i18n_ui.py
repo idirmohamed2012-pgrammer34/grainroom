@@ -12,7 +12,7 @@ UI = {
 'en': {
   'nav_merge': 'Merge PDF', 'nav_split': 'Split PDF', 'nav_compress': 'Compress', 'nav_convert': 'Convert', 'nav_all': 'All tools',
   'nav_editor': 'Editor', 'nav_open': 'Open Editor →', 'crumb_home': 'Home', 'crumb_tools': 'Tools', 'crumb_about': 'About', 'crumb_privacy': 'Privacy', 'crumb_proof': 'Prove it',
-  'cat_All': 'All', 'cat_Optimise': 'Optimise', 'cat_Edit': 'Edit', 'cat_Convert': 'Convert', 'cat_PDF': 'PDF', 'cat_Create': 'Create', 'cat_Privacy': 'Privacy', 'cat_Design': 'Design',
+  'cat_All': 'All', 'cat_Optimise': 'Optimise', 'cat_Edit': 'Edit', 'cat_Convert': 'Convert', 'cat_PDF': 'PDF', 'cat_Create': 'Create', 'cat_Privacy': 'Privacy', 'cat_Documents': 'Documents', 'cat_Design': 'Design',
   'how': 'How to use it', 'faq': 'Frequently asked questions', 'more': 'More free tools',
   'editor_cta': 'Need more than a quick fix? Open the <a href="/editor">Grainroom online photo editor</a> for layers, masks, retouching and film looks, free in your browser.',
   'noscript': 'This tool needs JavaScript. Nothing is uploaded: it all runs in your browser.',
@@ -38,7 +38,7 @@ UI = {
 'fr': {
   'nav_merge': 'Fusionner PDF', 'nav_split': 'Diviser PDF', 'nav_compress': 'Compresser', 'nav_convert': 'Convertir', 'nav_all': 'Tous les outils',
   'nav_editor': 'Éditeur', 'nav_open': 'Ouvrir l’éditeur →', 'crumb_home': 'Accueil', 'crumb_tools': 'Outils', 'crumb_about': 'À propos', 'crumb_privacy': 'Confidentialité', 'crumb_proof': 'Vérifiez-le',
-  'cat_All': 'Tous', 'cat_Optimise': 'Optimiser', 'cat_Edit': 'Éditer', 'cat_Convert': 'Convertir', 'cat_PDF': 'PDF', 'cat_Create': 'Créer', 'cat_Privacy': 'Confidentialité', 'cat_Design': 'Design',
+  'cat_All': 'Tous', 'cat_Optimise': 'Optimiser', 'cat_Edit': 'Éditer', 'cat_Convert': 'Convertir', 'cat_PDF': 'PDF', 'cat_Create': 'Créer', 'cat_Privacy': 'Confidentialité', 'cat_Documents': 'Documents', 'cat_Design': 'Design',
   'how': 'Comment l’utiliser', 'faq': 'Questions fréquentes', 'more': 'D’autres outils gratuits',
   'editor_cta': 'Besoin de plus qu’une retouche rapide ? Ouvrez l’<a href="/editor">éditeur photo en ligne Grainroom</a> : calques, masques, retouche et rendus argentiques, gratuit dans votre navigateur.',
   'noscript': 'Cet outil nécessite JavaScript. Rien n’est envoyé : tout se passe dans votre navigateur.',
@@ -64,7 +64,7 @@ UI = {
 'ar': {
   'nav_merge': 'دمج PDF', 'nav_split': 'تقسيم PDF', 'nav_compress': 'ضغط', 'nav_convert': 'تحويل', 'nav_all': 'جميع الأدوات',
   'nav_editor': 'المحرر', 'nav_open': 'افتح المحرر ←', 'crumb_home': 'الرئيسية', 'crumb_tools': 'الأدوات', 'crumb_about': 'من نحن', 'crumb_privacy': 'الخصوصية', 'crumb_proof': 'تحقق بنفسك',
-  'cat_All': 'الكل', 'cat_Optimise': 'تحسين', 'cat_Edit': 'تحرير', 'cat_Convert': 'تحويل', 'cat_PDF': 'PDF', 'cat_Create': 'إنشاء', 'cat_Privacy': 'الخصوصية', 'cat_Design': 'التصميم',
+  'cat_All': 'الكل', 'cat_Optimise': 'تحسين', 'cat_Edit': 'تحرير', 'cat_Convert': 'تحويل', 'cat_PDF': 'PDF', 'cat_Create': 'إنشاء', 'cat_Privacy': 'الخصوصية', 'cat_Documents': 'المستندات', 'cat_Design': 'التصميم',
   'how': 'طريقة الاستخدام', 'faq': 'الأسئلة الشائعة', 'more': 'المزيد من الأدوات المجانية',
   'editor_cta': 'تحتاج أكثر من تعديل سريع؟ افتح <a href="/editor">محرر صور Grainroom عبر الإنترنت</a> للطبقات والأقنعة والتنقيح وتأثيرات الأفلام، مجانًا داخل المتصفح.',
   'noscript': 'تحتاج هذه الأداة إلى JavaScript. لا يُرفع أي شيء: كل المعالجة تتم داخل متصفحك.',
@@ -251,7 +251,7 @@ PROOF = {
 }
 
 CATDESC = {
-'en': {'Edit': 'Rotate, crop and filter photos', 'PDF': 'Merge, split and rotate PDF files', 'Optimise': 'Make images lighter and the right size', 'Convert': 'Switch between image formats and PDF', 'Create': 'Make collages, memes and watermarks', 'Privacy': 'Protect what you share', 'Design': 'Colour tools'},
-'fr': {'Edit': 'Pivoter, recadrer et filtrer vos photos', 'PDF': 'Fusionner, diviser et pivoter vos PDF', 'Optimiser': '', 'Optimise': 'Alléger vos images et les mettre à la bonne taille', 'Convert': 'Passer d’un format d’image à un autre ou au PDF', 'Create': 'Créer des collages, des mèmes et des filigranes', 'Privacy': 'Protéger ce que vous partagez', 'Design': 'Outils de couleur'},
-'ar': {'Edit': 'تدوير الصور وقصّها وإضافة الفلاتر', 'PDF': 'دمج ملفات PDF وتقسيمها وتدويرها', 'Optimise': 'تخفيف الصور وضبط حجمها', 'Convert': 'التحويل بين صيغ الصور وPDF', 'Create': 'إنشاء كولاج وميمات وعلامات مائية', 'Privacy': 'احمِ ما تشاركه', 'Design': 'أدوات الألوان'},
+'en': {'Documents': 'Convert Word, PDF, PowerPoint, Excel and text files', 'Edit': 'Rotate, crop and filter photos', 'PDF': 'Merge, split and rotate PDF files', 'Optimise': 'Make images lighter and the right size', 'Convert': 'Switch between image formats and PDF', 'Create': 'Make collages, memes and watermarks', 'Privacy': 'Protect what you share', 'Design': 'Colour tools'},
+'fr': {'Documents': 'Convertir Word, PDF, PowerPoint, Excel et texte', 'Edit': 'Pivoter, recadrer et filtrer vos photos', 'PDF': 'Fusionner, diviser et pivoter vos PDF', 'Optimiser': '', 'Optimise': 'Alléger vos images et les mettre à la bonne taille', 'Convert': 'Passer d’un format d’image à un autre ou au PDF', 'Create': 'Créer des collages, des mèmes et des filigranes', 'Privacy': 'Protéger ce que vous partagez', 'Design': 'Outils de couleur'},
+'ar': {'Documents': 'تحويل ملفات Word وPDF وPowerPoint وExcel والنصوص', 'Edit': 'تدوير الصور وقصّها وإضافة الفلاتر', 'PDF': 'دمج ملفات PDF وتقسيمها وتدويرها', 'Optimise': 'تخفيف الصور وضبط حجمها', 'Convert': 'التحويل بين صيغ الصور وPDF', 'Create': 'إنشاء كولاج وميمات وعلامات مائية', 'Privacy': 'احمِ ما تشاركه', 'Design': 'أدوات الألوان'},
 }
