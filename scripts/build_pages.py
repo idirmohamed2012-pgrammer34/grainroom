@@ -262,7 +262,7 @@ TOOLS += [
            ['delete-pdf-pages', 'merge-pdf', 'split-pdf', 'rotate-pdf'], ('Free', 'No upload', 'No watermark')),
 ]
 
-NEW = {'remove-bg', 'film-grain', 'ascii-art', 'quote-maker', 'image-info', 'image-compare', 'reorder-pdf'}
+NEW = {'word-to-pdf', 'pdf-to-word', 'pptx-to-pdf', 'pdf-to-pptx', 'excel-to-pdf', 'excel-to-csv', 'csv-to-excel', 'word-to-text', 'word-to-jpg', 'pptx-to-jpg', 'pptx-to-text', 'pptx-to-word', 'pdf-to-text', 'text-to-pdf', 'text-to-word', 'remove-bg', 'film-grain', 'ascii-art', 'quote-maker', 'image-info', 'image-compare', 'reorder-pdf'}
 TOOLS += [
     simple('remove-bg', '🪄', 'Edit', 'Background Remover', 'Remove a plain background from a photo and download a transparent PNG, with adjustable tolerance and soft edges.', 'Remove the background from a photo',
            'Make a plain background transparent in one click. The colour is detected from the corners, or you pick it. It works best on studio shots, product photos, logos and signatures on white or a solid colour.',
@@ -306,6 +306,84 @@ TOOLS += [
            [PRIV, ('How do I write the order?', 'Use commas and dashes: 3, 1, 2 puts page 3 first. 5-1 counts down from 5 to 1. You can repeat a page to duplicate it, for example 1, 1, 2.'), ('Do pages I leave out disappear?', 'Yes. Only the pages you list are kept, so this also works to extract pages in a custom order.'), ('Is quality kept?', 'Yes. Pages are copied without recompressing.')],
            ['merge-pdf', 'split-pdf', 'delete-pdf-pages', 'rotate-pdf'], ('Free', 'No upload', 'No watermark')),
 ]
+TOOLS += [
+    simple('word-to-pdf', '📝', 'Documents', 'Word to PDF', 'Convert Word (.docx) documents to PDF with text, headings, lists, tables and images kept.', 'Convert Word to PDF online',
+           'Turn a .docx file into a PDF in one click, right in your browser. Choose the original page size, A4 or US Letter.',
+           ['Drop one or many .docx files on the box above.', 'Choose the page size (the original size is the default).', 'Click Convert to PDF and download the file or a ZIP.'],
+           [PRIV, ('How faithful is the result?', 'The tool reads the file and rebuilds it in the new format. Text, headings, lists, tables, images and basic colours are kept. Complex layouts, custom fonts, charts, SmartArt and macros are simplified, so check important documents before sharing them.'), ('Why are my fonts different in the PDF?', 'Fonts are not embedded from your computer. The PDF uses standard fonts (Helvetica, Times or Courier) that match the style of the original. If the document uses characters those fonts do not have, such as Arabic, Cyrillic or Chinese, the pages are saved as images so every character still shows.'), ('Do old .doc, .ppt and .xls files work?', 'No. Only the modern Office formats (.docx, .pptx, .xlsx) are supported. In Word, PowerPoint or Excel choose File, then Save As, and pick the modern format first.'), ('Is there a size limit?', 'No fixed limit. Very large files depend on your device memory.')],
+           ['pdf-to-word', 'merge-pdf', 'pptx-to-pdf', 'compress'], ('Free', 'No upload', 'No watermark')),
+    simple('pdf-to-word', '📄', 'Documents', 'PDF to Word', 'Convert a PDF to an editable Word (.docx) document, or keep the exact look with page images.', 'Convert PDF to Word online',
+           'Get an editable .docx from your PDF. Headings, paragraphs and lists are rebuilt from the text, and repeated headers, footers and page numbers can be removed.',
+           ['Drop one or many PDF files on the box above.', 'Choose editable text, or keep the appearance (pages as images).', 'Click Convert to Word and download the .docx or a ZIP.'],
+           [PRIV, ('Will the Word file look exactly like the PDF?', 'Not always. A PDF stores where each line sits on the page, not real paragraphs. Grainroom rebuilds paragraphs, headings and bullet lists from that, which works well for text documents. Complex layouts with columns or many images may need touching up. Use “Keep appearance” when the look matters more than editing.'), ('Does it work on scanned PDFs?', 'A scan is only a picture, so there is no text to extract. Choose “Keep appearance” to put the pages in a Word file as images. OCR (turning pictures of text into real text) is not included.'), ('Can it convert password-protected PDFs?', 'Not if a password is needed to open them. Remove the password first.'), ('Are tables converted?', 'Tables are rebuilt as tabbed text rather than real Word tables. For tables, converting to Excel or copying them is usually easier.')],
+           ['word-to-pdf', 'pdf-to-text', 'pdf-to-pptx', 'pdf-to-jpg'], ('Free', 'No upload', 'No watermark')),
+    simple('pptx-to-pdf', '📽️', 'Documents', 'PowerPoint to PDF', 'Convert PowerPoint (.pptx) presentations to PDF, one page per slide.', 'Convert PowerPoint to PDF online',
+           'Save a .pptx presentation as a PDF with one page per slide, keeping text, shapes, pictures, tables and backgrounds.',
+           ['Drop one or many .pptx files on the box above.', 'Click Convert to PDF.', 'Download the PDF or a ZIP.'],
+           [PRIV, ('How faithful is the result?', 'The tool reads the file and rebuilds it in the new format. Text, headings, lists, tables, images and basic colours are kept. Complex layouts, custom fonts, charts, SmartArt and macros are simplified, so check important documents before sharing them.'), ('Why are my fonts different in the PDF?', 'Fonts are not embedded from your computer. The PDF uses standard fonts (Helvetica, Times or Courier) that match the style of the original. If the document uses characters those fonts do not have, such as Arabic, Cyrillic or Chinese, the pages are saved as images so every character still shows.'), ('Do old .doc, .ppt and .xls files work?', 'No. Only the modern Office formats (.docx, .pptx, .xlsx) are supported. In Word, PowerPoint or Excel choose File, then Save As, and pick the modern format first.'), ('Are animations and transitions kept?', 'No. A PDF is a still document, so each slide is saved as it appears without animations. Charts and diagrams that are not plain shapes may be skipped, and you are told when that happens.')],
+           ['pdf-to-pptx', 'pptx-to-jpg', 'word-to-pdf', 'merge-pdf'], ('Free', 'No upload', 'No watermark')),
+    simple('pdf-to-pptx', '🧑\u200d🏫', 'Documents', 'PDF to PowerPoint', 'Convert a PDF to a PowerPoint (.pptx) presentation, one slide per page.', 'Convert PDF to PowerPoint online',
+           'Turn each PDF page into a slide. Keep the exact look with page images, or get editable text boxes.',
+           ['Drop one or many PDF files on the box above.', 'Choose page images (identical look) or editable text boxes.', 'Click Convert to PowerPoint and download the .pptx.'],
+           [PRIV, ('Image or text: which should I pick?', 'Page images look identical to the PDF but cannot be edited. Editable text boxes let you change the words, but pictures and graphics from the PDF are not carried over and the layout is approximate.'), ('Does it work on scanned PDFs?', 'Yes with page images. Editable text needs a PDF that has real, selectable text, because OCR is not included.'), ('Can it convert password-protected PDFs?', 'Not if a password is needed to open them. Remove the password first.')],
+           ['pptx-to-pdf', 'pdf-to-word', 'pdf-to-jpg', 'split-pdf'], ('Free', 'No upload', 'No watermark')),
+    simple('excel-to-pdf', '📊', 'Documents', 'Excel to PDF', 'Convert Excel (.xlsx) workbooks to PDF tables, one section per sheet.', 'Convert Excel to PDF online',
+           'Print every sheet of a workbook to PDF. Pick portrait or landscape, A4 or Letter, and shrink-to-fit is applied for wide tables.',
+           ['Drop one or many .xlsx files on the box above.', 'Choose orientation, page size and header style.', 'Click Convert to PDF and download.'],
+           [PRIV, ('Are formulas and formatting kept?', 'The PDF shows the values Excel last calculated. Cell colours, fonts, merged cells, charts and conditional formatting are not reproduced: the result is a clean table of the data.'), ('What about very wide sheets?', 'The text size is reduced automatically so the columns fit the page width. For very wide sheets choose landscape.'), ('Dates look different?', 'Dates are written as year-month-day so they are unambiguous.'), ('Do old .doc, .ppt and .xls files work?', 'No. Only the modern Office formats (.docx, .pptx, .xlsx) are supported. In Word, PowerPoint or Excel choose File, then Save As, and pick the modern format first.')],
+           ['excel-to-csv', 'csv-to-excel', 'word-to-pdf', 'merge-pdf'], ('Free', 'No upload', 'No watermark')),
+    simple('excel-to-csv', '🧮', 'Documents', 'Excel to CSV', 'Convert Excel (.xlsx) sheets to CSV files, one file per sheet.', 'Convert Excel to CSV online',
+           'Export every worksheet of an .xlsx file as a CSV. Choose the separator and add a BOM so Excel shows accents correctly.',
+           ['Drop one or many .xlsx files on the box above.', 'Choose comma, semicolon or tab, and the BOM option.', 'Click Convert to CSV and download the files.'],
+           [PRIV, ('What happens with several sheets?', 'Each sheet becomes its own CSV file named after the workbook and the sheet. They are downloaded together as a ZIP.'), ('Which separator should I use?', 'Use a comma for most software. In many European countries Excel expects a semicolon because the comma is the decimal mark.'), ('Are formulas exported?', 'The calculated values are exported, not the formulas.'), ('Do old .doc, .ppt and .xls files work?', 'No. Only the modern Office formats (.docx, .pptx, .xlsx) are supported. In Word, PowerPoint or Excel choose File, then Save As, and pick the modern format first.')],
+           ['csv-to-excel', 'excel-to-pdf', 'text-to-pdf', 'compress'], ('Free', 'No upload', 'No watermark')),
+    simple('csv-to-excel', '📈', 'Documents', 'CSV to Excel', 'Convert CSV or TSV files to Excel (.xlsx) with numbers stored as numbers.', 'Convert CSV to Excel online',
+           'Open a CSV as a proper Excel workbook. The separator is detected automatically, numbers become real numbers and the header row is bold and frozen.',
+           ['Drop one or many CSV files on the box above.', 'Check the separator, header and number options.', 'Click Convert to Excel and download the .xlsx.'],
+           [PRIV, ('Does it detect the separator?', 'Yes. Comma, semicolon, tab and pipe are detected automatically, and you can also choose one yourself.'), ('Why does text like 007 stay as text?', 'Values with leading zeros, such as codes and phone numbers, are kept as text so the zeros are not lost.'), ('What about accents and other characters?', 'UTF-8 and Windows-1252 files are both read correctly.')],
+           ['excel-to-csv', 'excel-to-pdf', 'text-to-pdf', 'merge-pdf'], ('Free', 'No upload', 'No watermark')),
+    simple('word-to-text', '🗒️', 'Documents', 'Word to Text', 'Extract the plain text from Word (.docx) documents.', 'Convert Word to plain text',
+           'Get just the text of a .docx file, with headings, list markers and table rows, ready to paste anywhere.',
+           ['Drop one or many .docx files on the box above.', 'Click Extract text.', 'Download the .txt file or a ZIP.'],
+           [PRIV, ('Are images and formatting removed?', 'Yes. You get text only. Table rows are separated by tabs so they paste well into a spreadsheet.'), ('Do old .doc, .ppt and .xls files work?', 'No. Only the modern Office formats (.docx, .pptx, .xlsx) are supported. In Word, PowerPoint or Excel choose File, then Save As, and pick the modern format first.')],
+           ['word-to-pdf', 'pdf-to-text', 'text-to-word', 'pptx-to-text'], ('Free', 'No upload', 'Batch')),
+    simple('word-to-jpg', '🖼️', 'Documents', 'Word to JPG', 'Convert each page of a Word (.docx) document to a JPG image.', 'Convert Word to JPG images',
+           'Turn the pages of a .docx into images you can post or send. Choose the quality and page size.',
+           ['Drop a .docx file on the box above.', 'Choose the page size and image quality.', 'Click Convert pages to JPG and download the ZIP.'],
+           [PRIV, ('What quality should I choose?', 'High (144 dpi) suits screens. Choose Print (216 dpi) for sharp text on paper, but the files will be larger.'), ('How faithful is the result?', 'The tool reads the file and rebuilds it in the new format. Text, headings, lists, tables, images and basic colours are kept. Complex layouts, custom fonts, charts, SmartArt and macros are simplified, so check important documents before sharing them.'), ('Do old .doc, .ppt and .xls files work?', 'No. Only the modern Office formats (.docx, .pptx, .xlsx) are supported. In Word, PowerPoint or Excel choose File, then Save As, and pick the modern format first.')],
+           ['word-to-pdf', 'pdf-to-jpg', 'pptx-to-jpg', 'compress'], ('Free', 'No upload', 'No watermark')),
+    simple('pptx-to-jpg', '🌄', 'Documents', 'PowerPoint to JPG', 'Convert each slide of a PowerPoint (.pptx) presentation to a JPG image.', 'Convert PowerPoint slides to JPG',
+           'Export your slides as pictures for social media, websites or documents. Pick the quality and download them all in a ZIP.',
+           ['Drop a .pptx file on the box above.', 'Choose the image quality.', 'Click Convert slides to JPG and download the ZIP.'],
+           [PRIV, ('Which quality should I pick?', 'High gives images about 2000 pixels wide, which is sharp on any screen. Print goes up to about 3000 pixels.'), ('How faithful is the result?', 'The tool reads the file and rebuilds it in the new format. Text, headings, lists, tables, images and basic colours are kept. Complex layouts, custom fonts, charts, SmartArt and macros are simplified, so check important documents before sharing them.'), ('Do old .doc, .ppt and .xls files work?', 'No. Only the modern Office formats (.docx, .pptx, .xlsx) are supported. In Word, PowerPoint or Excel choose File, then Save As, and pick the modern format first.')],
+           ['pptx-to-pdf', 'pdf-to-jpg', 'word-to-jpg', 'compress'], ('Free', 'No upload', 'No watermark')),
+    simple('pptx-to-text', '🗒️', 'Documents', 'PowerPoint to Text', 'Extract all the text and speaker notes from a PowerPoint (.pptx) file.', 'Extract text from PowerPoint',
+           'Pull every title, bullet and speaker note out of a presentation as plain text, slide by slide.',
+           ['Drop one or many .pptx files on the box above.', 'Choose whether to include speaker notes.', 'Click Extract text and download the .txt file.'],
+           [PRIV, ('Are speaker notes included?', 'Yes, if the option is on. Each note appears under its slide.'), ('Do old .doc, .ppt and .xls files work?', 'No. Only the modern Office formats (.docx, .pptx, .xlsx) are supported. In Word, PowerPoint or Excel choose File, then Save As, and pick the modern format first.')],
+           ['pptx-to-word', 'pptx-to-pdf', 'word-to-text', 'pdf-to-text'], ('Free', 'No upload', 'Batch')),
+    simple('pptx-to-word', '📝', 'Documents', 'PowerPoint to Word', 'Convert a PowerPoint (.pptx) presentation to a Word (.docx) document with slide text, images and notes.', 'Convert PowerPoint to Word',
+           'Turn a presentation into a document, one section per slide, with titles, bullets, tables, pictures and optional speaker notes.',
+           ['Drop one or many .pptx files on the box above.', 'Choose to include speaker notes and whether each slide starts a new page.', 'Click Convert to Word and download the .docx.'],
+           [PRIV, ('What is kept?', 'Slide titles become headings, text keeps its bullets, and pictures and tables are placed in reading order. Backgrounds, shapes and animations are not carried over.'), ('Do old .doc, .ppt and .xls files work?', 'No. Only the modern Office formats (.docx, .pptx, .xlsx) are supported. In Word, PowerPoint or Excel choose File, then Save As, and pick the modern format first.')],
+           ['pptx-to-pdf', 'pptx-to-text', 'word-to-pdf', 'pdf-to-word'], ('Free', 'No upload', 'No watermark')),
+    simple('pdf-to-text', '🔤', 'Documents', 'PDF to Text', 'Extract the text from a PDF into a plain .txt file.', 'Convert PDF to plain text',
+           'Copy all the text out of a PDF, with repeated headers, footers and page numbers removed if you like.',
+           ['Drop one or many PDF files on the box above.', 'Choose whether to remove repeated headers and footers.', 'Click Extract text and download the .txt file.'],
+           [PRIV, ('Does it work on scanned PDFs?', 'Only if the PDF contains real text. A scan is just a picture, and OCR is not included.'), ('Is the reading order right?', 'Text is read from top to bottom. Documents with several columns may need the columns reordered by hand.'), ('Can it convert password-protected PDFs?', 'Not if a password is needed to open them. Remove the password first.')],
+           ['pdf-to-word', 'pdf-to-jpg', 'text-to-pdf', 'split-pdf'], ('Free', 'No upload', 'Batch')),
+    simple('text-to-pdf', '🗒️', 'Documents', 'Text to PDF', 'Convert plain text or Markdown files to a clean PDF.', 'Convert text or Markdown to PDF',
+           'Make a tidy PDF from a .txt or .md file. Choose the font, size and page size. Markdown headings, lists, bold and links are formatted.',
+           ['Drop one or many .txt or .md files on the box above.', 'Choose font, size, page size and whether to read Markdown.', 'Click Convert to PDF and download.'],
+           [PRIV, ('Which Markdown is supported?', 'Headings, bold, italic, inline code, links, bullet and numbered lists, quotes, code blocks and horizontal rules.'), ('Why are my fonts different in the PDF?', 'Fonts are not embedded from your computer. The PDF uses standard fonts (Helvetica, Times or Courier) that match the style of the original. If the document uses characters those fonts do not have, such as Arabic, Cyrillic or Chinese, the pages are saved as images so every character still shows.')],
+           ['text-to-word', 'word-to-pdf', 'pdf-to-text', 'merge-pdf'], ('Free', 'No upload', 'No watermark')),
+    simple('text-to-word', '📝', 'Documents', 'Text to Word', 'Convert plain text or Markdown files to a Word (.docx) document.', 'Convert text or Markdown to Word',
+           'Turn a .txt or .md file into an editable Word document. Markdown headings and lists become real Word styles.',
+           ['Drop one or many .txt or .md files on the box above.', 'Choose the font, size and whether to read Markdown.', 'Click Convert to Word and download the .docx.'],
+           [PRIV, ('Do headings become real Word headings?', 'Yes. Markdown headings use Word’s Heading styles, so they show up in the navigation pane and in a table of contents.'), ('Which encodings work?', 'UTF-8, UTF-16 and Windows-1252 are detected automatically.')],
+           ['text-to-pdf', 'word-to-text', 'word-to-pdf', 'pdf-to-word'], ('Free', 'No upload', 'No watermark')),
+]
+
 def idv(slug, name, title, desc, h1, lead, preset, faq_extra, steps_extra):
     t = T(slug, '🪪', 'Create', name, title, desc, h1, lead,
           ['Add a portrait photo: face the camera, even light, neutral expression, plain background.', steps_extra,
@@ -350,8 +428,8 @@ for _t in TOOLS:
                        ('Can I stop my iPhone from saving HEIC?', 'Yes. On iPhone open Settings, then Camera, then Formats and choose “Most Compatible”. New photos will be saved as JPG. Photos you already took stay HEIC, which is what this converter is for.')]
 BY = {t['slug']: t for t in TOOLS}
 PUB = [t for t in TOOLS if not t.get('variant')]
-CATS = ['Optimise', 'Edit', 'Convert', 'PDF', 'Create', 'Privacy', 'Design']
-CAT_DESC = {'Edit': 'Rotate, crop and filter photos', 'PDF': 'Merge, split and rotate PDF files', 'Optimise': 'Make images lighter and the right size', 'Convert': 'Switch between image formats and PDF', 'Create': 'Make collages, memes and watermarks', 'Privacy': 'Protect what you share', 'Design': 'Colour tools'}
+CATS = ['Optimise', 'Edit', 'Convert', 'Documents', 'PDF', 'Create', 'Privacy', 'Design']
+CAT_DESC = {'Documents': 'Convert Word, PDF, PowerPoint, Excel and text files', 'Edit': 'Rotate, crop and filter photos', 'PDF': 'Merge, split and rotate PDF files', 'Optimise': 'Make images lighter and the right size', 'Convert': 'Switch between image formats and PDF', 'Create': 'Make collages, memes and watermarks', 'Privacy': 'Protect what you share', 'Design': 'Colour tools'}
 
 GTM = '''<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TQH8Z378');</script>
@@ -364,7 +442,7 @@ GTM_NS = '''<!-- Google Tag Manager (noscript) -->
 
 # ---- icon system: gradient tile + duotone glyph (original artwork) ----
 # Shapes with class="f" get a soft white fill (see assets/icons.css) for the two-tone look.
-COL = {'Optimise': '#2fb872', 'Edit': '#8b5cf6', 'Convert': '#f59e0b', 'PDF': '#ef5b3c', 'Create': '#3b82f6', 'Privacy': '#0ea5b7', 'Design': '#ec4899'}
+COL = {'Documents': '#2563eb', 'Optimise': '#2fb872', 'Edit': '#8b5cf6', 'Convert': '#f59e0b', 'PDF': '#ef5b3c', 'Create': '#3b82f6', 'Privacy': '#0ea5b7', 'Design': '#ec4899'}
 PAGE = '<path class="f" d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>'
 G = {
  '_conv': '<rect class="f" x="3" y="3" width="13" height="11" rx="2"/><path d="M3 11l3.5-3.5L10 11l2-2 4 4"/><path d="M11 19h10M18 16l3 3-3 3"/>',
@@ -421,6 +499,7 @@ CATG = {
  'Edit': '<path d="M4 6h8M17 6h3M4 12h3M12 12h8M4 18h10M19 18h1"/><circle cx="14.5" cy="6" r="2"/><circle cx="9.5" cy="12" r="2"/><circle cx="16.5" cy="18" r="2"/>',
  'Convert': '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
  'PDF': '<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 13h6M10 17h6"/>',
+ 'Documents': '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h4"/>',
  'Create': '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
  'Privacy': '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 5-5"/>',
  'Design': '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-6-4-11-8-11z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>',
