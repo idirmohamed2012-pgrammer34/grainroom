@@ -40,3 +40,16 @@ Add four secrets in GitHub (Settings > Secrets and variables > Actions): `ANDROI
 `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Then run the workflow manually or push a
 tag like `v1.0.0`: the `release` job produces a signed `.apk` (direct install) and `.aab` (Play Store upload).
 Bump `versionCode` / `versionName` in `android/app/build.gradle` for every update.
+
+## Desktop app (Windows, macOS, Linux)
+Same offline bundle in an [Electron](https://www.electronjs.org) window (`desktop/main.js`). The site is served from a
+private `app://` address and every http(s) / websocket request is cancelled, so nothing can reach the internet.
+Links to external sites open in your normal browser.
+
+- **Installers:** GitHub, **Actions > Desktop apps > Run workflow**, then download the artifact for your system:
+  Windows `.exe` (installer + portable), Linux `.AppImage` / `.deb`, macOS `.dmg`.
+- **Run from source:** `npm install && npm run desktop:start`
+- **Build installers locally:** `npm run desktop:dist` (output in `dist/`)
+
+The builds are not code-signed: Windows SmartScreen shows "More info > Run anyway", and on macOS right-click the app >
+Open the first time.

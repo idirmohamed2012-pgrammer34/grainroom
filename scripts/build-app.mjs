@@ -23,7 +23,7 @@ const OUT = path.join(ROOT, 'www');
 const EXCLUDE_TOP = new Set([
   '.git', '.github', '.gitignore', 'node_modules', 'www', 'android', 'scripts', 'package.json', 'package-lock.json',
   'capacitor.config.json', 'vercel.json', 'sitemap.xml', 'robots.txt', 'README.md', 'LICENSE', 'sw.js', 'og.png',
-  'resources', 'APP.md',
+  'resources', 'APP.md', 'desktop', 'build', 'dist',
 ]);
 const EXCLUDE_RE = [/^google[0-9a-f]+\.html$/];
 
@@ -225,7 +225,8 @@ h2{font-size:.95rem;color:var(--mut);margin:22px 0 10px;font-weight:600;display:
 .big{grid-template-columns:repeat(2,1fr)}.big .t{min-height:104px;font-size:.9rem;font-weight:700}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .off,.none{color:var(--mut);font-size:.78rem;text-align:center;margin-top:26px}
-@media(min-width:560px){.grid{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:560px){.grid{grid-template-columns:repeat(5,1fr)}.big{grid-template-columns:repeat(4,1fr)}}
+body{max-width:980px;margin:0 auto}
 </style></head><body>
 <header><div class="logo">Grain<span>room</span></div><div class="lang" id="lang"></div></header>
 <h1 id="t-hi"></h1>
