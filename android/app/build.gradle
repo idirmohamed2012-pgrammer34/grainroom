@@ -16,8 +16,21 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            // Filled from environment variables (CI secrets or your shell). Absent = unsigned release.
+            def ksPath = System.getenv("GRAINROOM_KEYSTORE")
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv("GRAINROOM_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("GRAINROOM_KEY_ALIAS")
+                keyPassword System.getenv("GRAINROOM_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv("GRAINROOM_KEYSTORE")) { signingConfig signingConfigs.release }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

@@ -153,6 +153,77 @@ function transformJs(js) {
   return js.replace(/(['"`])(\/(?:tools|fr|ar|editor|proof|about|privacy)[^'"`\s]*)\1/g, (m0, q, u) => q + resolveUrl(u) + q);
 }
 
+
+/* ---------- app home screen (replaces the marketing landing page inside the app) ---------- */
+function h1Of(file) {
+  const m = fs.readFileSync(file, 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  return m ? m[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() : null;
+}
+function buildHome() {
+  const langs = { en: 'tools', fr: 'fr/tools', ar: 'ar/tools' };
+  const data = {};
+  for (const [lang, dir] of Object.entries(langs)) {
+    data[lang] = [];
+    for (const f of fs.readdirSync(path.join(OUT, dir)).sort()) {
+      if (!f.endsWith('.html') || f === 'index.html') continue;
+      const name = h1Of(path.join(OUT, dir, f));
+      if (name) data[lang].push({ h: `/${dir}/${f}`, n: name });
+    }
+  }
+  const ui = {
+    en: { dir: 'ltr', edit: 'Open the photo editor', sub: 'Layers, masks, filters, retouching', tools: 'Tools', search: 'Search a tool…', off: '100% offline · nothing leaves your phone', none: 'No tool found' },
+    fr: { dir: 'ltr', edit: "Ouvrir l'éditeur photo", sub: 'Calques, masques, filtres, retouche', tools: 'Outils', search: 'Rechercher un outil…', off: '100 % hors ligne · rien ne quitte votre téléphone', none: 'Aucun outil trouvé' },
+    ar: { dir: 'rtl', edit: 'افتح محرر الصور', sub: 'طبقات وأقنعة ومرشحات وتعديل', tools: 'الأدوات', search: 'ابحث عن أداة…', off: 'بدون إنترنت بالكامل · لا شيء يغادر هاتفك', none: 'لا توجد أداة' },
+  };
+  const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14120f"><title>Grainroom</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#14120f;--card:#1f1c17;--line:#2f2a22;--fg:#f4efe6;--mut:#a39b8c;--acc:#ff6b3d}
+body{background:var(--bg);color:var(--fg);font-family:'DM Sans',system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));min-height:100vh}
+[dir=rtl] body{font-family:'Noto Sans Arabic','DM Sans',system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{font:700 1.5rem 'Playfair Display',serif}.logo span{color:var(--acc)}
+.lang button{background:none;border:1px solid var(--line);color:var(--mut);padding:6px 10px;border-radius:8px;font:inherit;font-size:.8rem;margin-inline-start:4px}
+.lang button.on{color:var(--bg);background:var(--acc);border-color:var(--acc)}
+.edit{display:block;text-decoration:none;color:#14120f;background:var(--acc);border-radius:16px;padding:20px;margin-bottom:22px}
+.edit b{display:block;font-size:1.25rem}.edit small{opacity:.8}
+h2{font-size:1rem;color:var(--mut);margin:0 0 10px;font-weight:500}
+input{width:100%;background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:12px 14px;font:inherit;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grid a{display:flex;align-items:center;min-height:64px;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.88rem;line-height:1.25}
+.grid a:active{border-color:var(--acc)}
+.off,.none{color:var(--mut);font-size:.8rem;text-align:center;margin-top:22px}
+</style></head><body>
+<header><div class="logo">Grain<span>room</span></div><div class="lang" id="lang"></div></header>
+<a class="edit" href="/editor.html"><b id="t-edit"></b><small id="t-sub"></small></a>
+<h2 id="t-tools"></h2><input id="q" type="search" autocomplete="off">
+<div class="grid" id="grid"></div><p class="none" id="none" hidden></p><p class="off" id="t-off"></p>
+<script>
+var D=${JSON.stringify(data)},U=${JSON.stringify(ui)},L='en';
+try{L=localStorage.getItem('gr-lang')||((navigator.language||'en').slice(0,2))}catch(e){}
+if(!D[L])L='en';
+function $(i){return document.getElementById(i)}
+function render(){
+  var u=U[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;
+  $('t-edit').textContent=u.edit;$('t-sub').textContent=u.sub;$('t-tools').textContent=u.tools;
+  $('q').placeholder=u.search;$('t-off').textContent=u.off;$('none').textContent=u.none;
+  $('lang').innerHTML='';
+  ['en','fr','ar'].forEach(function(k){var b=document.createElement('button');b.textContent=k.toUpperCase();if(k===L)b.className='on';
+    b.onclick=function(){L=k;try{localStorage.setItem('gr-lang',k)}catch(e){}render()};$('lang').appendChild(b)});
+  var q=$('q').value.trim().toLowerCase(),g=$('grid');g.innerHTML='';var n=0;
+  D[L].forEach(function(t){if(q&&t.n.toLowerCase().indexOf(q)<0)return;var a=document.createElement('a');a.href=t.h;a.textContent=t.n;g.appendChild(a);n++});
+  $('none').hidden=n>0;
+}
+$('q').addEventListener('input',render);render();
+</script></body></html>
+`;
+  fs.writeFileSync(path.join(OUT, 'index.html'), html);
+}
+
 function main() {
   fs.rmSync(OUT, { recursive: true, force: true });
   copyTree(ROOT, OUT, true);
@@ -177,6 +248,8 @@ function main() {
       m0.replace(body, transformJs(body)));
     if (out !== src) fs.writeFileSync(f, out);
   }
+
+  buildHome();
 
   // final check: nothing left that needs the network
   const bad = [];
