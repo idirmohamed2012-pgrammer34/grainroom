@@ -1,0 +1,9 @@
+{
+  "appId": "com.grainroom.app",
+  "appName": "Grainroom",
+  "webDir": "www",
+  "backgroundColor": "#14120f",
+  "android": {
+    "allowMixedContent": false
+  }
+}
