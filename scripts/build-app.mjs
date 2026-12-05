@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CATS, TOOLS } from './app-tools.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'www');
@@ -141,6 +142,13 @@ function transformHtml(html, file) {
   // clean URLs -> files
   h = h.replace(/\b(href|src|action)="(\/[^"]*)"/g, (m0, a, u) => `${a}="${resolveUrl(u)}"`);
 
+  // tool pages: strip the website chrome and add a Home button
+  if (h.includes('class="toolbox"')) {
+    h = h.replace('</head>', '<link rel="stylesheet" href="/assets/app.css">\n</head>');
+    h = h.replace('</body>', '<a class="gr-home" href="/index.html">🏠 <span id="gr-home-t">Home</span></a>\n' +
+      '<script>(function(){var l=location.pathname.indexOf("/fr/")===0?"Accueil":location.pathname.indexOf("/ar/")===0?"الرئيسية":"Home";var e=document.getElementById("gr-home-t");if(e)e.textContent=l})()</script>\n</body>');
+  }
+
   // native bridge (downloads, share) as first script in <head>
   if (!h.includes('/assets/native-bridge.js')) {
     h = h.replace(/<head[^>]*>/i, m0 => m0 + '\n<script src="/assets/native-bridge.js"></script>');
@@ -155,68 +163,89 @@ function transformJs(js) {
 
 
 /* ---------- app home screen (replaces the marketing landing page inside the app) ---------- */
-function h1Of(file) {
-  const m = fs.readFileSync(file, 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
-  return m ? m[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() : null;
-}
 function buildHome() {
   const langs = { en: 'tools', fr: 'fr/tools', ar: 'ar/tools' };
-  const data = {};
-  for (const [lang, dir] of Object.entries(langs)) {
-    data[lang] = [];
-    for (const f of fs.readdirSync(path.join(OUT, dir)).sort()) {
-      if (!f.endsWith('.html') || f === 'index.html') continue;
-      const name = h1Of(path.join(OUT, dir, f));
-      if (name) data[lang].push({ h: `/${dir}/${f}`, n: name });
+  const idx = { en: 2, fr: 3, ar: 4 };
+  const items = [];
+  for (const f of fs.readdirSync(path.join(OUT, 'tools')).sort()) {
+    if (!f.endsWith('.html') || f === 'index.html') continue;
+    const slug = f.replace(/\.html$/, '');
+    const m = TOOLS[slug];
+    if (!m) { console.warn('home: no label for tool ' + slug); continue; }
+    const row = { c: m[0], e: m[1], h: {}, n: {} };
+    for (const [lang, dir] of Object.entries(langs)) {
+      row.h[lang] = `/${dir}/${f}`;
+      row.n[lang] = m[idx[lang]];
     }
+    items.push(row);
   }
+  const cats = {};
+  for (const [k, v] of Object.entries(CATS)) cats[k] = { e: v.emoji, k: v.color, n: { en: v.en, fr: v.fr, ar: v.ar } };
   const ui = {
-    en: { dir: 'ltr', edit: 'Open the photo editor', sub: 'Layers, masks, filters, retouching', tools: 'Tools', search: 'Search a tool…', off: '100% offline · nothing leaves your phone', none: 'No tool found' },
-    fr: { dir: 'ltr', edit: "Ouvrir l'éditeur photo", sub: 'Calques, masques, filtres, retouche', tools: 'Outils', search: 'Rechercher un outil…', off: '100 % hors ligne · rien ne quitte votre téléphone', none: 'Aucun outil trouvé' },
-    ar: { dir: 'rtl', edit: 'افتح محرر الصور', sub: 'طبقات وأقنعة ومرشحات وتعديل', tools: 'الأدوات', search: 'ابحث عن أداة…', off: 'بدون إنترنت بالكامل · لا شيء يغادر هاتفك', none: 'لا توجد أداة' },
+    en: { dir: 'ltr', hi: 'What do you want to do?', edit: 'Edit a photo', sub: 'Open the full photo editor', top: 'Quick actions', search: 'Search…', off: '100% offline · your files never leave your phone', none: 'Nothing found' },
+    fr: { dir: 'ltr', hi: 'Que voulez-vous faire ?', edit: 'Retoucher une photo', sub: "Ouvrir l'éditeur photo complet", top: 'Actions rapides', search: 'Rechercher…', off: '100 % hors ligne · vos fichiers restent sur votre téléphone', none: 'Aucun résultat' },
+    ar: { dir: 'rtl', hi: 'ماذا تريد أن تفعل؟', edit: 'تعديل صورة', sub: 'افتح محرر الصور الكامل', top: 'إجراءات سريعة', search: 'بحث…', off: 'بدون إنترنت · ملفاتك تبقى في هاتفك', none: 'لا نتائج' },
   };
+  const quick = ['compress', 'resize', 'image-to-pdf', 'remove-bg'];
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14120f"><title>Grainroom</title>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 :root{--bg:#14120f;--card:#1f1c17;--line:#2f2a22;--fg:#f4efe6;--mut:#a39b8c;--acc:#ff6b3d}
-body{background:var(--bg);color:var(--fg);font-family:'DM Sans',system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));min-height:100vh}
+body{background:var(--bg);color:var(--fg);font-family:'DM Sans',system-ui,sans-serif;padding:max(14px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom));min-height:100vh}
 [dir=rtl] body{font-family:'Noto Sans Arabic','DM Sans',system-ui,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .logo{font:700 1.5rem 'Playfair Display',serif}.logo span{color:var(--acc)}
-.lang button{background:none;border:1px solid var(--line);color:var(--mut);padding:6px 10px;border-radius:8px;font:inherit;font-size:.8rem;margin-inline-start:4px}
+.lang button{background:none;border:1px solid var(--line);color:var(--mut);padding:6px 10px;border-radius:8px;font:inherit;font-size:.78rem;margin-inline-start:4px}
 .lang button.on{color:var(--bg);background:var(--acc);border-color:var(--acc)}
-.edit{display:block;text-decoration:none;color:#14120f;background:var(--acc);border-radius:16px;padding:20px;margin-bottom:22px}
-.edit b{display:block;font-size:1.25rem}.edit small{opacity:.8}
-h2{font-size:1rem;color:var(--mut);margin:0 0 10px;font-weight:500}
-input{width:100%;background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:12px 14px;font:inherit;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.grid a{display:flex;align-items:center;min-height:64px;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.88rem;line-height:1.25}
-.grid a:active{border-color:var(--acc)}
-.off,.none{color:var(--mut);font-size:.8rem;text-align:center;margin-top:22px}
+h1{font-size:1.25rem;font-weight:700;margin:14px 0 14px}
+.hero{display:flex;align-items:center;gap:14px;text-decoration:none;color:#14120f;border-radius:22px;padding:20px;margin-bottom:20px;
+ background:linear-gradient(135deg,#ff6b3d,#ffb347);box-shadow:0 10px 30px rgba(255,107,61,.28)}
+.hero i{font-style:normal;font-size:2.6rem;line-height:1}.hero b{display:block;font-size:1.3rem}.hero small{opacity:.8;font-size:.85rem}
+.search{position:relative;margin-bottom:18px}
+.search input{width:100%;background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:14px;padding:13px 14px;font:inherit;font-size:1rem}
+h2{font-size:.95rem;color:var(--mut);margin:22px 0 10px;font-weight:600;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.t{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px 10px;text-align:center;font-size:.78rem;line-height:1.2;min-height:98px}
+.t:active{transform:scale(.96);border-color:var(--acc)}
+.t i{font-style:normal;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:var(--k)}
+.big{grid-template-columns:repeat(2,1fr)}.big .t{min-height:104px;font-size:.9rem;font-weight:700}
+.off,.none{color:var(--mut);font-size:.78rem;text-align:center;margin-top:26px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(5,1fr)}}
 </style></head><body>
 <header><div class="logo">Grain<span>room</span></div><div class="lang" id="lang"></div></header>
-<a class="edit" href="/editor.html"><b id="t-edit"></b><small id="t-sub"></small></a>
-<h2 id="t-tools"></h2><input id="q" type="search" autocomplete="off">
-<div class="grid" id="grid"></div><p class="none" id="none" hidden></p><p class="off" id="t-off"></p>
+<h1 id="t-hi"></h1>
+<a class="hero" href="/editor.html"><i>🎨</i><span><b id="t-edit"></b><small id="t-sub"></small></span></a>
+<div class="search"><input id="q" type="search" autocomplete="off"></div>
+<div id="main"></div><p class="none" id="none" hidden></p><p class="off" id="t-off"></p>
 <script>
-var D=${JSON.stringify(data)},U=${JSON.stringify(ui)},L='en';
+var T=${JSON.stringify(items)},C=${JSON.stringify(cats)},U=${JSON.stringify(ui)},Q=${JSON.stringify(quick)},L='en';
 try{L=localStorage.getItem('gr-lang')||((navigator.language||'en').slice(0,2))}catch(e){}
-if(!D[L])L='en';
+if(!U[L])L='en';
 function $(i){return document.getElementById(i)}
+function tile(t,k){return '<a class="t" href="'+t.h[L]+'" style="--k:'+k+'22"><i>'+t.e+'</i><span>'+t.n[L]+'</span></a>'}
 function render(){
   var u=U[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;
-  $('t-edit').textContent=u.edit;$('t-sub').textContent=u.sub;$('t-tools').textContent=u.tools;
-  $('q').placeholder=u.search;$('t-off').textContent=u.off;$('none').textContent=u.none;
+  $('t-hi').textContent=u.hi;$('t-edit').textContent=u.edit;$('t-sub').textContent=u.sub;
+  $('q').placeholder='🔍 '+u.search;$('t-off').textContent=u.off;$('none').textContent=u.none;
   $('lang').innerHTML='';
   ['en','fr','ar'].forEach(function(k){var b=document.createElement('button');b.textContent=k.toUpperCase();if(k===L)b.className='on';
     b.onclick=function(){L=k;try{localStorage.setItem('gr-lang',k)}catch(e){}render()};$('lang').appendChild(b)});
-  var q=$('q').value.trim().toLowerCase(),g=$('grid');g.innerHTML='';var n=0;
-  D[L].forEach(function(t){if(q&&t.n.toLowerCase().indexOf(q)<0)return;var a=document.createElement('a');a.href=t.h;a.textContent=t.n;g.appendChild(a);n++});
-  $('none').hidden=n>0;
+  var q=$('q').value.trim().toLowerCase(),h='',n=0;
+  if(!q){
+    h+='<h2>⚡ '+u.top+'</h2><div class="grid big">';
+    Q.forEach(function(s){T.forEach(function(t){if(t.h.en.indexOf('/'+s+'.html')>0){h+=tile(t,C[t.c].k);}})});
+    h+='</div>';
+  }
+  Object.keys(C).forEach(function(k){
+    var list=T.filter(function(t){return t.c===k&&(!q||t.n[L].toLowerCase().indexOf(q)>=0||t.n.en.toLowerCase().indexOf(q)>=0)});
+    if(!list.length)return;n+=list.length;
+    h+='<h2>'+C[k].e+' '+C[k].n[L]+'</h2><div class="grid">'+list.map(function(t){return tile(t,C[k].k)}).join('')+'</div>';
+  });
+  $('main').innerHTML=h;$('none').hidden=n>0;
 }
 $('q').addEventListener('input',render);render();
 </script></body></html>

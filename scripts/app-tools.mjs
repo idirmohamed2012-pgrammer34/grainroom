@@ -1,0 +1,73 @@
+// Short labels, emoji and category for each tool, used by the app home screen.
+// Format: slug: [category, emoji, en, fr, ar]. Converter labels (JPG → PNG) are the same in every language.
+const c = (a, b) => [`${a} → ${b}`];
+export const CATS = {
+  edit:    { emoji: '✨', color: '#ff6b3d', en: 'Edit photos', fr: 'Retoucher', ar: 'تعديل الصور' },
+  convert: { emoji: '🔄', color: '#3da9ff', en: 'Convert images', fr: 'Convertir des images', ar: 'تحويل الصور' },
+  pdf:     { emoji: '📄', color: '#ef4b5f', en: 'PDF', fr: 'PDF', ar: 'PDF' },
+  docs:    { emoji: '📝', color: '#7c6cff', en: 'Documents', fr: 'Documents', ar: 'المستندات' },
+  id:      { emoji: '🪪', color: '#22b573', en: 'ID photos', fr: "Photos d'identité", ar: 'صور الهوية' },
+  create:  { emoji: '🎨', color: '#f5a623', en: 'Create & fun', fr: 'Créer & s\'amuser', ar: 'إبداع وتسلية' },
+};
+export const TOOLS = {
+  // edit
+  'compress':        ['edit', '🗜️', 'Compress', 'Compresser', 'ضغط'],
+  'resize':          ['edit', '📐', 'Resize', 'Redimensionner', 'تغيير الحجم'],
+  'crop-image':      ['edit', '✂️', 'Crop', 'Recadrer', 'قص'],
+  'rotate':          ['edit', '🔃', 'Rotate / flip', 'Pivoter', 'تدوير'],
+  'remove-bg':       ['edit', '🪄', 'Remove background', 'Détourer', 'إزالة الخلفية'],
+  'photo-filters':   ['edit', '🎞️', 'Filters', 'Filtres', 'فلاتر'],
+  'blur-image':      ['edit', '🫥', 'Blur / hide', 'Flouter', 'تمويه'],
+  'watermark':       ['edit', '💧', 'Watermark', 'Filigrane', 'علامة مائية'],
+  'add-border':      ['edit', '🖼️', 'Borders', 'Bordures', 'إطارات'],
+  'film-grain':      ['edit', '📷', 'Retro film', 'Effet argentique', 'تأثير قديم'],
+  'remove-exif':     ['edit', '🧹', 'Remove location', 'Effacer EXIF', 'حذف بيانات الموقع'],
+  'screenshot-frame':['edit', '📱', 'Phone mockup', 'Cadre téléphone', 'إطار هاتف'],
+  'circle-crop':     ['edit', '⭕', 'Circle crop', 'Rond', 'قص دائري'],
+  'split-image':     ['edit', '🧩', 'Split image', 'Découper', 'تقسيم الصورة'],
+  'image-compare':   ['edit', '↔️', 'Before / after', 'Avant / après', 'قبل / بعد'],
+  'image-info':      ['edit', 'ℹ️', 'Image info', 'Infos image', 'معلومات الصورة'],
+  'color-picker':    ['edit', '🎯', 'Color picker', 'Pipette', 'منتقي الألوان'],
+  // convert
+  'jpg-to-png': ['convert', '🔄', ...c('JPG', 'PNG')], 'png-to-jpg': ['convert', '🔄', ...c('PNG', 'JPG')],
+  'jpg-to-webp': ['convert', '🔄', ...c('JPG', 'WebP')], 'png-to-webp': ['convert', '🔄', ...c('PNG', 'WebP')],
+  'webp-to-jpg': ['convert', '🔄', ...c('WebP', 'JPG')], 'webp-to-png': ['convert', '🔄', ...c('WebP', 'PNG')],
+  'heic-to-jpg': ['convert', '🔄', ...c('HEIC', 'JPG')], 'heic-to-png': ['convert', '🔄', ...c('HEIC', 'PNG')],
+  'avif-to-jpg': ['convert', '🔄', ...c('AVIF', 'JPG')], 'avif-to-png': ['convert', '🔄', ...c('AVIF', 'PNG')],
+  'gif-to-jpg': ['convert', '🔄', ...c('GIF', 'JPG')], 'gif-to-png': ['convert', '🔄', ...c('GIF', 'PNG')],
+  'bmp-to-jpg': ['convert', '🔄', ...c('BMP', 'JPG')], 'bmp-to-png': ['convert', '🔄', ...c('BMP', 'PNG')],
+  'svg-to-png': ['convert', '🔄', ...c('SVG', 'PNG')],
+  'image-to-base64': ['convert', '🔤', 'Image → Base64', 'Image → Base64', 'صورة → Base64'],
+  'favicon':         ['convert', '⭐', 'Favicon', 'Favicon', 'أيقونة موقع'],
+  // pdf
+  'image-to-pdf':    ['pdf', '🖼️', 'Photos → PDF', 'Photos → PDF', 'صور → PDF'],
+  'merge-pdf':       ['pdf', '➕', 'Merge PDFs', 'Fusionner', 'دمج PDF'],
+  'split-pdf':       ['pdf', '✂️', 'Split PDF', 'Découper', 'تقسيم PDF'],
+  'rotate-pdf':      ['pdf', '🔃', 'Rotate PDF', 'Pivoter', 'تدوير PDF'],
+  'reorder-pdf':     ['pdf', '🔀', 'Reorder pages', 'Réorganiser', 'ترتيب الصفحات'],
+  'delete-pdf-pages':['pdf', '🗑️', 'Delete pages', 'Supprimer des pages', 'حذف صفحات'],
+  'pdf-page-numbers':['pdf', '🔢', 'Page numbers', 'Numéroter', 'ترقيم الصفحات'],
+  'pdf-to-jpg':      ['pdf', '🖼️', 'PDF → JPG', 'PDF → JPG', 'PDF → JPG'],
+  // docs
+  'word-to-pdf': ['docs', '📘', ...c('Word', 'PDF')], 'word-to-jpg': ['docs', '📘', ...c('Word', 'JPG')], 'word-to-text': ['docs', '📘', ...c('Word', 'Text')],
+  'pdf-to-word': ['docs', '📕', ...c('PDF', 'Word')], 'pdf-to-pptx': ['docs', '📕', ...c('PDF', 'PowerPoint')], 'pdf-to-text': ['docs', '📕', ...c('PDF', 'Text')],
+  'pptx-to-pdf': ['docs', '📙', ...c('PowerPoint', 'PDF')], 'pptx-to-word': ['docs', '📙', ...c('PowerPoint', 'Word')],
+  'pptx-to-jpg': ['docs', '📙', ...c('PowerPoint', 'JPG')], 'pptx-to-text': ['docs', '📙', ...c('PowerPoint', 'Text')],
+  'excel-to-pdf': ['docs', '📗', ...c('Excel', 'PDF')], 'excel-to-csv': ['docs', '📗', ...c('Excel', 'CSV')], 'csv-to-excel': ['docs', '📗', ...c('CSV', 'Excel')],
+  'text-to-pdf': ['docs', '📝', ...c('Text', 'PDF')], 'text-to-word': ['docs', '📝', ...c('Text', 'Word')],
+  // id
+  'id-photo':                ['id', '🪪', 'ID photo', "Photo d'identité", 'صورة هوية'],
+  'passport-photo-morocco':  ['id', '🇲🇦', 'Passport Morocco', 'Passeport Maroc', 'جواز المغرب'],
+  'passport-photo-france':   ['id', '🇫🇷', 'Passport France', 'Passeport France', 'جواز فرنسا'],
+  'us-passport-photo-maker': ['id', '🇺🇸', 'Passport USA', 'Passeport USA', 'جواز أمريكا'],
+  // create
+  'collage':          ['create', '🧱', 'Collage', 'Collage', 'كولاج'],
+  'meme':             ['create', '😂', 'Meme', 'Mème', 'ميم'],
+  'quote-maker':      ['create', '💬', 'Quote image', 'Citation', 'صورة اقتباس'],
+  'qr-code':          ['create', '🔳', 'QR code', 'QR code', 'رمز QR'],
+  'gif-maker':        ['create', '🎬', 'GIF maker', 'Créer un GIF', 'صانع GIF'],
+  'pixel-art':        ['create', '👾', 'Pixel art', 'Pixel art', 'بكسل آرت'],
+  'ascii-art':        ['create', '🔡', 'ASCII art', 'Art ASCII', 'فن ASCII'],
+  'gradient-generator':['create', '🌈', 'Gradients', 'Dégradés', 'تدرجات'],
+  'placeholder-image':['create', '🟦', 'Placeholder', 'Image vide', 'صورة مؤقتة'],
+};
