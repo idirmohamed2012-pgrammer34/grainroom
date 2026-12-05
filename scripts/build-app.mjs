@@ -167,12 +167,20 @@ function buildHome() {
   const langs = { en: 'tools', fr: 'fr/tools', ar: 'ar/tools' };
   const idx = { en: 2, fr: 3, ar: 4 };
   const items = [];
+  // the site's own icon tiles (gradient tile + duotone glyph), taken from the tools page
+  const icons = {};
+  const toolsIdx = fs.readFileSync(path.join(OUT, 'tools', 'index.html'), 'utf8');
+  for (const m of toolsIdx.matchAll(/<a class="tcard" href="\/tools\/([^"?#]+?)(?:\.html)?"[^>]*>\s*(<span class="ti[^"]*"[^>]*>[\s\S]*?<\/span>)/g)) {
+    icons[m[1]] = m[2].replace(/--s:\d+px/, '--s:46px');
+  }
   for (const f of fs.readdirSync(path.join(OUT, 'tools')).sort()) {
     if (!f.endsWith('.html') || f === 'index.html') continue;
     const slug = f.replace(/\.html$/, '');
     const m = TOOLS[slug];
     if (!m) { console.warn('home: no label for tool ' + slug); continue; }
-    const row = { c: m[0], e: m[1], h: {}, n: {} };
+    const icon = icons[slug] || (m[0] === 'id' ? icons['id-photo'] : null);
+    if (!icon) console.warn('home: no site icon for ' + slug);
+    const row = { c: m[0], e: icon || `<i>${m[1]}</i>`, h: {}, n: {} };
     for (const [lang, dir] of Object.entries(langs)) {
       row.h[lang] = `/${dir}/${f}`;
       row.n[lang] = m[idx[lang]];
@@ -192,6 +200,7 @@ function buildHome() {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14120f"><title>Grainroom</title>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/icons.css">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 :root{--bg:#14120f;--card:#1f1c17;--line:#2f2a22;--fg:#f4efe6;--mut:#a39b8c;--acc:#ff6b3d}
@@ -211,14 +220,16 @@ h2{font-size:.95rem;color:var(--mut);margin:22px 0 10px;font-weight:600;display:
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .t{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px 10px;text-align:center;font-size:.78rem;line-height:1.2;min-height:98px}
 .t:active{transform:scale(.96);border-color:var(--acc)}
-.t i{font-style:normal;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:var(--k)}
+.t>i{font-style:normal;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:var(--k)}
+.t .ti{--s:46px}
 .big{grid-template-columns:repeat(2,1fr)}.big .t{min-height:104px;font-size:.9rem;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .off,.none{color:var(--mut);font-size:.78rem;text-align:center;margin-top:26px}
 @media(min-width:560px){.grid{grid-template-columns:repeat(5,1fr)}}
 </style></head><body>
 <header><div class="logo">Grain<span>room</span></div><div class="lang" id="lang"></div></header>
 <h1 id="t-hi"></h1>
-<a class="hero" href="/editor.html"><i>🎨</i><span><b id="t-edit"></b><small id="t-sub"></small></span></a>
+<a class="hero" href="/editor.html"><img src="/icon-192.png" alt="" width="56" height="56" style="border-radius:14px"><span><b id="t-edit"></b><small id="t-sub"></small></span></a>
 <div class="search"><input id="q" type="search" autocomplete="off"></div>
 <div id="main"></div><p class="none" id="none" hidden></p><p class="off" id="t-off"></p>
 <script>
@@ -226,24 +237,24 @@ var T=${JSON.stringify(items)},C=${JSON.stringify(cats)},U=${JSON.stringify(ui)}
 try{L=localStorage.getItem('gr-lang')||((navigator.language||'en').slice(0,2))}catch(e){}
 if(!U[L])L='en';
 function $(i){return document.getElementById(i)}
-function tile(t,k){return '<a class="t" href="'+t.h[L]+'" style="--k:'+k+'22"><i>'+t.e+'</i><span>'+t.n[L]+'</span></a>'}
+function tile(t,k){return '<a class="t" href="'+t.h[L]+'" style="--k:'+k+'22">'+t.e+'<span>'+t.n[L]+'</span></a>'}
 function render(){
   var u=U[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;
   $('t-hi').textContent=u.hi;$('t-edit').textContent=u.edit;$('t-sub').textContent=u.sub;
-  $('q').placeholder='🔍 '+u.search;$('t-off').textContent=u.off;$('none').textContent=u.none;
+  $('q').placeholder=u.search;$('t-off').textContent=u.off;$('none').textContent=u.none;
   $('lang').innerHTML='';
   ['en','fr','ar'].forEach(function(k){var b=document.createElement('button');b.textContent=k.toUpperCase();if(k===L)b.className='on';
     b.onclick=function(){L=k;try{localStorage.setItem('gr-lang',k)}catch(e){}render()};$('lang').appendChild(b)});
   var q=$('q').value.trim().toLowerCase(),h='',n=0;
   if(!q){
-    h+='<h2>⚡ '+u.top+'</h2><div class="grid big">';
+    h+='<h2><span class="dot" style="background:var(--acc)"></span>'+u.top+'</h2><div class="grid big">';
     Q.forEach(function(s){T.forEach(function(t){if(t.h.en.indexOf('/'+s+'.html')>0){h+=tile(t,C[t.c].k);}})});
     h+='</div>';
   }
   Object.keys(C).forEach(function(k){
     var list=T.filter(function(t){return t.c===k&&(!q||t.n[L].toLowerCase().indexOf(q)>=0||t.n.en.toLowerCase().indexOf(q)>=0)});
     if(!list.length)return;n+=list.length;
-    h+='<h2>'+C[k].e+' '+C[k].n[L]+'</h2><div class="grid">'+list.map(function(t){return tile(t,C[k].k)}).join('')+'</div>';
+    h+='<h2><span class="dot" style="background:'+C[k].k+'"></span>'+C[k].n[L]+'</h2><div class="grid">'+list.map(function(t){return tile(t,C[k].k)}).join('')+'</div>';
   });
   $('main').innerHTML=h;$('none').hidden=n>0;
 }
