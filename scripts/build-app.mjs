@@ -176,6 +176,7 @@ function buildHome() {
   for (const f of fs.readdirSync(path.join(OUT, 'tools')).sort()) {
     if (!f.endsWith('.html') || f === 'index.html') continue;
     const slug = f.replace(/\.html$/, '');
+    if (/^compress-image-to-|^black-and-white$/.test(slug)) continue; // SEO landing pages, same tool as another tile
     const m = TOOLS[slug];
     if (!m) { console.warn('home: no label for tool ' + slug); continue; }
     const icon = icons[slug] || (m[0] === 'id' ? icons['id-photo'] : null);

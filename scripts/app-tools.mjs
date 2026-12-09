@@ -1,6 +1,6 @@
 // Short labels, emoji and category for each tool, used by the app home screen.
 // Format: slug: [category, emoji, en, fr, ar]. Converter labels (JPG → PNG) are the same in every language.
-const c = (a, b) => [`${a} → ${b}`];
+const c = (a, b) => { const n = `${a} → ${b}`; return [n, n, n]; }; // same label in every language
 export const CATS = {
   edit:    { emoji: '✨', color: '#ff6b3d', en: 'Edit photos', fr: 'Retoucher', ar: 'تعديل الصور' },
   convert: { emoji: '🔄', color: '#3da9ff', en: 'Convert images', fr: 'Convertir des images', ar: 'تحويل الصور' },
@@ -12,6 +12,7 @@ export const CATS = {
 export const TOOLS = {
   // edit
   'compress':        ['edit', '🗜️', 'Compress', 'Compresser', 'ضغط'],
+  'compress-to-size':['edit', '🎯', 'Compress to KB', 'Compresser en Ko', 'ضغط إلى KB'],
   'resize':          ['edit', '📐', 'Resize', 'Redimensionner', 'تغيير الحجم'],
   'crop-image':      ['edit', '✂️', 'Crop', 'Recadrer', 'قص'],
   'rotate':          ['edit', '🔃', 'Rotate / flip', 'Pivoter', 'تدوير'],
@@ -40,6 +41,9 @@ export const TOOLS = {
   'image-to-base64': ['convert', '🔤', 'Image → Base64', 'Image → Base64', 'صورة → Base64'],
   'favicon':         ['convert', '⭐', 'Favicon', 'Favicon', 'أيقونة موقع'],
   // pdf
+  'jpg-to-pdf':      ['pdf', '🖼️', ...c('JPG', 'PDF')],
+  'png-to-pdf':      ['pdf', '🖼️', ...c('PNG', 'PDF')],
+  'pdf-to-png':      ['pdf', '🖼️', ...c('PDF', 'PNG')],
   'image-to-pdf':    ['pdf', '🖼️', 'Photos → PDF', 'Photos → PDF', 'صور → PDF'],
   'merge-pdf':       ['pdf', '➕', 'Merge PDFs', 'Fusionner', 'دمج PDF'],
   'split-pdf':       ['pdf', '✂️', 'Split PDF', 'Découper', 'تقسيم PDF'],
@@ -62,6 +66,7 @@ export const TOOLS = {
   'us-passport-photo-maker': ['id', '🇺🇸', 'Passport USA', 'Passeport USA', 'جواز أمريكا'],
   // create
   'collage':          ['create', '🧱', 'Collage', 'Collage', 'كولاج'],
+  'add-text':         ['create', '🔤', 'Add text', 'Ajouter du texte', 'إضافة نص'],
   'meme':             ['create', '😂', 'Meme', 'Mème', 'ميم'],
   'quote-maker':      ['create', '💬', 'Quote image', 'Citation', 'صورة اقتباس'],
   'qr-code':          ['create', '🔳', 'QR code', 'QR code', 'رمز QR'],
