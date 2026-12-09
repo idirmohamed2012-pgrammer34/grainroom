@@ -1,0 +1,8 @@
+/* Android app only: tool pages show just the tool (no menus, SEO text, footer). Injected by scripts/build-app.mjs */
+header.site nav.main,header.site .langsw,.crumbs,.badges,.trust,main.wrap>section.block,footer.site{display:none!important}
+header.site{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top)}
+header.site .wrap{justify-content:flex-start}
+.hero p{display:none}
+.hero h1{font-size:1.3rem!important;margin-bottom:6px!important}
+main.wrap{padding-bottom:90px}
+.gr-home{position:fixed;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:6px;background:#ff6b3d;color:#14120f;text-decoration:none;font:700 .9rem system-ui,sans-serif;padding:12px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45)}

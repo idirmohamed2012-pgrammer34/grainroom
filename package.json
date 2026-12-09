@@ -2,13 +2,15 @@
   "name": "grainroom-android",
   "version": "1.0.0",
   "private": true,
-  "description": "Grainroom as a 100% offline Android app (Capacitor wrapper around the static site)",
+  "description": "Grainroom: 100% offline photo editor and tools (Android via Capacitor, desktop via Electron)",
   "license": "MIT",
   "scripts": {
     "build:www": "node scripts/build-app.mjs",
     "android:sync": "npm run build:www && cap sync android",
     "android:open": "npm run android:sync && cap open android",
-    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "desktop:start": "npm run build:www && electron .",
+    "desktop:dist": "npm run build:www && electron-builder --publish never"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",
@@ -29,6 +31,50 @@
     "@fontsource/oswald": "^5.0.0",
     "@fontsource/pacifico": "^5.0.0",
     "@fontsource/playfair-display": "^5.0.0",
-    "@fontsource/roboto-slab": "^5.0.0"
+    "@fontsource/roboto-slab": "^5.0.0",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "main": "desktop/main.js",
+  "author": "Grainroom",
+  "build": {
+    "appId": "com.grainroom.desktop",
+    "productName": "Grainroom",
+    "copyright": "MIT",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/**/*",
+      "www/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.photography",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Graphics",
+      "icon": "build/icon.png",
+      "maintainer": "Grainroom"
+    },
+    "artifactName": "Grainroom-${version}-${os}-${arch}.${ext}"
   }
 }
