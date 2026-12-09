@@ -635,7 +635,7 @@ TOOLS['crop-image'] = root => batchTool(root, {
 TOOLS['photo-filters'] = root => batchTool(root, {
   zipName: 'filtered',
   options: [
-    { id: 'look', label: 'Look', type: 'select', value: 'none', choices: [['none', 'None (use sliders)'], ['bw', 'Black & white'], ['sepia', 'Sepia'], ['vintage', 'Vintage'], ['vivid', 'Vivid'], ['fade', 'Faded film'], ['cool', 'Cool'], ['warm', 'Warm']] },
+    { id: 'look', label: 'Look', type: 'select', value: root.dataset.preset || 'none', choices: [['none', 'None (use sliders)'], ['bw', 'Black & white'], ['sepia', 'Sepia'], ['vintage', 'Vintage'], ['vivid', 'Vivid'], ['fade', 'Faded film'], ['cool', 'Cool'], ['warm', 'Warm']] },
     { id: 'br', label: 'Brightness', type: 'range', min: 50, max: 150, value: 100, suffix: '%' },
     { id: 'co', label: 'Contrast', type: 'range', min: 50, max: 150, value: 100, suffix: '%' },
     { id: 'sa', label: 'Saturation', type: 'range', min: 0, max: 200, value: 100, suffix: '%' },
@@ -651,6 +651,73 @@ TOOLS['photo-filters'] = root => batchTool(root, {
     if (type === 'image/jpeg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
     x.drawImage(im.src, 0, 0);
     return { blob: await toBlob(c, type, o.q / 100), name: baseName(file.name) + '-filtered.' + EXT[type] };
+  }
+});
+
+/* Compress an image down to a target file size (KB): binary search on quality, then shrink if needed. */
+TOOLS['compress-to-size'] = root => batchTool(root, {
+  zipName: 'compressed',
+  options: [
+    { id: 'kb', label: 'Target size (KB)', type: 'number', min: 5, max: 20000, step: 5, value: +root.dataset.preset > 0 ? +root.dataset.preset : 100 },
+    { id: 'fmt', label: 'Output format', type: 'select', value: 'image/jpeg', choices: [['image/jpeg', 'JPG (works everywhere)'], ['image/webp', 'WebP (smaller)']] },
+    { ...BGOPT, when: o => o.fmt === 'image/jpeg' }
+  ],
+  async process(file, o) {
+    const im = await loadImage(file), target = Math.max(1, o.kb) * 1024;
+    let scale = 1, best = null;
+    for (let pass = 0; pass < 9 && !best; pass++, scale *= 0.82) {
+      const w = Math.max(16, Math.round(im.w * scale)), h = Math.max(16, Math.round(im.h * scale));
+      const enc = async q => (await renderBitmap(im, { w, h, type: o.fmt, q, bg: o.bg })).blob;
+      const top = await enc(0.95);
+      if (top.size <= target) { best = top; break; }
+      let lo = 0.05, hi = 0.95;
+      for (let i = 0; i < 7; i++) { const mid = (lo + hi) / 2, b = await enc(mid); if (b.size <= target) { best = b; lo = mid; } else hi = mid; }
+    }
+    if (!best) throw new Error('Could not reach ' + o.kb + ' KB. Try a larger target.');
+    return { blob: best, name: baseName(file.name) + '-' + o.kb + 'kb.' + EXT[o.fmt] };
+  }
+});
+
+/* Add text to a photo: any language (Arabic included), wraps long text, optional outline and banner. */
+TOOLS['add-text'] = root => batchTool(root, {
+  zipName: 'with-text',
+  options: [
+    { id: 'text', label: 'Your text', type: 'text', value: 'Your text here' },
+    { id: 'font', label: 'Font', type: 'select', value: 'sans', choices: [['sans', 'Modern bold'], ['serif', 'Elegant serif'], ['impact', 'Impact (meme style)'], ['hand', 'Handwritten'], ['mono', 'Typewriter']] },
+    { id: 'pos', label: 'Position', type: 'select', value: 'b', choices: [['t', 'Top'], ['c', 'Middle'], ['b', 'Bottom']] },
+    { id: 'size', label: 'Size', type: 'range', min: 3, max: 30, value: 9, suffix: '%' },
+    { id: 'col', label: 'Text colour', type: 'color', value: '#ffffff' },
+    { id: 'outline', label: 'Outline', type: 'checkbox', value: true },
+    { id: 'ocol', label: 'Outline colour', type: 'color', value: '#000000', when: o => o.outline },
+    { id: 'banner', label: 'Dark banner behind the text', type: 'checkbox', value: false },
+    { id: 'fmt', label: 'Format', type: 'select', value: 'image/jpeg', choices: [['image/jpeg', 'JPG'], ['image/png', 'PNG'], ['image/webp', 'WebP']] },
+    { ...QOPT, value: 92, when: o => o.fmt !== 'image/png' }
+  ],
+  async process(file, o) {
+    const im = await loadImage(file);
+    const FONTS = { sans: '700 {s}px "DM Sans", system-ui, sans-serif', serif: '700 {s}px "Playfair Display", Georgia, serif', impact: '400 {s}px Impact, Anton, "Arial Black", sans-serif', hand: '500 {s}px Caveat, "Comic Sans MS", cursive', mono: '500 {s}px "JetBrains Mono", "Courier New", monospace' };
+    try { await document.fonts.load(FONTS[o.font].replace('{s}', '32')); } catch (e) { /* fall back to system fonts */ }
+    const { blob } = await renderBitmap(im, {
+      type: o.fmt, q: o.q / 100,
+      draw(x, c) {
+        const fs = Math.max(12, Math.round(Math.min(c.width, c.height) * o.size / 100)), maxW = c.width * 0.9;
+        x.font = FONTS[o.font].replace('{s}', fs); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+        const text = (o.text || '').trim(); if (!text) return;
+        x.direction = /[֐-ࣿ]/.test(text) ? 'rtl' : 'ltr';
+        const lines = []; let cur = '';
+        for (const word of text.split(/\s+/)) { const tryLine = cur ? cur + ' ' + word : word; if (cur && x.measureText(tryLine).width > maxW) { lines.push(cur); cur = word; } else cur = tryLine; }
+        if (cur) lines.push(cur);
+        const lh = fs * 1.2, blockH = lines.length * lh, m = fs * 0.7;
+        const top = o.pos === 't' ? m : o.pos === 'c' ? (c.height - blockH) / 2 : c.height - blockH - m;
+        if (o.banner) { x.save(); x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, top - fs * 0.35, c.width, blockH + fs * 0.7); x.restore(); }
+        lines.forEach((ln, i) => {
+          const y = top + lh * i + lh / 2;
+          if (o.outline) { x.strokeStyle = o.ocol; x.lineWidth = Math.max(2, fs / 7); x.strokeText(ln, c.width / 2, y); }
+          x.fillStyle = o.col; x.fillText(ln, c.width / 2, y);
+        });
+      }
+    });
+    return { blob, name: baseName(file.name) + '-text.' + EXT[o.fmt] };
   }
 });
 
@@ -1099,7 +1166,7 @@ TOOLS['pdf-to-jpg'] = root => fileTool(root, {
   accept: 'application/pdf', multiple: false, dropLabel: 'Drop a PDF here or click to choose', button: '⬇ Convert pages to images', zipName: 'pdf-pages',
   options: [
     { id: 'scale', label: 'Quality', type: 'select', value: '2', choices: [['1', 'Screen (72 dpi)'], ['1.5', 'Good (108 dpi)'], ['2', 'High (144 dpi)'], ['3', 'Print (216 dpi)']] },
-    { id: 'fmt', label: 'Format', type: 'select', value: 'image/jpeg', choices: [['image/jpeg', 'JPG'], ['image/png', 'PNG']] },
+    { id: 'fmt', label: 'Format', type: 'select', value: root.dataset.preset === 'png' ? 'image/png' : 'image/jpeg', choices: [['image/jpeg', 'JPG'], ['image/png', 'PNG']] },
     { id: 'pages', label: 'Pages (blank = all)', type: 'text', value: '', placeholder: 'e.g. 1-3, 5' }
   ],
   onOptions: (o, files, info) => pdfInfo(files, info),

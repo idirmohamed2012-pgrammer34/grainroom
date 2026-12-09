@@ -262,7 +262,7 @@ TOOLS += [
            ['delete-pdf-pages', 'merge-pdf', 'split-pdf', 'rotate-pdf'], ('Free', 'No upload', 'No watermark')),
 ]
 
-NEW = {'word-to-pdf', 'pdf-to-word', 'pptx-to-pdf', 'pdf-to-pptx', 'excel-to-pdf', 'excel-to-csv', 'csv-to-excel', 'word-to-text', 'word-to-jpg', 'pptx-to-jpg', 'pptx-to-text', 'pptx-to-word', 'pdf-to-text', 'text-to-pdf', 'text-to-word', 'remove-bg', 'film-grain', 'ascii-art', 'quote-maker', 'image-info', 'image-compare', 'reorder-pdf'}
+NEW = {'compress-to-size', 'add-text', 'jpg-to-pdf', 'png-to-pdf', 'pdf-to-png', 'word-to-pdf', 'pdf-to-word', 'pptx-to-pdf', 'pdf-to-pptx', 'excel-to-pdf', 'excel-to-csv', 'csv-to-excel', 'word-to-text', 'word-to-jpg', 'pptx-to-jpg', 'pptx-to-text', 'pptx-to-word', 'pdf-to-text', 'text-to-pdf', 'text-to-word', 'remove-bg', 'film-grain', 'ascii-art', 'quote-maker', 'image-info', 'image-compare', 'reorder-pdf'}
 TOOLS += [
     simple('remove-bg', '🪄', 'Edit', 'Background Remover', 'Remove a plain background from a photo and download a transparent PNG, with adjustable tolerance and soft edges.', 'Remove the background from a photo',
            'Make a plain background transparent in one click. The colour is detected from the corners, or you pick it. It works best on studio shots, product photos, logos and signatures on white or a solid colour.',
@@ -426,6 +426,102 @@ for _t in TOOLS:
     if _t['slug'].startswith('heic-to-'):
         _t['faqs'] += [('Why do my iPhone photos not open on Windows or on websites?', 'iPhones save photos as HEIC (also called HEIF) to save space. Many Windows apps, older software and upload forms do not support it yet, so converting to JPG gives you a file that opens everywhere.'),
                        ('Can I stop my iPhone from saving HEIC?', 'Yes. On iPhone open Settings, then Camera, then Formats and choose “Most Compatible”. New photos will be saved as JPG. Photos you already took stay HEIC, which is what this converter is for.')]
+# ---- v2: size-targeted compression, text on photos, extra PDF/image entry points ----
+def _alias(t, tool, preset=None, variant=False):
+    t['tool'] = tool
+    if preset: t['preset'] = preset
+    if variant: t['variant'] = True
+    return t
+
+SIZE_FAQ = lambda kb: [
+    PRIV,
+    (f'How do I make a photo {kb} KB or smaller?', f'Add the photo, keep the target at {kb} KB and download. Grainroom tries many quality levels and, if the photo is still too big, reduces its dimensions a little until the file fits under {kb} KB.'),
+    ('Will the picture still look good?', 'Photos usually stay sharp down to about 100 KB. Very small targets (20 to 50 KB) lower the quality or the pixel size, which is fine for form uploads and ID portals but not for printing.'),
+    ('Which format should I choose?', 'JPG works on every website and form. WebP is about a third smaller at the same quality, but some upload forms refuse it.'),
+    ('Can I compress several photos at once?', 'Yes. Every photo you add is compressed to the same target size and you can download them together in a ZIP.')]
+
+TOOLS += [
+    _alias(T('compress-to-size', '🎯', 'Optimise', 'Compress Image to Size (KB)',
+        'Compress Image to a Specific Size (KB or MB) — Free Online | Grainroom',
+        'Reduce a photo to an exact file size such as 20 KB, 50 KB, 100 KB or 200 KB for forms and uploads. Free, private, runs in your browser.',
+        'Compress an image to a target size in KB',
+        'Many websites and forms only accept pictures under a size limit. Type the limit and Grainroom shrinks the photo to fit, keeping as much quality as it can.',
+        ['Drop your photos on the box above.', 'Type the size you need in KB, for example 100.', 'Download the compressed photos or a ZIP.'],
+        SIZE_FAQ(100), ['compress', 'resize', 'image-to-pdf', 'id-photo'], ['Free', 'No upload', 'Batch']), 'compress-to-size'),
+    T('add-text', '🔤', 'Create', 'Add Text to Photo',
+        'Add Text to Photo Online — Free, Any Language | Grainroom',
+        'Write text on a photo: captions, titles and quotes with outline, fonts and colours. Works in Arabic, French and English. Free and private, nothing is uploaded.',
+        'Add text to your photos',
+        'Put a caption, title or message on any picture. Pick the font, size, colour and position, add an outline so it stays readable, and download.',
+        ['Add your photos.', 'Type your text, then choose the font, position, size and colours.', 'Download the result or a ZIP.'],
+        [PRIV, ('Does it work with Arabic and other languages?', 'Yes. Any language your device can display works, including Arabic written right to left.'),
+         ('How do I keep the text readable?', 'Turn on the outline or the dark banner. Both stay clear on bright and busy photos.'),
+         ('Can I put text on many photos at once?', 'Yes. The same text and style are applied to every photo you add.'),
+         ('Can I make a meme?', 'Yes. Choose the Impact font with an outline. For top and bottom captions on a single image, the Meme generator is faster.')],
+        ['watermark', 'meme', 'quote-maker', 'add-border'], ['Free', 'No upload', 'Any language']),
+    _alias(T('jpg-to-pdf', '📄', 'PDF', 'JPG to PDF',
+        'JPG to PDF Converter — Combine Photos into One PDF, Free | Grainroom',
+        'Convert JPG photos to a PDF, one page per image, with page size and margins you choose. Free, private, no upload, no watermark.',
+        'Convert JPG to PDF',
+        'Turn one or many JPG photos into a single PDF. Reorder the pages, choose A4 or the original size, and download.',
+        ['Add your JPG files (they become pages).', 'Reorder them and choose the page size and margin.', 'Click Create PDF and download.'],
+        [PRIV, ('Can I put several JPGs in one PDF?', 'Yes. Add as many as you like, then drag them into the order you want.'),
+         ('Will the photos lose quality?', 'No. JPG photos are placed in the PDF as they are, without being compressed again.'),
+         ('Which page size should I use?', 'A4 for documents you will print or send. Choose the original size to keep the photo exactly as it is.')],
+        ['image-to-pdf', 'png-to-pdf', 'merge-pdf', 'compress-to-size'], ['Free', 'No upload', 'No watermark']), 'image-to-pdf'),
+    _alias(T('png-to-pdf', '📄', 'PDF', 'PNG to PDF',
+        'PNG to PDF Converter — Free, Private, No Upload | Grainroom',
+        'Convert PNG images and screenshots to a PDF, one page per image. Free, private, no upload, no watermark.',
+        'Convert PNG to PDF',
+        'Turn screenshots and PNG images into a PDF in one click. Add several files to make a multi-page document.',
+        ['Add your PNG files (they become pages).', 'Reorder them and choose the page size and margin.', 'Click Create PDF and download.'],
+        [PRIV, ('Is transparency kept?', 'Transparent areas are placed on a white page, which is what a PDF viewer shows.'),
+         ('Can I combine screenshots into one PDF?', 'Yes. Add all of them and reorder before creating the PDF.'),
+         ('Is the quality reduced?', 'No. PNG images are embedded without extra compression.')],
+        ['image-to-pdf', 'jpg-to-pdf', 'merge-pdf', 'pdf-to-png'], ['Free', 'No upload', 'No watermark']), 'image-to-pdf'),
+    _alias(T('pdf-to-png', '🖼️', 'PDF', 'PDF to PNG',
+        'PDF to PNG Converter — Every Page as an Image, Free | Grainroom',
+        'Convert each page of a PDF to a sharp PNG image. Choose the quality and pages. Free, private, runs in your browser.',
+        'Convert PDF to PNG images',
+        'Turn PDF pages into PNG pictures for slides, social media or editing. Pick the quality and the pages, then download everything as a ZIP.',
+        ['Add a PDF. The page count appears.', 'Keep PNG as the format, pick the quality and optionally the pages.', 'Click Convert and download the ZIP.'],
+        [PRIV, ('PNG or JPG?', 'PNG keeps text and lines crisp, which suits documents. JPG makes smaller files for photos.'),
+         ('Can I convert only some pages?', 'Yes. Type the pages, for example 1-3, 5.'),
+         ('Can it convert password-protected PDFs?', 'Not if a password is needed to open them. Remove the password first.')],
+        ['pdf-to-jpg', 'pdf-to-text', 'split-pdf', 'png-to-pdf'], ['Free', 'No upload', 'No watermark']), 'pdf-to-jpg', 'png'),
+    _alias(T('black-and-white', '⚫', 'Edit', 'Black and White Photo Converter',
+        'Convert Photo to Black and White — Free Online | Grainroom',
+        'Turn colour photos into black and white in your browser, with contrast and brightness controls. Free, private, no upload.',
+        'Convert photos to black and white',
+        'Make a classic monochrome version of any photo. Tune the contrast and brightness to get the look you want.',
+        ['Add your photos.', 'Black and white is already selected: adjust brightness and contrast if you like.', 'Download the results or a ZIP.'],
+        [PRIV, ('Is the original changed?', 'No. Your file is never modified, you download a new black and white copy.'),
+         ('How do I get a dramatic look?', 'Raise the contrast to around 120% and lower the brightness a little.'),
+         ('Can I do many photos at once?', 'Yes. Every photo you add gets the same look.')],
+        ['photo-filters', 'film-grain', 'compress', 'add-text'], ['Free', 'No upload', 'Batch']), 'photo-filters', 'bw', True),
+]
+for _kb in (20, 50, 100, 200, 500):
+    _t = T(f'compress-image-to-{_kb}kb', '🎯', 'Optimise', f'Compress Image to {_kb} KB',
+        f'Compress Image to {_kb} KB — Free Online | Grainroom',
+        f'Reduce any photo to {_kb} KB or less in seconds, for forms, portals and email. Free, private, no upload.',
+        f'Compress an image to {_kb} KB',
+        f'Need a photo under {_kb} KB? Add it and Grainroom shrinks it to fit, keeping as much quality as possible.',
+        ['Drop your photos on the box above.', f'The target is already set to {_kb} KB: change it if you need another limit.', 'Download the compressed photos or a ZIP.'],
+        SIZE_FAQ(_kb), ['compress-to-size', 'compress', 'resize', 'id-photo'], ['Free', 'No upload', 'Batch'])
+    TOOLS.append(_alias(_t, 'compress-to-size', str(_kb), True))
+
+# internal linking for the v2 tools (keeps every new page reachable from related tools)
+def _rel(slug, *add):
+    _OLD[slug]['related'] = list(add) + [x for x in _OLD[slug]['related'] if x not in add]
+_OLD = {t['slug']: t for t in TOOLS}
+_rel('compress', 'compress-to-size')
+_rel('image-to-pdf', 'jpg-to-pdf', 'png-to-pdf')
+_rel('pdf-to-jpg', 'pdf-to-png')
+_rel('photo-filters', 'black-and-white')
+_rel('resize', 'compress-to-size')
+_rel('watermark', 'add-text')
+_rel('meme', 'add-text')
+_OLD['compress-to-size']['related'] = ['compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb', 'compress-image-to-500kb', 'compress']
 BY = {t['slug']: t for t in TOOLS}
 PUB = [t for t in TOOLS if not t.get('variant')]
 CATS = ['Optimise', 'Edit', 'Convert', 'Documents', 'PDF', 'Create', 'Privacy', 'Design']
@@ -486,8 +582,10 @@ G.update({
  'image-info': '<circle class="f" cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/>',
  'image-compare': '<rect class="f" x="3" y="5" width="18" height="14" rx="2.5"/><path d="M12 3v18M8.5 10l-2.5 2 2.5 2M15.5 10l2.5 2-2.5 2"/>',
  'reorder-pdf': PAGE + '<path d="M9 11.5h6M13 9.5l2 2-2 2M15 17.5H9M11 15.5l-2 2 2 2"/>',
+ 'compress-to-size': '<circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>',
+ 'add-text': '<rect class="f" x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 9h8M12 9v7.5M10 16.5h4"/>',
 })
-BADGE_NEW = {'remove-bg': 'PNG', 'reorder-pdf': 'PDF', 'ascii-art': 'TXT'}
+BADGE_NEW = {'remove-bg': 'PNG', 'reorder-pdf': 'PDF', 'ascii-art': 'TXT', 'compress-to-size': 'KB', 'black-and-white': 'BW'}
 # small format label shown on the tile (the target format for converters)
 BADGE = {'gif-maker': 'GIF', 'image-to-pdf': 'PDF', 'pdf-to-jpg': 'JPG', 'favicon': 'ICO', 'image-to-base64': '64', 'split-pdf': 'PDF', 'merge-pdf': 'PDF',
          'rotate-pdf': 'PDF', 'delete-pdf-pages': 'PDF', 'pdf-page-numbers': 'PDF', 'qr-code': 'SVG'}
