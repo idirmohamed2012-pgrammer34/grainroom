@@ -1,6 +1,6 @@
 // Short labels, emoji and category for each tool, used by the app home screen.
 // Format: slug: [category, emoji, en, fr, ar]. Converter labels (JPG → PNG) are the same in every language.
-const c = (a, b) => [`${a} → ${b}`];
+const c = (a, b) => { const n = `${a} → ${b}`; return [n, n, n]; }; // same label in every language
 export const CATS = {
   edit:    { emoji: '✨', color: '#ff6b3d', en: 'Edit photos', fr: 'Retoucher', ar: 'تعديل الصور' },
   convert: { emoji: '🔄', color: '#3da9ff', en: 'Convert images', fr: 'Convertir des images', ar: 'تحويل الصور' },
